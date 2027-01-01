@@ -284,9 +284,20 @@ footer .cols{grid-template-columns:repeat(2,1fr);gap:26px 16px}.pakwrap{display:
 .shopnow:hover,.buy:hover,.more:hover,.orderby button:hover,.searchbar button:hover,.chatform button:hover,.chatprod .buy2:hover{color:#fff!important;box-shadow:inset 0 -90px 0 0 #161616;transition:box-shadow .45s ease,color .35s ease}
 .shopnow:active,.buy:active,.more:active,.orderby button:active{box-shadow:inset 0 -90px 0 0 #161616;color:#fff!important}
 @keyframes pageIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}#app.pagein{animation:pageIn .5s cubic-bezier(.22,.8,.3,1)}@media(prefers-reduced-motion:reduce){#app.pagein{animation:none}}
+
+#welcome{position:fixed;inset:0;background:#fff;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .7s ease,visibility .7s}
+#welcome.hide{opacity:0;visibility:hidden}
+#welcome img{width:92px;height:92px;border-radius:22px;animation:wpop .8s cubic-bezier(.22,.8,.3,1)}
+#welcome h1{margin:6px 0 0;font-size:34px;font-weight:800;color:#07332a;animation:wpop .8s .1s cubic-bezier(.22,.8,.3,1) both}
+#welcome p{margin:0;color:#5b6b66;font-size:16px;animation:wpop .8s .2s cubic-bezier(.22,.8,.3,1) both}
+#welcome .bar{width:150px;height:4px;border-radius:99px;background:#e3ece8;overflow:hidden;margin-top:10px}
+#welcome .bar i{display:block;height:100%;width:0;background:#0a7a5c;border-radius:99px;animation:wbar 1.5s ease forwards}
+@keyframes wpop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes wbar{to{width:100%}}
+@media(max-width:640px){#welcome h1{font-size:27px}}
 </style>
 </head>
-<body>
+<body><div id="welcome"><img src="logo.png" alt="Dehleez"><h1>Welcome to Dehleez</h1><p>Samaan dehleez tak, paisa dehleez par</p><div class="bar"><i></i></div></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="top">Cash on Delivery · No advance payment · Pakistan only</div>
 <header class="site">
@@ -473,7 +484,7 @@ function owner(tab){tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl
   app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2><div class="tabs">'+['orders','chats','products'].map(t=>'<button class="'+(t===tab?'on':'')+'" onclick="owner(\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
 function route(){clearInterval(heroTimer);const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route();setTimeout(()=>{const w=document.getElementById('welcome');if(w)w.classList.add('hide');setTimeout(()=>w&&w.remove(),800)},1600);
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
 function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
