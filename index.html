@@ -538,6 +538,19 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 #bottomProfileBtn{background:none;border:0;cursor:pointer;font:inherit;color:inherit}
 #bottomProfileBtn .bnava{width:26px;height:26px;border-radius:999px;object-fit:cover;display:block;background:var(--green);color:#fff;font-size:13px;font-weight:900;line-height:26px;text-align:center}
 @media(max-width:560px){.ordgrid{grid-template-columns:repeat(3,1fr)}.ordtile .cap{font-size:11px}}
+
+.stars{color:#f5a623;letter-spacing:2px;font-size:16px;white-space:nowrap}.stars .off{color:#d8d8d8}
+.cardstars{padding:2px;font-size:13px;color:var(--dim);min-height:18px}.cardstars .stars{font-size:13px}
+.revsec{max-width:860px;margin:28px auto;padding:0 4px}.revsec h2{font-size:22px;font-weight:800;margin:0 0 6px}
+.revsum{font-size:16px;margin:6px 0 16px}.revsum b{font-size:20px}
+.revitem{display:flex;gap:12px;padding:16px 0;border-top:1px solid var(--border)}
+.revava{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.revmeta{font-size:13px;color:var(--dim)}.revtext{margin:6px 0 0;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.revform{border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;background:#fff}
+.revstars button{background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:#d8d8d8;padding:2px}
+.revstars button.on{color:#f5a623}
+.revform textarea{width:100%;box-sizing:border-box;border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;resize:vertical}
+.revbtns{display:flex;gap:8px;margin-top:8px}.revbtns button{background:none;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer}
 </style>
 <link rel="preconnect" href="https://img3.pixhost.to" crossorigin><link rel="dns-prefetch" href="https://img3.pixhost.to"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
 <body><div id="welcome"><h1 id="welcomeTitle" style="visibility:hidden"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
@@ -586,8 +599,8 @@ function ph(photo,cls,custom,eager){cls=cls||'';if(custom)return eager?'<div cla
 /* Speed: atlas backgrounds load only near viewport, full quality unchanged */
 const lazyIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;if(el.dataset.bg){el.style.backgroundImage="url('"+el.dataset.bg+"')";delete el.dataset.bg}el.classList.remove('lazyph');lazyIO.unobserve(el)}})},{rootMargin:'700px 0px'}):null;
 function scanLazy(){document.querySelectorAll('.lazyph').forEach(el=>{if(lazyIO)lazyIO.observe(el);else if(el.dataset.bg){el.style.backgroundImage="url('"+el.dataset.bg+"')";delete el.dataset.bg;el.classList.remove('lazyph')}})}
-new MutationObserver(()=>scanLazy()).observe(document.getElementById('app'),{childList:true,subtree:true});
-function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'">'+ph(p.photos[0],'',p.customPhoto,true)+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></article>'}
+new MutationObserver(()=>{scanLazy();if(typeof updateCardStars==='function')updateCardStars()}).observe(document.getElementById('app'),{childList:true,subtree:true});
+function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'">'+ph(p.photos[0],'',p.customPhoto,true)+'<span class="nm">'+esc(p.name)+'</span></a><div class="cardstars" data-revpid="'+p.id+'"></div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></article>'}
 let shown=40,currentList=[];
 function gridHTML(list){currentList=list;shown=42;return '<div class="grid" id="grid">'+list.slice(0,shown).map(card).join('')+'</div>'+(list.length>shown?'<button class="more" id="moreBtn" onclick="showMore()">Show more products ('+(list.length-shown)+' more)</button>':'')}
 function showMore(){shown+=42;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent='Show more products ('+(currentList.length-shown)+' more)'}}
@@ -666,7 +679,7 @@ function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHT
   +'<p class="crumb"><a href="#/cat/'+encodeURIComponent(p.cat)+'">'+esc(p.cat)+'</a> · Dehleez Official Store</p>'
   +'<div class="pwrap"><div><div id="mainPh">'+ph(p.photos[0],'main',p.customPhoto,true)+'</div>'
   +(p.photos.length>1?'<div class="thumbs">'+p.photos.map((x,i)=>'<button class="'+(i===0?'on':'')+'" aria-label="Photo '+(i+1)+' of '+p.photos.length+'" onclick="setPhoto('+p.id+','+i+',this)">'+ph(x)+'</button>').join('')+'</div><p class="phnote">'+p.photos.length+' photos — tap a thumbnail to see another angle.</p>':'<p class="phnote">Product photo</p>')
-  +'</div><div class="pinfo"><h1>'+esc(p.name)+'</h1><p class="store">Dehleez Official Store · '+esc(p.cat)+'</p>'
+  +'</div><div class="pinfo"><h1>'+esc(p.name)+'</h1><p class="store">Dehleez Official Store · '+esc(p.cat)+'</p><div id="revSummary"></div>'
   +'<div class="pricebox"><div class="pr">'+rs(p.price)+'</div><p class="g">Delivery included · Cash on Delivery</p><p class="d">No advance payment. Pay cash when your parcel arrives. Delivery all over Pakistan.</p><p class="d">Availability is confirmed when we confirm your order.</p></div>'
   +'<div class="qtyrow"><label for="detail-qty" style="font-size:14px;font-weight:600">Quantity</label><div class="qty"><button aria-label="Decrease quantity" onclick="setQty(detailQty-1,'+p.price+')">−</button><input id="detail-qty" type="number" min="1" max="50" value="1" onchange="setQty(Number(this.value)||1,'+p.price+')"><button aria-label="Increase quantity" onclick="setQty(detailQty+1,'+p.price+')">+</button></div><p style="font-size:14px;color:var(--dim)">Total: <b id="detailTotal" style="color:var(--text)">'+rs(p.price)+'</b></p></div>'
   +'<button class="bigbuy" onclick="buyNow('+p.id+','+detailQty+')"">Buy Now — Cash on Delivery</button>'
@@ -677,7 +690,7 @@ function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHT
   +'<section class="about"><h2>About this item</h2><p>'+esc(desc)+'</p><ul><li>Cash on Delivery all over Pakistan — no advance payment.</li><li>Price includes delivery; the total you see is the total you pay.</li><li>Availability is confirmed when we confirm your order.</li><li>Sawal ho to website ki chat mein poochein, chatbot foran jawab dega.</li></ul></section>'
   +'<section class="details"><h2 style="font-size:20px;font-weight:800;margin:0">Product details</h2><dl>'
   +[['Product',p.name],['Category',p.cat],['Price',rs(p.price)+' (delivery included)'],['Payment','Cash on Delivery — no advance'],['Delivery','All over Pakistan'],['Store','Dehleez Official Store']].map(r=>'<div class="r"><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('')
-  +'</dl></section>'+footerHTML();scrollTo(0,0)}
+  +'</dl></section><section class="revsec" id="reviewsBox"><h2>Rating aur Reviews</h2><p style="color:var(--dim)">Reviews load ho rahe hain…</p></section>'+footerHTML();scrollTo(0,0);revDraftStars=0;revEditingId=null;renderReviews(p.id)}
 function setQty(q,price){detailQty=Math.max(1,Math.min(50,q||1));const i=document.getElementById('detail-qty');if(i)i.value=detailQty;const t=document.getElementById('detailTotal');if(t)t.textContent=rs(price*detailQty)}
 function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('mainPh').innerHTML=ph(p.photos[i],'main',null,true);document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
 function checkout(id,qty){catsHTML('');const p=P.find(x=>x.id==id);const q0=Math.max(1,Math.min(50,Number(qty)||1));
@@ -1121,7 +1134,7 @@ async function toggleVoice(target){if(target!=='owner'&&!isLoggedIn()){requireLo
 async function ownerChatsLive(el,tok){try{const r=await authFetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&order=created_at.desc&limit=500');
  if(r.status===401){el.innerHTML='<p>Login dobara karein. <button class="buy" style="width:auto;padding:8px 16px" onclick="requireLogin(\'Owner Panel ke liye email se login karein.\',\'#/owner\')">Email se login karein</button></p>';return}
  const rows=await r.json();if(!Array.isArray(rows)||!rows.length){el.innerHTML='<p>Abhi koi chat nahi aayi.</p>';return}
- const map={};rows.filter(o=>o.session_id!==OWNER_PROFILE_SESSION&&o.kind!=='profile').forEach(o=>{const id=o.session_id||('old-'+(o.customer_name||o.phone||'guest'));if(!map[id])map[id]={id,name:o.sender==='owner'?'Customer':displayName(o),username:o.sender==='owner'?'':displayUsername(o),bio:o.sender==='owner'?'':displayBio(o),dp:o.sender==='owner'?'':displayDp(o),phone:o.phone||'',city:o.sender==='owner'?'':(((o.payload||{}).city)||''),address:o.sender==='owner'?'':(((o.payload||{}).address)||''),last:o,unread:0,rows:[],mode:o.mode||'human'};if(o.sender==='customer'){map[id].name=displayName(o);if(displayUsername(o))map[id].username=displayUsername(o);if(displayBio(o))map[id].bio=displayBio(o);if(displayDp(o))map[id].dp=displayDp(o);if(o.phone)map[id].phone=o.phone;if((o.payload||{}).city)map[id].city=o.payload.city;if((o.payload||{}).address)map[id].address=o.payload.address}if(o.sender==='customer'&&o.mode)map[id].mode=o.mode;map[id].rows.push(o);if(o.sender==='customer'&&o.status==='new')map[id].unread++});
+ const map={};rows.filter(o=>o.session_id!==OWNER_PROFILE_SESSION&&o.session_id!=='__reviews__'&&o.kind!=='profile'&&o.kind!=='review').forEach(o=>{const id=o.session_id||('old-'+(o.customer_name||o.phone||'guest'));if(!map[id])map[id]={id,name:o.sender==='owner'?'Customer':displayName(o),username:o.sender==='owner'?'':displayUsername(o),bio:o.sender==='owner'?'':displayBio(o),dp:o.sender==='owner'?'':displayDp(o),phone:o.phone||'',city:o.sender==='owner'?'':(((o.payload||{}).city)||''),address:o.sender==='owner'?'':(((o.payload||{}).address)||''),last:o,unread:0,rows:[],mode:o.mode||'human'};if(o.sender==='customer'){map[id].name=displayName(o);if(displayUsername(o))map[id].username=displayUsername(o);if(displayBio(o))map[id].bio=displayBio(o);if(displayDp(o))map[id].dp=displayDp(o);if(o.phone)map[id].phone=o.phone;if((o.payload||{}).city)map[id].city=o.payload.city;if((o.payload||{}).address)map[id].address=o.payload.address}if(o.sender==='customer'&&o.mode)map[id].mode=o.mode;map[id].rows.push(o);if(o.sender==='customer'&&o.status==='new')map[id].unread++});
  ownerSessions=Object.values(map).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
  el.innerHTML='<div class="ownlist">'+ownerSessions.map((s,i)=>swipeWrap('<button class="ownrow swipefront" onclick="openOwnerChat('+i+')"><span class="ownava">'+(s.dp?'<img src="'+esc(s.dp)+'" alt="">':esc((s.name||'C').slice(0,1).toUpperCase()))+'</span><span class="mid"><b>'+esc(s.name)+(s.phone?' · '+esc(s.phone):'')+'</b>'+((s.username||s.bio)?'<span>'+esc([s.username,s.bio].filter(Boolean).join(' · '))+'</span>':'')+'<span>'+esc(s.last.kind==='voice'?'🎤 Voice message':s.last.kind==='photo'?'📷 Photo':(s.last.message||''))+'</span><span>'+esc(new Date(s.last.created_at).toLocaleString())+'</span></span>'+(s.unread?'<span class="newbadge">New '+s.unread+'</span>':'')+'</button>','deleteOwnerChat('+i+')')).join('')+'</div>';attachSwipe(el);
  }catch(e){el.innerHTML='<p>Chats load nahi huin, dobara kholo.</p>'}}
@@ -1202,9 +1215,62 @@ function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><
 async function setOrderStatus2(id,status){const tok=authToken();
  await fetch(CFG.supabaseUrl+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:Object.assign(sbH(tok),{Prefer:'return=minimal'}),body:JSON.stringify({status})});orderDetailPage(id)}
 
+/* ===== Product ratings / reviews (asal reviews hi, koi fake nahi) ===== */
+let REVIEWS=null,revLoading=null,revDraftStars=0,revEditingId=null;
+function starsHTML(r){r=Math.round(Number(r)||0);let h='<span class="stars" aria-label="'+r+' out of 5 stars">';for(let i=1;i<=5;i++)h+=i<=r?'★':'<span class="off">★</span>';return h+'</span>'}
+function revSummary(pid){const list=(REVIEWS||[]).filter(r=>String((r.payload||{}).product_id)===String(pid));const avg=list.length?list.reduce((a,r)=>a+(Number((r.payload||{}).rating)||0),0)/list.length:0;return{list,count:list.length,avg}}
+function updateCardStars(){if(!REVIEWS)return;document.querySelectorAll('[data-revpid]').forEach(el=>{const sm=revSummary(el.dataset.revpid);const html=sm.count?starsHTML(sm.avg)+' <b>'+sm.avg.toFixed(1)+'</b> ('+sm.count+' review'+(sm.count>1?'s':'')+')':'';if(el.innerHTML!==html)el.innerHTML=html})}
+async function loadReviews(force){if(REVIEWS&&!force){updateCardStars();return REVIEWS}if(revLoading&&!force)return revLoading;
+ revLoading=(async()=>{try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=id,created_at,customer_name,message,payload&session_id=eq.__reviews__&kind=eq.review&order=created_at.desc&limit=1000',{headers:sbH(custToken())});const d=await r.json();REVIEWS=Array.isArray(d)?d.filter(x=>x.payload&&x.payload.product_id!=null&&Number(x.payload.rating)>=1):[]}catch(_){REVIEWS=REVIEWS||[]}updateCardStars();return REVIEWS})();
+ try{return await revLoading}finally{revLoading=null}}
+function revDate(d){try{return new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(_){return ''}}
+async function renderReviews(pid){const box=document.getElementById('reviewsBox');if(!box)return;await loadReviews();
+ if(!document.getElementById('reviewsBox'))return;
+ const sm=revSummary(pid);const sumEl=document.getElementById('revSummary');
+ if(sumEl)sumEl.innerHTML=sm.count?'<p class="revsum">'+starsHTML(sm.avg)+' <b>'+sm.avg.toFixed(1)+'</b> · '+sm.count+' review'+(sm.count>1?'s':'')+'</p>':'<p class="revsum" style="color:var(--dim)">Abhi koi review nahi</p>';
+ const mine=sm.list.find(r=>authEmail()&&(r.payload||{}).email===authEmail());
+ let form='';
+ if(!isLoggedIn())form='<div class="revform"><p style="margin:0 0 10px"><b>Review likhne ke liye login karein.</b></p><button class="buy" style="width:auto;padding:11px 24px" onclick="requireLogin(\'Review likhne se pehle login karein.\',location.hash)">Login / Sign in</button></div>';
+ else if(needsProfile())form='<div class="revform"><p style="margin:0 0 10px"><b>Review se pehle apni profile banao</b> (naam lazmi hai).</p><button class="buy" style="width:auto;padding:11px 24px" onclick="openProfile(false)">Profile banao</button></div>';
+ else{const editing=revEditingId&&mine&&String(mine.id)===String(revEditingId);
+  if(!revDraftStars)revDraftStars=editing?Number(mine.payload.rating)||0:(mine?Number(mine.payload.rating)||0:0);
+  form='<div class="revform"><p style="margin:0 0 6px"><b>'+(mine?'Apna review badlo':'Apna review likho')+'</b> — ye product kaisa laga?</p>'
+  +'<div class="revstars" role="radiogroup" aria-label="Rating">'+[1,2,3,4,5].map(i=>'<button type="button" class="'+(i<=revDraftStars?'on':'')+'" aria-label="'+i+' star" onclick="setRevStars('+i+','+pid+')">★</button>').join('')+'</div>'
+  +'<textarea id="revText" rows="3" maxlength="1000" placeholder="Apna tajurba likhein…">'+esc(mine?(mine.payload.text||mine.message||''):'')+'</textarea>'
+  +'<div id="revErr"></div><button class="buy" style="width:auto;padding:11px 26px;margin-top:10px" onclick="submitReview('+pid+')">'+(mine?'Review update karo':'Review bhejo')+'</button></div>'}
+ const items=sm.list.length?sm.list.map(r=>{const pl=r.payload||{};const name=pl.profile_name||r.customer_name||'Customer';const un=String(pl.username||'').replace(/^@/,'');const dp=pl.dp||'';
+  const own=authEmail()&&pl.email===authEmail();
+  return '<div class="revitem">'+(dp?'<img class="revava" src="'+esc(dp)+'" alt="DP">':'<span class="revava">'+esc(name.slice(0,1).toUpperCase())+'</span>')
+  +'<div style="flex:1;min-width:0"><b>'+esc(name)+'</b>'+(un?' <span class="revmeta">@'+esc(un)+'</span>':'')+'<div class="revmeta">'+starsHTML(pl.rating)+' · '+esc(revDate(r.created_at))+'</div>'
+  +'<p class="revtext">'+esc(pl.text||r.message||'')+'</p>'
+  +(own?'<div class="revbtns"><button onclick="editReview(\''+r.id+'\','+pid+')">Edit</button><button onclick="deleteReview(\''+r.id+'\','+pid+')" style="color:#c0392b">Delete</button></div>':'')
+  +'</div></div>'}).join(''):'<p style="color:var(--dim)">Abhi is product par koi review nahi. Pehla review aap likhein.</p>';
+ box.innerHTML='<h2>Rating aur Reviews</h2>'+(sm.count?'<p class="revsum">'+starsHTML(sm.avg)+' <b>'+sm.avg.toFixed(1)+'</b> · '+sm.count+' review'+(sm.count>1?'s':'')+'</p>':'')+form+items}
+function setRevStars(n,pid){revDraftStars=n;document.querySelectorAll('.revstars button').forEach((b,i)=>b.classList.toggle('on',i<n))}
+function editReview(id,pid){revEditingId=id;const r=(REVIEWS||[]).find(x=>String(x.id)===String(id));revDraftStars=r?Number(r.payload.rating)||0:0;renderReviews(pid).then(()=>{const t=document.getElementById('revText');if(t){t.focus();t.scrollIntoView({behavior:'smooth',block:'center'})}})}
+async function submitReview(pid){const err=document.getElementById('revErr');const text=(document.getElementById('revText')||{}).value.trim();
+ if(!revDraftStars){if(err)err.innerHTML='<p class="err">Pehle stars select karein.</p>';return}
+ if(text.length<2){if(err)err.innerHTML='<p class="err">Review mein kuch likhein.</p>';return}
+ const pf=getProfile()||(isOwner()?ownerProfile():null);if(!pf||!pf.name){openProfile(false);return}
+ const payload={product_id:pid,rating:revDraftStars,text,email:authEmail(),profile_name:pf.name,username:pf.username||'',dp:pf.dpUrl||pf.dp||''};
+ const mine=(REVIEWS||[]).find(r=>String((r.payload||{}).product_id)===String(pid)&&(r.payload||{}).email===authEmail());
+ try{let r;
+  if(mine)r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+encodeURIComponent(mine.id),{method:'PATCH',headers:Object.assign(sbH(authToken()),{Prefer:'return=representation'}),body:JSON.stringify({customer_name:pf.name,message:text,payload})});
+  else r=await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:Object.assign(sbH(authToken()),{Prefer:'return=representation'}),body:JSON.stringify({customer_name:pf.name,phone:pf.phone||'',message:text,sender:'customer',session_id:'__reviews__',mode:'review',kind:'review',media_url:null,status:'read',payload})});
+  const d=await r.json().catch(()=>null);
+  if(!r.ok||!Array.isArray(d)||!d.length)throw new Error('save');
+  revEditingId=null;await loadReviews(true);renderReviews(pid);
+ }catch(_){if(err)err.innerHTML='<p class="err">Review save nahi hua. Dobara try karein.</p>'}}
+async function deleteReview(id,pid){if(!confirm('Apna review delete kar dein?'))return;
+ try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:Object.assign(sbH(authToken()),{Prefer:'return=representation'})});
+  const d=await r.json().catch(()=>null);if(!r.ok||!Array.isArray(d)||!d.length)throw new Error('del');
+  revDraftStars=0;revEditingId=null;await loadReviews(true);renderReviews(pid);
+ }catch(_){alert('Review delete nahi hua. Dobara try karein.')}}
+
+
 function route(){document.body.classList.remove('clean-page');if(location.hash.includes('access_token=')||location.hash.includes('error=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='profile'){document.body.classList.add('clean-page');profilePage()}else if(parts[0]==='myorders'){document.body.classList.add('clean-page');myOrdersPage()}else if(parts[0]==='order'){document.body.classList.add('clean-page');orderDetailPage(parts[1])}else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
-addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route();else setTimeout(maybeProfilePrompt,600)});route();scanLazy();(window.requestIdleCallback?requestIdleCallback(()=>loadCustom(),{timeout:2500}):setTimeout(loadCustom,1500));(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
+addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route();else setTimeout(maybeProfilePrompt,600)});route();scanLazy();loadReviews();(window.requestIdleCallback?requestIdleCallback(()=>loadCustom(),{timeout:2500}):setTimeout(loadCustom,1500));(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
 function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
