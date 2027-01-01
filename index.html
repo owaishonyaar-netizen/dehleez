@@ -537,7 +537,7 @@ function ph(photo,cls,custom,eager){cls=cls||'';if(custom)return eager?'<div cla
 const lazyIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;if(el.dataset.bg){el.style.backgroundImage="url('"+el.dataset.bg+"')";delete el.dataset.bg}el.classList.remove('lazyph');lazyIO.unobserve(el)}})},{rootMargin:'700px 0px'}):null;
 function scanLazy(){document.querySelectorAll('.lazyph').forEach(el=>{if(lazyIO)lazyIO.observe(el);else if(el.dataset.bg){el.style.backgroundImage="url('"+el.dataset.bg+"')";delete el.dataset.bg;el.classList.remove('lazyph')}})}
 new MutationObserver(()=>scanLazy()).observe(document.getElementById('app'),{childList:true,subtree:true});
-function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'">'+ph(p.photos[0],'',p.customPhoto)+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></article>'}
+function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'">'+ph(p.photos[0],'',p.customPhoto,true)+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></article>'}
 let shown=40,currentList=[];
 function gridHTML(list){currentList=list;shown=42;return '<div class="grid" id="grid">'+list.slice(0,shown).map(card).join('')+'</div>'+(list.length>shown?'<button class="more" id="moreBtn" onclick="showMore()">Show more products ('+(list.length-shown)+' more)</button>':'')}
 function showMore(){shown+=42;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent='Show more products ('+(currentList.length-shown)+' more)'}}
@@ -584,8 +584,8 @@ function winterHTML(){
   const under=pickProducts(['5-in-1 Vegetable Slicer','Mini Speedy Vegetable Chopper','360 Degree Rotatable Adjustable Cleaning Mop','Large Capacity Clothes & Toys Organizer Basket'],6,p=>p.price<=1500&&!wids.has(p.id));
   if(!winter.length&&!under.length)return '';
   let h='<section class="winter" aria-label="Winter must-haves"><div class="wh"><div><p class="k">❄ Sardiyon ke liye</p><h2>Winter Must-Haves</h2><p class="sub">Heaters, hot water bag, humidifier and more for cold days. Delivery included — pay cash when your parcel arrives.</p></div><p class="pill">Cash on Delivery · No advance</p></div>';
-  if(winter.length)h+='<div class="wgrid">'+winter.map(p=>'<article class="wcard"><a href="#/product/'+p.id+'">'+ph(p.photos[0],'',p.customPhoto)+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></article>').join('')+'</div>';
-  if(under.length)h+='<div class="under"><div class="uh"><h3>Under Rs 1,500</h3><p>Delivery included in every price</p></div><div class="ugrid">'+under.map(p=>'<article class="ucard"><a href="#/product/'+p.id+'">'+ph(p.photos[0],'',p.customPhoto)+'</a><div style="flex:1;min-width:0"><a href="#/product/'+p.id+'"><span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></div></article>').join('')+'</div></div>';
+  if(winter.length)h+='<div class="wgrid">'+winter.map(p=>'<article class="wcard"><a href="#/product/'+p.id+'">'+ph(p.photos[0],'',p.customPhoto,true)+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></article>').join('')+'</div>';
+  if(under.length)h+='<div class="under"><div class="uh"><h3>Under Rs 1,500</h3><p>Delivery included in every price</p></div><div class="ugrid">'+under.map(p=>'<article class="ucard"><a href="#/product/'+p.id+'">'+ph(p.photos[0],'',p.customPhoto,true)+'</a><div style="flex:1;min-width:0"><a href="#/product/'+p.id+'"><span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></div></article>').join('')+'</div></div>';
   return h+'</section>';
 }
 function home(){
@@ -633,7 +633,7 @@ function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('
 function checkout(id,qty){catsHTML('');const p=P.find(x=>x.id==id);const q0=Math.max(1,Math.min(50,Number(qty)||1));
   app.innerHTML='<div class="checkwrap"><button class="back" onclick="history.back()">← Back to products</button><h1>Checkout</h1><p class="sub">Cash on Delivery. No advance payment. Pakistan only. Fill your details and place your order — pay cash when your parcel arrives.</p><div id="checkBody">'
   +'<form class="sheet" id="orderForm">'
-  +(p?'<div class="sumbox">'+ph(p.photos[0],'',p.customPhoto)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="d">Delivery included · Cash on Delivery</div><div class="tot" id="sumTotal">Total: '+rs(p.price*q0)+'<span>Pay cash when your parcel arrives.</span></div></div></div>'
+  +(p?'<div class="sumbox">'+ph(p.photos[0],'',p.customPhoto,true)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="d">Delivery included · Cash on Delivery</div><div class="tot" id="sumTotal">Total: '+rs(p.price*q0)+'<span>Pay cash when your parcel arrives.</span></div></div></div>'
      :'<div style="margin-bottom:16px"><label class="fl" for="f-item">Item name *</label><input class="fi" id="f-item" placeholder="Write the item you want"><p class="hint">We will confirm the price with you first.</p></div>')
   +'<div class="fgrid"><div><label class="fl" for="f-name">Full name *</label><input class="fi" id="f-name" placeholder="Your full name" autocomplete="name"></div>'
   +'<div><label class="fl" for="f-mobile">Mobile number *</label><input class="fi" id="f-mobile" placeholder="03XXXXXXXXX" inputmode="tel" autocomplete="tel"></div>'
@@ -816,7 +816,7 @@ function renderChatMsg(r,box){box=box||document.getElementById('waMsgs');if(!box
  if(r.message)inner+=esc(r.message);
  if(r.created_at)inner+='<span class="when">'+esc(new Date(r.created_at).toLocaleString())+'</span>';
  d.innerHTML=inner;row.appendChild(d);
- (r._products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0],'',p.customPhoto)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'">View</a><button class="buy2" onclick="buyNow('+p.id+')">Order karo</button></div></div>';row.appendChild(a)});
+ (r._products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0],'',p.customPhoto,true)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'">View</a><button class="buy2" onclick="buyNow('+p.id+')">Order karo</button></div></div>';row.appendChild(a)});
  box.appendChild(row);box.scrollTop=box.scrollHeight}
 function botAnswer(v){const q=v.toLowerCase();
  if(/assalam|salam|hello|hi\b/.test(q)&&q.length<30)return{text:'Wa-Alaikum-Assalam! Dehleez mein khush amdeed. Kis product ki qeemat ya maloomat chahiye? Naam likhein, main dikha dunga.'};
@@ -960,7 +960,7 @@ async function myOrdersPage(){catsHTML('');app.innerHTML='<h2 class="sec" style=
    if(email||ids.length){const r=await fetch(CFG.supabaseUrl+'/rest/v1/orders?'+q,{headers:sbH(custToken())});const d=await r.json();if(Array.isArray(d)&&d.length)rows=d;else{const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');rows=local.map(o=>({created_at:o.created_at,customer_name:o.name,phone:o.mobile,address:o.address+', '+o.city,items:[{item:o.item,qty:o.qty,price:o.price,product_id:o.product_id}],total:o.price*o.qty,status:'new'}))}}
   }catch(_){}
   if(!rows.length){el.innerHTML='<p>Abhi koi order nahi. <a href="#/" style="color:var(--green);font-weight:800">Products dekho aur order karo</a></p>';return}
-  el.innerHTML='<div class="ownlist">'+rows.map(o=>{const it=(o.items&&o.items[0])||{};const p=P.find(x=>x.id==it.product_id);return '<div class="ownrow" style="cursor:default">'+(p?ph(p.photos[0],'',p.customPhoto):'<span class="ownava">D</span>')+'<span class="mid"><b>'+esc(it.item||'Order')+' x '+esc(it.qty||1)+' — '+rs(o.total||0)+'</b><span>'+esc(new Date(o.created_at).toLocaleString())+' · '+esc(o.customer_name||'')+'</span><span><b>'+esc(statusText(o.status))+'</b></span></span></div>'}).join('')+'</div>'};
+  el.innerHTML='<div class="ownlist">'+rows.map(o=>{const it=(o.items&&o.items[0])||{};const p=P.find(x=>x.id==it.product_id);return '<div class="ownrow" style="cursor:default">'+(p?ph(p.photos[0],'',p.customPhoto,true):'<span class="ownava">D</span>')+'<span class="mid"><b>'+esc(it.item||'Order')+' x '+esc(it.qty||1)+' — '+rs(o.total||0)+'</b><span>'+esc(new Date(o.created_at).toLocaleString())+' · '+esc(o.customer_name||'')+'</span><span><b>'+esc(statusText(o.status))+'</b></span></span></div>'}).join('')+'</div>'};
  await load();clearInterval(orderPoll);orderPoll=setInterval(load,8000);scrollTo(0,0)}
 function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><p>Order load ho raha hai…</p></div>';
  (async()=>{await ensureAuth();const el=document.getElementById('orderDetail');
@@ -970,7 +970,7 @@ function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><
    const it=(o.items&&o.items[0])||{};const p=P.find(x=>x.id==it.product_id);
    el.innerHTML='<button class="wa-sess" style="width:auto" onclick="location.hash=\'#/owner\'">← Saaray orders</button>'
    +'<div style="max-width:640px;margin:14px auto;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff">'
-   +(p?'<div class="card" style="border:0;box-shadow:none;padding:0">'+ph(p.photos[0],'',p.customPhoto)+'</div>':'')
+   +(p?'<div class="card" style="border:0;box-shadow:none;padding:0">'+ph(p.photos[0],'',p.customPhoto,true)+'</div>':'')
    +'<div style="padding:18px"><h2 style="margin:0 0 6px">'+esc(it.item||'Order')+'</h2><p style="font-size:20px;font-weight:800;margin:4px 0">'+rs(o.total||0)+' <span style="font-size:13px;color:var(--dim)">x '+esc(it.qty||1)+' · delivery shamil</span></p>'
    +'<p><b>Status:</b> '+esc(statusText(o.status))+'</p><hr style="border:0;border-top:1px solid var(--border)">'
    +'<p><b>Customer:</b> '+esc(o.customer_name||'')+'<br><b>Phone:</b> '+esc(o.phone||'')+'<br><b>Address:</b> '+esc(o.address||'')+'<br><b>Note:</b> '+esc(o.notes||'')+'<br><b>Waqt:</b> '+esc(new Date(o.created_at).toLocaleString())+'</p>'
@@ -990,7 +990,7 @@ addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{upda
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
 function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
 function showSuggest(){const q=si.value.trim();const list=q?searchMatches(q).slice(0,8):searchMatches('heater').slice(0,0).concat(P.filter(p=>/lint remover|heater|blender|humidifier/i.test(p.name)).slice(0,5));
-  sg.innerHTML=(q?'':'<p class="pop">Popular searches</p>')+(list.length?list.map(p=>'<a href="#/search/'+encodeURIComponent(p.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#707070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'+ph(p.photos[0],'',p.customPhoto)+'<span class="nm">'+highlight(p.name,q)+'<small>'+esc(p.cat)+'</small></span><span class="pr">'+rs(p.price)+'</span></a>').join('')
+  sg.innerHTML=(q?'':'<p class="pop">Popular searches</p>')+(list.length?list.map(p=>'<a href="#/search/'+encodeURIComponent(p.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#707070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'+ph(p.photos[0],'',p.customPhoto,true)+'<span class="nm">'+highlight(p.name,q)+'<small>'+esc(p.cat)+'</small></span><span class="pr">'+rs(p.price)+'</span></a>').join('')
   :'<a href="#/search/'+encodeURIComponent(q)+'"><span class="nm"><b>Search for “'+esc(q)+'”</b><small>Not listed? You can still order it by name.</small></span></a>');
   sg.classList.add('open')}
 si.addEventListener('input',showSuggest);si.addEventListener('focus',showSuggest);
@@ -1002,7 +1002,7 @@ let chatStarted=false;
 function toggleChat(){location.hash='#/chat'}
 function openChatSeed(text){sessionStorage.setItem('dehleez_chat_seed',text);location.hash='#/chat'}
 function addMsg(who,text,products){const m=document.getElementById('waMsgs');if(!m)return;const row=document.createElement('div');row.className='msgrow '+who;const d=document.createElement('div');d.className='msg '+who;d.textContent=text;row.appendChild(d);
-  (products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0],'',p.customPhoto)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'" >View</a><button class="buy2" onclick="buyNow('+p.id+')"">Buy Now</button></div></div>';row.appendChild(a)});
+  (products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0],'',p.customPhoto,true)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'" >View</a><button class="buy2" onclick="buyNow('+p.id+')"">Buy Now</button></div></div>';row.appendChild(a)});
   m.appendChild(row);m.scrollTop=m.scrollHeight}
 function sendChat(raw){if(location.hash.startsWith('#/chat'))sendChatPage(raw);else openChatSeed(raw)}
 // Snowfall (28 flakes, same as internal)
