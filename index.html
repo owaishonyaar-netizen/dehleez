@@ -513,6 +513,15 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 #ownerBtn{background:var(--green);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800}
 #authBtn{background:#07332a;color:#fff;border-radius:999px;padding:9px 18px;font-weight:800;white-space:nowrap}
 #authBtn:hover{background:var(--green)}
+#authBtn.headava{width:44px;height:44px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;overflow:hidden;flex:0 0 auto}
+#authBtn.headava img{width:100%;height:100%;object-fit:cover;display:block}
+#headMenu{position:fixed;top:64px;right:14px;z-index:9999;width:250px;background:#fff;color:#111;border:1px solid var(--border);border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.25);padding:16px}
+#headMenu .hmx{position:absolute;top:8px;right:12px;background:none;border:0;font-size:22px;cursor:pointer;color:#333;line-height:1}
+#headMenu .hmdp{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;overflow:hidden;margin:4px auto 8px}
+#headMenu .hmdp img{width:100%;height:100%;object-fit:cover}
+#headMenu .hmname{text-align:center;font-weight:800;font-size:17px;margin-bottom:12px;word-break:break-word}
+#headMenu button.hmbtn{display:block;width:100%;padding:12px;margin:7px 0;border-radius:12px;border:1px solid var(--border);background:#fff;font-weight:800;cursor:pointer;font-size:15px}
+#headMenu button.hmbtn.logout{color:#c0392b;border-color:#f0c9c4}
 #authName{font-size:13px;font-weight:700;color:#07332a;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .oauthbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 16px;margin:8px 0;border-radius:999px;font-weight:800;font-size:15px;border:1.5px solid #dadce0;background:#fff;color:#1f1f1f}
 .oauthbtn:hover{background:#f7f7f7}
@@ -523,8 +532,8 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 .ordiv{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px;margin:14px 0 6px}
 .ordiv:before,.ordiv:after{content:'';flex:1;border-top:1px solid var(--border)}
 .wa-auth .oauthbtn{width:auto;padding:8px 14px;margin:4px 4px 4px 0;font-size:14px;display:inline-flex}
-@media(max-width:900px){.hrow{gap:8px}.logo{font-size:21px;gap:7px;flex:0 0 auto}.logo img{width:40px;height:40px}.hbtns{margin-left:auto;flex:0 0 auto;gap:5px}.hbtns #authBtn{display:inline-block!important;padding:8px 11px;font-size:13px}#authName{display:none}.chatbtn{padding:8px 11px;font-size:13px}.searchwrap{order:3;flex-basis:100%}}
-@media(max-width:400px){.logo{font-size:19px}.logo img{width:36px;height:36px}.hbtns #authBtn{padding:7px 9px;font-size:12px}.chatbtn{padding:7px 9px;font-size:12px}}
+@media(max-width:900px){.hrow{gap:8px}.logo{font-size:21px;gap:7px;flex:0 0 auto}.logo img{width:40px;height:40px}.hbtns{margin-left:auto;flex:0 0 auto;gap:5px}.hbtns #authBtn{display:inline-block!important;padding:8px 11px;font-size:13px}.hbtns #authBtn.headava{display:inline-flex!important;padding:0;width:42px;height:42px;font-size:17px}#authName{display:none}.chatbtn{padding:8px 11px;font-size:13px}.searchwrap{order:3;flex-basis:100%}}
+@media(max-width:400px){.logo{font-size:19px}.logo img{width:36px;height:36px}.hbtns #authBtn{padding:7px 9px;font-size:12px}.hbtns #authBtn.headava{padding:0;width:40px;height:40px}.chatbtn{padding:7px 9px;font-size:12px}}
 .tikprof{max-width:760px;margin:0 auto;padding:18px 14px 40px;text-align:center}
 .tikprof .dp{width:104px;height:104px;border-radius:999px;object-fit:cover;margin:0 auto;display:block;background:var(--green);color:#fff;font-size:42px;font-weight:900;line-height:104px}
 .tikprof h2{margin:12px 0 2px;font-size:24px}.tikprof .un{color:var(--dim);font-weight:700}.tikprof .bio{max-width:480px;margin:10px auto;color:#333;line-height:1.5}
@@ -1071,7 +1080,7 @@ function renderAuth(){const el=document.getElementById('waAuth');const email=cus
  if(!el)return;
  if(email){const pf=getProfile();el.innerHTML=((pf&&(pf.dpUrl||pf.dp))?'<img class="msgdp" src="'+esc(pf.dpUrl||pf.dp)+'" alt="DP">':'')+'<span>Assalamualaikum, <b>'+esc(isOwner()?ownerProfile().name:custName())+'</b>'+(!isOwner()&&profileSub()?' <span style="color:var(--dim)">'+esc(profileSub())+'</span>':'')+'</span>'+(isOwner()?'<button onclick="showOwnerInfo()">Meri Profile</button><button onclick="openProfile(true)">Edit Profile</button><button onclick="location.hash=\'#/owner\'">Owner Panel</button>':'<button onclick="openProfile(true)">'+(pf?'Edit Profile':'Create Profile')+'</button><button onclick="location.hash=\'#/myorders\'">Mere Orders</button>')+'<button onclick="custSignOut()">Sign out</button>';return}
  el.innerHTML='<b>Login / Signup</b> '+oauthBtnsHTML()+'<input id="cuEmail" type="email" placeholder="Email"><input id="cuPass" type="password" placeholder="Password"><button onclick="custLogin()">Login</button><button onclick="custSignup()">Signup</button><span id="cuMsg" style="color:var(--dim)"></span>'}
-function updateAuthBtn(){const b=document.getElementById('authBtn');const em=authEmail();if(b)b.textContent=isLoggedIn()?'Sign out':'Login / Sign in';
+function updateAuthBtn(){const b=document.getElementById('authBtn');const em=authEmail();if(b){if(isLoggedIn()){const pf2=getProfile();const dp2=isOwner()?ownerProfile().dp:((pf2&&(pf2.dpUrl||pf2.dp))||'');const nm2=isOwner()?ownerProfile().name:custName();b.classList.add('headava');b.title=nm2;b.innerHTML=dp2?'<img src="'+esc(dp2)+'" alt="Profile DP">':esc((nm2||'C').slice(0,1).toUpperCase())}else{b.classList.remove('headava');b.title='';b.textContent='Login / Sign in';closeHeadMenu()}}
  const pf=getProfile();const n=document.getElementById('authName');if(n){n.textContent=em?('Assalamualaikum, '+(isOwner()?ownerProfile().name:custName())):'';n.style.display=em?'':'none'}
  const ba=document.getElementById('bottomProfileAva');if(ba){const dp=em?(isOwner()?ownerProfile().dp:((pf&&(pf.dpUrl||pf.dp))||'')):'';const nm=em?(isOwner()?ownerProfile().name:custName()):'';ba.outerHTML=dp?'<img class="bnava" id="bottomProfileAva" src="'+esc(dp)+'" alt="Profile DP">':'<span class="bnava" id="bottomProfileAva">'+(nm?esc(nm.slice(0,1).toUpperCase()):'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>')+'</span>'}
  const o=document.getElementById('ownerBtn');if(o)o.style.display=isOwner()?'inline-block':'none'}
@@ -1085,7 +1094,9 @@ async function custLogin(){const email=document.getElementById('cuEmail').value.
  if(d.access_token){saveSession(d,email);afterLogin()}
  else m.textContent='Login nahi hua, email ya password galat hai.'}
 function custSignOut(){clearSession();updateAuthBtn();if(location.hash.startsWith('#/chat'))chatPage();else if(location.hash.startsWith('#/owner'))owner();else route()}
-function headerAuth(){if(isLoggedIn())custSignOut();else requireLogin('Email se login karein. Owner wali email se Owner Panel khulay ga, customer email se chat history aur orders ayenge.','')}
+function closeHeadMenu(){const m=document.getElementById('headMenu');if(m)m.remove()}
+function toggleHeadMenu(){if(document.getElementById('headMenu')){closeHeadMenu();return}const pf=getProfile();const dp=isOwner()?ownerProfile().dp:((pf&&(pf.dpUrl||pf.dp))||'');const nm=isOwner()?ownerProfile().name:custName();const m=document.createElement('div');m.id='headMenu';m.innerHTML='<button class="hmx" aria-label="Band karo" onclick="closeHeadMenu()">✕</button><div class="hmdp">'+(dp?'<img src="'+esc(dp)+'" alt="DP">':esc((nm||'C').slice(0,1).toUpperCase()))+'</div><div class="hmname">'+esc(nm)+'</div><button class="hmbtn" onclick="closeHeadMenu();location.hash=\'#/profile\'">See Profile</button><button class="hmbtn logout" onclick="closeHeadMenu();custSignOut()">Logout</button>';document.body.appendChild(m);setTimeout(()=>document.addEventListener('click',function h(e){if(!m.contains(e.target)&&e.target.id!=='authBtn'&&!document.getElementById('authBtn').contains(e.target)){closeHeadMenu();document.removeEventListener('click',h)}}),0)}
+function headerAuth(){if(isLoggedIn())toggleHeadMenu();else requireLogin('Email se login karein. Owner wali email se Owner Panel khulay ga, customer email se chat history aur orders ayenge.','')}
 function setChatMode(m){if(m===chatMode){loadSessions();return}chatMode=m;localStorage.setItem('dehleez_chat_mode',m);
  const prev=mySessions().find(x=>(x.mode||'ai')===m);
  if(prev){currentSession=prev.id}else{currentSession=uid();touchSession(currentSession,'Nayi chat',m)}
