@@ -283,6 +283,7 @@ footer .cols{grid-template-columns:repeat(2,1fr);gap:26px 16px}.pakwrap{display:
 .shopnow,.buy,.more,.orderby button,.searchbar button,.chatform button,.chatprod .buy2{position:relative;overflow:hidden;background:#2fe673!important;color:#111!important;border:1px solid #111!important;border-radius:999px;font-weight:700;transition:color .35s ease;box-shadow:inset 0 0 0 0 #161616}
 .shopnow:hover,.buy:hover,.more:hover,.orderby button:hover,.searchbar button:hover,.chatform button:hover,.chatprod .buy2:hover{color:#fff!important;box-shadow:inset 0 -90px 0 0 #161616;transition:box-shadow .45s ease,color .35s ease}
 .shopnow:active,.buy:active,.more:active,.orderby button:active{box-shadow:inset 0 -90px 0 0 #161616;color:#fff!important}
+@keyframes pageIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}#app.pagein{animation:pageIn .5s cubic-bezier(.22,.8,.3,1)}@media(prefers-reduced-motion:reduce){#app.pagein{animation:none}}
 </style>
 </head>
 <body>
@@ -471,7 +472,7 @@ function owner(tab){tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl
   else body=(backend?'<p>Backend connect hai, orders wahan save hote hain.</p>':'<div class="notice" style="padding:24px"><p><b>Backend abhi connect nahi hai.</b></p><p style="color:var(--dim)">Asal customer orders abhi Facebook message se aayenge. Neeche sirf is browser ke test orders hain.</p></div>')+(local.length?'<table style="margin-top:16px"><tr><th>Cheez</th><th>Naam</th><th>Mobile</th><th>Sheher</th></tr>'+local.map(o=>'<tr><td>'+esc(o.item)+'</td><td>'+esc(o.name)+'</td><td>'+esc(o.mobile)+'</td><td>'+esc(o.city)+'</td></tr>').join('')+'</table>':'<p>Is browser mein koi test order nahi.</p>');
   app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2><div class="tabs">'+['orders','chats','products'].map(t=>'<button class="'+(t===tab?'on':'')+'" onclick="owner(\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
 function route(){clearInterval(heroTimer);const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);
-  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else if(parts[0]==='page')infoPage(parts[1]);else home()}
+  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
 addEventListener('hashchange',route);route();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
