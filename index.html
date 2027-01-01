@@ -4,231 +4,467 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dehleez — Cash on Delivery Pakistan</title>
-<meta name="description" content="Dehleez online store. Ghar ki zaroorat ki cheezein, Cash on Delivery poore Pakistan mein, koi advance nahi.">
+<meta name="description" content="Dehleez Official Store. Cash on Delivery all over Pakistan. No advance payment. Prices include delivery.">
 <link rel="icon" href="logo.png">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#17211b;background:#fff}
-a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
-.top{background:#0b3d2e;color:#fff;text-align:center;padding:8px;font-size:14px}
-header{display:flex;gap:14px;align-items:center;padding:14px 28px;border-bottom:1px solid #e3e8e4;position:sticky;top:0;background:#fff;z-index:20}
-.logo{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:800;color:#0b3d2e;white-space:nowrap}
-.logo img{width:46px;height:46px;border-radius:10px}
-.searchwrap{margin-left:auto;width:min(560px,48vw);position:relative}
-.searchbar{display:flex;border:2px solid #0b3d2e;border-radius:26px;overflow:hidden}
-.searchbar input{flex:1;border:0;padding:13px 16px;font-size:16px;outline:none;min-width:0}
-.searchbar button{background:#0b3d2e;color:#fff;border:0;padding:0 24px;font-weight:700}
-.suggest{position:absolute;left:0;right:0;top:52px;background:#fff;border:1px solid #d8e0da;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.15);overflow:hidden;display:none;z-index:30}
-.suggest a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid #eef2ef}
-.suggest a:hover{background:#f2f7f3}.suggest .ph{width:46px;height:46px;flex:0 0 46px}
-.chatbtn{background:#e9f4ec;border:1px solid #bcd8c3;border-radius:22px;padding:11px 18px;font-weight:700;color:#0b3d2e;white-space:nowrap}
-.cats{display:flex;gap:10px;padding:12px 28px;overflow-x:auto;border-bottom:1px solid #eef2ef}
-.cats a{padding:9px 18px;border:1px solid #cfdcd2;border-radius:20px;white-space:nowrap;font-weight:700}
-.cats a.on{background:#0b3d2e;color:#fff}
-main{max-width:none;margin:0;padding:18px 28px}
-.banner{background:linear-gradient(120deg,#0b3d2e,#14634b);color:#fff;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 44px;min-height:260px}
-.banner h1{font-size:38px;margin:0 0 8px}.banner p{font-size:18px;margin:4px 0}
-.banner .ph{width:240px;height:240px;flex:0 0 240px;border-radius:16px}
-.banner button,.buy{background:#f5b301;border:0;border-radius:24px;padding:12px 26px;font-weight:800;font-size:16px}
-.dots{text-align:center;padding:10px}.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9d6cc;margin:0 4px}.dots span.on{background:#0b3d2e}
-h2{margin:26px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
-.card{border:1px solid #e3e8e4;border-radius:16px;padding:12px;background:#fff}
-.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.09)}
-.ph{background-repeat:no-repeat;background-size:500% 500%;border-radius:12px;background-color:#f2f5f2}
-.card .ph{width:100%;aspect-ratio:1}
-.card h3{font-size:15px;line-height:1.35;height:40px;overflow:hidden;margin:10px 0 6px}
-.price{font-size:19px;font-weight:800;color:#0b3d2e}.cod{font-size:13px;color:#5b6b60}
-.card .buy{width:100%;margin-top:10px;padding:10px}
-.more{display:block;margin:24px auto;background:#0b3d2e;color:#fff;border:0;border-radius:24px;padding:13px 34px;font-weight:800}
-.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
-.strip div{background:#eef6f0;border-radius:16px;padding:18px;font-weight:700}
-footer{background:#0b3d2e;color:#fff;margin-top:40px;padding:34px 18px}
-footer .cols{max-width:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
-footer a{display:block;margin:7px 0;opacity:.92}
-.pwrap{display:grid;grid-template-columns:minmax(340px,680px) 1fr;gap:40px;align-items:start}
-.sheet{background:#f7faf7;border:1px solid #dfe9e1;border-radius:18px;padding:22px;margin-top:18px}
-.sheet .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e3ece5}
-.sheet .buy{width:100%;margin-top:16px;padding:15px;font-size:18px}
-.checkout{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:34px;align-items:start}
-.pwrap .main{width:100%;aspect-ratio:1}
-.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.thumbs .ph{width:74px;height:74px;border:2px solid transparent;cursor:pointer}
-.thumbs .ph.on{border-color:#0b3d2e}
-form label{display:block;font-weight:700;margin:14px 0 6px}
-form input,form textarea{width:100%;padding:13px;border:1px solid #cbd8ce;border-radius:12px;font-size:16px}
-.notice{background:#fff7df;border:1px solid #eed88a;border-radius:14px;padding:16px;margin:16px 0}
-.chatbox{position:fixed;right:16px;bottom:16px;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 90px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:none;flex-direction:column;z-index:50;overflow:hidden}
+:root{--bg:#fff;--surface:#fff;--surface-alt:#f7f7f7;--text:#191919;--dim:#707070;--border:#e5e5e5;--accent:#07332a;--green:#128c4b;--gold:#d4a72c;--radius:14px}
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg)}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit;background:none;border:0;color:inherit}
+img{max-width:100%}
+.top{background:#07332a;color:#fff;text-align:center;padding:6px 16px;font-size:12px;font-weight:600}
+header.site{position:sticky;top:0;z-index:40;border-bottom:1px solid #dcebf2;background:#f4fafc}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 16px;max-width:none}
+.logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.logo img{width:36px;height:36px;border-radius:8px;object-fit:cover}
+.searchwrap{position:relative;margin-left:auto;width:min(560px,52vw)}
+.searchbar{display:flex}
+.searchbar input{flex:1;min-width:0;border:2px solid #191919;border-right:0;border-radius:999px 0 0 999px;padding:9px 16px;font-size:16px;outline:none;background:#fff}
+.searchbar button{background:#07332a;color:#fff;border-radius:0 999px 999px 0;padding:0 20px;font-weight:700}
+.suggest{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:50;max-height:70vh;overflow-y:auto;background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.18);padding:6px 0;display:none}
+.suggest.open{display:block}
+.suggest .pop{padding:8px 16px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.suggest a{display:flex;align-items:center;gap:12px;padding:8px 12px}
+.suggest a:hover,.suggest a.on{background:#eef6f1}
+.suggest .ph{width:44px;height:44px;flex:0 0 44px;border:1px solid var(--border);border-radius:8px}
+.suggest .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.suggest .nm small{display:block;color:var(--dim);font-size:12px}
+.suggest .pr{font-weight:700;font-size:14px}
+.hbtns{display:flex;align-items:center;gap:6px}
+.hbtns .plain{padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600}
+.hbtns .plain:hover{background:var(--surface-alt)}
+.chatbtn{background:var(--green);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}
+nav.cats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0 16px 6px}
+nav.cats a{padding:4px 12px;border-radius:999px;font-size:14px;color:var(--dim)}
+nav.cats a.on{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+nav.cats .note{margin-left:auto;font-size:12px;color:var(--dim)}
+main{padding:0 16px 64px;max-width:none}
+.ph{background-repeat:no-repeat;background-size:500% 500%;background-color:#f2f5f2;border-radius:12px}
+.hero{position:relative;margin-top:12px;height:308px;overflow:hidden;border-radius:16px;color:#fff}
+.slide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s}
+.slide.on{opacity:1;pointer-events:auto}
+.slide .in{display:flex;height:100%;align-items:center;gap:24px;padding:0 40px 32px}
+.slide .txt{flex:1;min-width:0}
+.slide .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.slide h1{margin:6px 0 0;font-size:36px;line-height:1.15;font-weight:800}
+.slide .pn{margin:6px 0 0;font-size:16px;color:rgba(236,253,245,.9);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.slide .pp{margin:2px 0 0;font-size:18px;font-weight:800}
+.slide .pd{margin:0;font-size:14px;color:rgba(236,253,245,.75)}
+.shopnow{margin-top:14px;background:var(--gold);color:#1a1405;border-radius:999px;padding:10px 24px;font-weight:800}
+.slide .ph{width:208px;height:208px;flex:0 0 208px;border-radius:16px;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.dots{position:absolute;left:40px;bottom:14px;z-index:2;display:flex;gap:4px;align-items:center}
+.dots button{height:8px;width:8px;border-radius:999px;background:rgba(255,255,255,.45);padding:0}
+.dots button.on{width:20px;background:#fff}
+.arrows{position:absolute;right:12px;bottom:12px;z-index:2;display:flex;gap:6px}
+.arrows button{width:36px;height:36px;border-radius:999px;background:#fff;color:#07332a;font-size:18px;font-weight:700;display:flex;align-items:center;justify-content:center}
+section.block{padding-top:20px}
+h2.sec{font-size:18px;font-weight:700;margin:0;padding:0 4px}
+h2.sec span{font-size:14px;font-weight:400;color:var(--dim)}
+.grid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:16px}
+.card{display:flex;flex-direction:column}
+.card .ph{width:100%;aspect-ratio:1;border:1px solid var(--border)}
+.card .nm{margin-top:8px;padding:0 2px;font-size:15px;line-height:1.35;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .pr{padding:0 2px;font-size:18px;font-weight:700}
+.card .cd{padding:0 2px;font-size:12px;color:var(--dim)}
+.buy{margin-top:10px;width:100%;background:var(--green);color:#fff;border-radius:999px;padding:10px;font-weight:700}
+.more{display:block;margin:24px auto 0;border:2px solid #07332a;color:#07332a;border-radius:999px;padding:12px 32px;font-weight:700}
+.cathead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
+.cathead a{font-size:14px;font-weight:700;color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.winter{margin-top:40px;overflow:hidden;border-radius:24px;background:#07332a;color:#fff}
+.winter .wh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding:20px 24px 0}
+.winter .k{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.winter h2{margin:4px 0 0;font-size:30px;font-weight:800}
+.winter .sub{margin:4px 0 0;max-width:576px;font-size:14px;color:rgba(236,253,245,.85)}
+.winter .pill{background:rgba(255,255,255,.1);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;padding:16px 24px 0}
+.wcard{background:#fff;color:var(--text);border-radius:16px;padding:10px;display:flex;flex-direction:column}
+.wcard .ph{width:100%;aspect-ratio:1;border:1px solid var(--border)}
+.wcard .nm{margin-top:8px;font-size:15px;font-weight:600;line-height:1.35;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.under{margin:20px 24px 20px;background:#f4fafc;color:var(--text);border-radius:16px;padding:20px}
+.under .uh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.under h3{margin:0;font-size:18px;font-weight:800}
+.under .uh p{margin:0;font-size:12px;font-weight:600;color:var(--dim)}
+.ugrid{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.ucard{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--border);border-radius:16px;padding:10px}
+.ucard .ph{width:64px;height:64px;flex:0 0 64px;border:1px solid var(--border)}
+.ucard .nm{font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ucard .pr{font-weight:800;color:var(--green)}
+.ucard .buy{width:auto;margin-top:4px;background:#07332a;padding:6px 16px;font-size:14px}
+.orderby{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;border-top:1px solid var(--border);padding:16px 4px 0;font-size:14px}
+.orderby p{flex:1;margin:0}.orderby .dim{color:var(--dim)}
+.orderby button{border:2px solid #191919;border-radius:999px;padding:8px 20px;font-size:14px;font-weight:700}
+.trust{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.trust div{border:1px solid var(--border);border-radius:16px;padding:16px}
+.trust b{display:block}.trust span{font-size:14px;color:var(--dim)}
+footer.site{margin-top:40px;border-top:1px solid var(--border);padding:32px 0 8px}
+footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+footer h2{font-size:16px;font-weight:700;margin:0}
+footer ul{list-style:none;margin:12px 0 0;padding:0}
+footer li{margin:0 0 6px;font-size:14px;color:var(--dim)}
+footer li a,footer li button{padding:4px 0;font-size:14px;color:var(--dim);text-align:left}
+footer li a:hover,footer li button:hover{color:var(--text);text-decoration:underline}
+.fblink{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--dim)}
+.fblink .f{width:24px;height:24px;border-radius:999px;background:#07332a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.country{margin-top:20px;font-size:14px;font-weight:700}
+.countrybox{display:inline-block;margin-top:8px;border:1px solid var(--border);border-radius:8px;padding:8px 16px;font-size:14px}
+.copy{margin-top:40px;border-top:1px solid var(--border);padding-top:16px;font-size:12px;color:var(--dim)}
+.back{margin-top:12px;padding:6px 8px;border-radius:999px;font-size:14px;font-weight:600;color:var(--dim)}
+.back:hover{color:var(--text)}
+.crumb{padding:0 4px;font-size:14px;color:var(--dim)}
+.crumb a{font-weight:600;color:var(--green)}
+.pwrap{margin-top:12px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px}
+.pwrap .main{width:100%;aspect-ratio:1;border:1px solid var(--border);border-radius:16px}
+.thumbs{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.thumbs button{border:2px solid var(--border);border-radius:12px;overflow:hidden;padding:0}
+.thumbs button.on{border-color:var(--green)}
+.thumbs .ph{width:80px;height:80px;border-radius:0}
+.phnote{margin-top:8px;font-size:12px;color:var(--dim)}
+.pinfo h1{margin:0;font-size:30px;line-height:1.25;font-weight:700}
+.pinfo .store{margin-top:6px;font-size:14px;color:var(--dim)}
+.pricebox{margin-top:16px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0}
+.pricebox .pr{font-size:30px;font-weight:800}
+.pricebox .g{margin-top:4px;font-size:14px;font-weight:600;color:var(--green)}
+.pricebox .d{margin-top:4px;font-size:14px;color:var(--dim)}
+.qtyrow{margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:1px solid var(--border);border-radius:999px}
+.qty button{width:40px;height:40px;font-size:18px;font-weight:700}
+.qty input{width:48px;text-align:center;font-size:16px;font-weight:700;border:0;outline:none}
+.bigbuy{margin-top:20px;width:100%;max-width:384px;background:var(--green);color:#fff;border-radius:999px;padding:14px;font-size:18px;font-weight:800}
+.askchat{margin-top:10px;width:100%;max-width:384px;border:2px solid var(--green);color:var(--green);border-radius:999px;padding:12px;font-weight:700}
+.askfb{display:block;margin-top:8px;width:100%;max-width:384px;text-align:center;padding:4px 0;font-size:14px;font-weight:600;color:var(--dim);text-decoration:underline;text-underline-offset:2px}
+.deliv{margin-top:20px;background:#f4fafc;border-radius:16px;padding:16px;font-size:14px}
+.deliv b{font-weight:800}.deliv ul{margin:8px 0 0;padding:0;list-style:none;color:var(--dim)}
+.deliv li{margin:6px 0}
+.about{margin-top:40px;border-top:1px solid var(--border);padding-top:24px}
+.about h2{font-size:20px;font-weight:800;margin:0}
+.about p,.about ul{max-width:768px;font-size:15px;line-height:1.6}
+.about ul{padding-left:20px}
+.details{margin-top:32px}
+.details dl{margin-top:12px;max-width:768px;border:1px solid var(--border);border-radius:16px;overflow:hidden;font-size:15px}
+.details .r{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:10px 16px}
+.details .r:nth-child(odd){background:#f4fafc}
+.details dt{font-weight:700}.details dd{margin:0}
+.checkwrap{max-width:768px;margin:0 auto}
+.checkwrap h1{margin:4px 0 0;padding:0 4px;font-size:24px;font-weight:700}
+.checkwrap .sub{padding:0 4px;font-size:14px;color:var(--dim)}
+form.sheet{margin-top:12px;border:1px solid var(--border);border-radius:16px;background:#fff;padding:20px}
+.sumbox{margin-bottom:20px;display:flex;gap:16px;background:var(--surface-alt);border-radius:12px;padding:16px}
+.sumbox .ph{width:128px;height:128px;flex:0 0 128px;border:1px solid var(--border)}
+.sumbox .nm{font-size:18px;font-weight:700;line-height:1.35}
+.sumbox .pr{margin-top:6px;font-size:24px;font-weight:800}
+.sumbox .d{font-size:14px;color:var(--dim)}
+.sumbox .tot{margin-top:8px;border-top:1px solid var(--border);padding-top:8px;font-weight:700}
+.sumbox .tot span{display:block;font-size:14px;font-weight:400;color:var(--dim)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label.fl{display:block;margin-bottom:4px;font-size:14px;font-weight:600}
+input.fi,textarea.fi{width:100%;border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:16px;outline:none;background:#fff}
+input.fi:focus,textarea.fi:focus{border-color:var(--green)}
+.hint{margin-top:4px;font-size:12px;color:var(--dim)}
+.err{margin-top:16px;background:#fef2f2;color:#b91c1c;border-radius:12px;padding:12px 16px;font-weight:700}
+.place{margin-top:16px;width:100%;background:var(--green);color:#fff;border-radius:999px;padding:14px;font-size:18px;font-weight:800}
+.placenote{margin-top:12px;text-align:center;font-size:14px;color:var(--dim)}
+.orbox{margin-top:20px;border-top:1px solid var(--border);padding-top:16px}
+.orbox p{text-align:center;font-size:14px;font-weight:600;color:var(--dim);margin:0}
+.orbtns{margin-top:10px;display:flex;gap:10px}
+.orbtns button,.orbtns a{flex:1;border-radius:999px;padding:10px;font-weight:700;text-align:center}
+.orbtns button{border:2px solid #07332a;color:#07332a}
+.orbtns a{background:#07332a;color:#fff}
+.placed{margin-top:12px;border:1px solid #a7f3d0;background:#ecfdf5;border-radius:16px;padding:32px;text-align:center}
+.placed .tick{font-size:36px}
+.placed h2{margin:8px 0 0;font-size:24px;font-weight:800;color:#064e3b}
+.placed p{color:rgba(6,78,59,.85);max-width:448px;margin:8px auto 0}
+.bottomnav{display:none}
+.chatfab{position:fixed;right:16px;bottom:24px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:999px;padding:12px 20px 12px 16px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.chatbox{position:fixed;right:20px;bottom:24px;z-index:50;width:min(94vw,390px);max-height:72dvh;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:24px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .chatbox.open{display:flex}
-.chathead{background:#0b3d2e;color:#fff;padding:15px;font-weight:800;display:flex;justify-content:space-between}
-.chathead button{background:none;border:0;color:#fff;font-size:20px}
-.msgs{flex:1;overflow-y:auto;padding:14px;background:#f4f7f4}
-.msg{max-width:85%;padding:10px 13px;border-radius:15px;margin:8px 0;line-height:1.4;white-space:pre-wrap}
-.msg.bot{background:#fff}.msg.me{background:#d9efdf;margin-left:auto}
-.msg .ph{width:120px;height:120px;margin:6px 0}
-.chatform{display:flex;border-top:1px solid #e0e7e1}.chatform input{flex:1;border:0;padding:14px;outline:none;min-width:0}
-.chatform button{background:#0b3d2e;color:#fff;border:0;padding:0 20px;font-weight:800}
-table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e5eae6;padding:10px;text-align:left;vertical-align:top}
-.tabs{display:flex;gap:10px;margin:16px 0}.tabs button{padding:10px 20px;border-radius:20px;border:1px solid #cfdcd2;background:#fff;font-weight:700}.tabs button.on{background:#0b3d2e;color:#fff}
-.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
-.snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.75;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(110vh)}}
-@media(max-width:720px){
-.top{font-size:12px;padding:7px 6px;line-height:1.35}
-header{flex-wrap:wrap;padding:10px 12px;gap:10px}
-.logo{font-size:24px}.logo img{width:38px;height:38px}
-.chatbtn{margin-left:auto;padding:9px 16px}
-.searchwrap{order:3;flex-basis:100%;width:auto;margin-left:0}
-.searchbar input{padding:12px 14px}.searchbar button{padding:0 18px}
-.cats{padding:10px 12px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
-main{padding:12px}
-.banner{flex-direction:column;text-align:center;padding:20px 16px;gap:14px;min-height:0}
-.banner h1{font-size:26px;line-height:1.2}.banner p{font-size:16px}
-.banner .ph{width:170px;height:170px;flex-basis:170px}
-.grid{grid-template-columns:repeat(2,1fr);gap:10px}
-.card{padding:9px}.card h3{font-size:14px;height:38px}
-.price{font-size:17px}.cod{font-size:12px}
-.strip{grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
-.strip div{padding:13px;font-size:14px}
-.pwrap{grid-template-columns:1fr;gap:18px}
-.checkout{grid-template-columns:1fr;gap:18px}
-.banner{padding:20px 16px}
-footer .cols{grid-template-columns:repeat(2,1fr);gap:16px}
-h2{font-size:21px;margin:20px 0 12px}
-}
+.chathead{display:flex;align-items:center;gap:12px;background:#07332a;color:#fff;padding:12px 16px}
+.chathead img{width:40px;height:40px;border-radius:999px;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.chathead .t{flex:1;min-width:0}.chathead .t b{display:block}
+.chathead .t span{font-size:12px;color:rgba(209,250,229,.85)}
+.chathead a{background:rgba(255,255,255,.15);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.chathead button{width:36px;height:36px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:18px;font-weight:700}
+.msgs{flex:1;min-height:224px;overflow-y:auto;background:#f4fafc;padding:12px}
+.msgrow{display:flex;flex-direction:column;margin-bottom:10px}
+.msgrow.me{align-items:flex-end}.msgrow.bot{align-items:flex-start}
+.msg{max-width:88%;border-radius:16px;padding:10px 14px;font-size:15px;white-space:pre-wrap;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.msg.bot{background:#fff;border-bottom-left-radius:6px}
+.msg.me{background:var(--green);color:#fff;border-bottom-right-radius:6px}
+.chatprod{margin-top:8px;width:88%;display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.chatprod .ph{width:64px;height:64px;flex:0 0 64px;border:1px solid var(--border)}
+.chatprod .nm{font-size:14px;font-weight:600;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chatprod .pr{font-weight:800;color:var(--green)}
+.chatprod .cd{font-size:11px;color:var(--dim)}
+.chatprod .btns{margin-top:6px;display:flex;gap:6px}
+.chatprod .btns a,.chatprod .btns button{border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.chatprod .view{border:1px solid #07332a;color:#07332a}
+.chatprod .buy2{background:var(--green);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}
+.chips button{border:1px solid var(--green);color:var(--green);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
+.chatform{display:flex;align-items:center;gap:8px;padding:12px}
+.chatform input{flex:1;min-width:0;border:1px solid var(--border);border-radius:999px;padding:10px 16px;font-size:16px;outline:none}
+.chatform input:focus{border-color:var(--green)}
+.chatform button{background:var(--green);color:#fff;border-radius:999px;padding:10px 20px;font-weight:800}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.snow i{position:absolute;top:0;border-radius:999px;background:#fff;box-shadow:0 0 4px rgba(120,170,205,.55);animation:fall linear infinite}
+@keyframes fall{0%{transform:translate3d(0,-4vh,0)}25%{transform:translate3d(1.2vw,24vh,0)}50%{transform:translate3d(-1vw,52vh,0)}75%{transform:translate3d(1vw,78vh,0)}100%{transform:translate3d(-.6vw,106vh,0)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+.notice{border:1px solid var(--border);border-radius:16px;padding:48px 20px;text-align:center}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tabs button{border:1px solid var(--border);border-radius:999px;padding:8px 20px;font-weight:700}
+.tabs button.on{background:#07332a;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--border);padding:8px;text-align:left}
 @media(max-width:900px){
-header{flex-wrap:wrap;padding:10px 12px;gap:10px}
+.hrow{padding:10px 12px}
 .searchwrap{order:3;flex-basis:100%;width:auto;margin-left:0}
-.chatbtn{margin-left:auto}
-.cats{padding:10px 12px}
-main{padding:12px}
-.banner{flex-direction:column;justify-content:center;text-align:center;padding:22px 16px;min-height:0;gap:12px}
-.banner h1{font-size:26px;line-height:1.2}
-.banner .ph{width:min(240px,72vw);height:auto;aspect-ratio:1;flex:none;margin:6px auto 0}
-.grid{grid-template-columns:repeat(2,1fr);gap:10px}
-.pwrap{grid-template-columns:1fr;gap:18px}
-.checkout{grid-template-columns:1fr;gap:18px}
+.hbtns{margin-left:auto}.hbtns .plain{display:none}
+nav.cats{padding:0 12px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+nav.cats::-webkit-scrollbar{display:none}
+nav.cats a{white-space:nowrap}
+nav.cats .note{display:none}
+main{padding:0 12px 112px}
+.hero{height:284px}
+.slide .in{gap:12px;padding:0 20px 32px}
+.slide h1{font-size:26px}
+.slide .k{font-size:11px}
+.slide .pn{font-size:14px}
+.slide .pp{font-size:16px}
+.slide .pd{font-size:12px}
+.slide .ph{width:96px;height:96px;flex-basis:96px}
+.dots{left:20px}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.wgrid{grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 16px 0}
+.winter .wh{padding:20px 16px 0}
+.winter h2{font-size:24px}
+.under{margin:20px 16px;padding:16px}
+.ugrid{grid-template-columns:1fr}
+.trust{grid-template-columns:1fr}
+footer .cols{grid-template-columns:repeat(2,1fr);gap:32px 16px}
+.pwrap{grid-template-columns:1fr}
+.pinfo h1{font-size:24px}
+.thumbs .ph{width:64px;height:64px}
+.bigbuy,.askchat,.askfb{max-width:none}
+.fgrid{grid-template-columns:1fr}
+.sumbox .ph{width:96px;height:96px;flex-basis:96px}
+.bottomnav{display:block;position:fixed;left:0;right:0;bottom:0;z-index:40;border-top:1px solid var(--border);background:#fff;padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav .row{display:grid;grid-template-columns:repeat(3,1fr)}
+.bottomnav a,.bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;font-size:12px;font-weight:600}
+.chatfab{bottom:80px;right:16px}
+.chatbox{right:12px;bottom:80px}
+}
+@media(max-width:480px){
+.logo{font-size:19px}
+.slide .ph{width:88px;height:88px;flex-basis:88px}
+.slide h1{font-size:23px}
+.card .nm{font-size:14px}
+footer .cols{grid-template-columns:repeat(2,1fr)}
+.orbtns{flex-direction:column}
 }
 </style>
 </head>
 <body>
-<div class="snow" id="snow"></div>
+<div class="snow" id="snow" aria-hidden="true"></div>
 <div class="top">Cash on Delivery · No advance payment · Pakistan only</div>
-<header>
-  <a class="logo" href="#/"><img src="logo.png" alt="Dehleez">Dehleez</a>
-  <div class="searchwrap">
-    <form class="searchbar" id="searchForm"><input id="searchInput" placeholder="Search products..." autocomplete="off"><button>Search</button></form>
-    <div class="suggest" id="suggest"></div>
+<header class="site">
+  <div class="hrow">
+    <a class="logo" href="#/"><img src="logo.png" alt="">Dehleez</a>
+    <div class="searchwrap">
+      <form class="searchbar" id="searchForm" role="search">
+        <input id="searchInput" type="search" placeholder="Search for anything…" autocomplete="off" aria-label="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <div class="suggest" id="suggest" role="listbox" aria-label="Search suggestions"></div>
+    </div>
+    <div class="hbtns">
+      <a class="plain" href="#/checkout">Checkout</a>
+      <button class="chatbtn" onclick="toggleChat(true)">Chat</button>
+    </div>
   </div>
-  <button class="chatbtn" onclick="toggleChat(true)">Chat</button>
+  <nav class="cats" id="cats" aria-label="Categories"></nav>
 </header>
-<nav class="cats" id="cats"></nav>
 <main id="app"></main>
-<footer>
-  <div class="cols">
-    <div><b>Dehleez</b><p>Samaan dehleez tak, paisa dehleez par.</p></div>
-    <div><b>Buy</b><a href="#/cat/Kitchen">Kitchen</a><a href="#/cat/Home">Home</a><a href="#/cat/Electronics">Electronics</a><a href="#/cat/Personal%20Care">Personal Care</a></div>
-    <div><b>Help</b><a href="#/checkout">Order / Checkout</a><a href="#" onclick="toggleChat(true);return false">Ask in chat</a></div>
-    <div><b>Stay Connected</b><a href="https://www.facebook.com/dehleezpk1" target="_blank" rel="noopener">Facebook Page</a><p>Country: Pakistan</p></div>
-  </div>
-  <p style="text-align:center;opacity:.85">Copyright Dehleez</p>
-</footer>
 
-<div class="chatbox" id="chatbox">
-  <div class="chathead"><span>Dehleez Chat</span><button onclick="toggleChat(false)">×</button></div>
-  <div class="msgs" id="msgs"></div>
-  <form class="chatform" id="chatForm"><input id="chatInput" placeholder="Message likhein..."><button>Send</button></form>
-</div>
+<nav class="bottomnav" aria-label="Bottom menu"><div class="row">
+  <a href="#/"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="#/checkout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a1 1 0 0 0 1 .5h8.9a1 1 0 0 0 1-.8L20.5 7H6"/></svg>Checkout</a>
+  <button onclick="toggleChat(true)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>Chat</button>
+</div></nav>
+
+<button class="chatfab" id="chatFab" onclick="toggleChat(true)" aria-label="Chat with Dehleez">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>Chat
+</button>
+<section class="chatbox" id="chatbox" role="dialog" aria-label="Dehleez chat">
+  <div class="chathead">
+    <img src="logo.png" alt="">
+    <div class="t"><b>Dehleez Chat</b><span>Auto reply · Cash on Delivery · Pakistan only</span></div>
+    <a href="https://www.facebook.com/dehleezpk1" target="_blank" rel="noreferrer">Facebook</a>
+    <button onclick="toggleChat(false)" aria-label="Close chat">×</button>
+  </div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <form class="chatform" id="chatForm">
+    <input id="chatInput" placeholder="Message likhein… e.g. humidifier ki qeemat?" aria-label="Write your message">
+    <button type="submit">Send</button>
+  </form>
+</section>
 
 <script src="config.js"></script>
 <script src="data.js"></script>
 <script>
-const P=window.PRODUCTS, ATLAS=window.ATLAS, CFG=window.DEHLEEZ_CONFIG;
-const CATS=['All','Kitchen','Home','Electronics','Personal Care'];
+const P=window.PRODUCTS||[], ATLAS=window.ATLAS||[], CFG=window.DEHLEEZ_CONFIG||{};
+const FB=CFG.facebookPage||'https://www.facebook.com/dehleezpk1';
+const CATS=['Kitchen','Home','Electronics','Personal Care'];
 const app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
-function ph(photo,cls=''){const [a,c,r]=photo;return `<div class="ph ${cls}" role="img" style="background-image:url('${ATLAS[a]}');background-position:${c*25}% ${r*25}%"></div>`}
-function card(p){return `<div class="card"><a href="#/product/${p.id}">${ph(p.photos[0])}<h3>${esc(p.name)}</h3></a><div class="price">${rs(p.price)}</div><div class="cod">Cash on Delivery · Delivery included</div><button class="buy" onclick="location.hash='#/checkout/${p.id}'">Buy Now</button></div>`}
+function ph(photo,cls){cls=cls||'';if(!photo)return '<div class="ph '+cls+'"></div>';const a=photo[0],c=photo[1],r=photo[2];return '<div class="ph '+cls+'" role="img" style="background-image:url(\''+ATLAS[a]+'\');background-position:'+(c*25)+'% '+(r*25)+'%"></div>'}
+function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'">'+ph(p.photos[0])+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></article>'}
 let shown=40,currentList=[];
-function gridHTML(list){currentList=list;shown=40;return `<div class="grid" id="grid">${list.slice(0,shown).map(card).join('')}</div>`+(list.length>shown?`<button class="more" id="moreBtn" onclick="showMore()">Show more products (${list.length-shown} more)</button>`:'')}
-function showMore(){shown+=40;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent=`Show more products (${currentList.length-shown} more)`}}
-function catsHTML(active){document.getElementById('cats').innerHTML=CATS.map(c=>`<a class="${c===active?'on':''}" href="${c==='All'?'#/':'#/cat/'+encodeURIComponent(c)}">${c}</a>`).join('')}
-let bannerTimer=null;
-function home(){
- catsHTML('All');
- const slides=[1,3,4,5].map(id=>P.find(p=>p.id===id)).filter(Boolean);
- const winter=P.filter(p=>/heater|hot water|humidifier|lint|kettle/i.test(p.name)).slice(0,8);
- const under=P.filter(p=>p.price<1500).slice(0,8);
- app.innerHTML=`<section class="banner" id="banner"></section><div class="dots" id="dots"></div>
- <div class="strip"><div>💵 Cash on Delivery</div><div>🚚 Delivery included</div><div>🇵🇰 Pakistan only</div><div>📦 ${P.length} products in store</div></div>
- <h2>Winter Must-Haves</h2><div class="grid">${winter.map(card).join('')}</div>
- <h2>Under Rs 1,500</h2><div class="grid">${under.map(card).join('')}</div>
- <h2>Featured products</h2>${gridHTML(P)}`;
- let i=0;const draw=()=>{const p=slides[i%slides.length];document.getElementById('banner').innerHTML=`<div><h1>${esc(p.name)}</h1><p>${rs(p.price)} · Cash on Delivery</p><p>Samaan dehleez tak, paisa dehleez par.</p><button onclick="location.hash='#/product/${p.id}'">Shop Now</button></div>${ph(p.photos[0])}`;document.getElementById('dots').innerHTML=slides.map((_,j)=>`<span class="${j===i%slides.length?'on':''}"></span>`).join('');i++};
- draw();clearInterval(bannerTimer);bannerTimer=setInterval(()=>{if(document.getElementById('banner'))draw()},2500);
+function gridHTML(list){currentList=list;shown=40;return '<div class="grid" id="grid">'+list.slice(0,shown).map(card).join('')+'</div>'+(list.length>shown?'<button class="more" id="moreBtn" onclick="showMore()">Show more products ('+(list.length-shown)+' more)</button>':'')}
+function showMore(){shown+=40;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent='Show more products ('+(currentList.length-shown)+' more)'}}
+function catsHTML(active){document.getElementById('cats').innerHTML=['Sab'].concat(CATS).map(c=>'<a class="'+(c===active?'on':'')+'" href="'+(c==='Sab'?'#/':'#/cat/'+encodeURIComponent(c))+'">'+(c==='Sab'?'All':c)+'</a>').join('')+'<span class="note">Delivery included in price</span>'}
+function footerHTML(){return '<footer class="site"><div class="cols">'
++'<nav aria-label="Buy"><h2>Buy</h2><ul><li><a href="#/">All products</a></li>'+CATS.map(c=>'<li><a href="#/cat/'+encodeURIComponent(c)+'">'+c+'</a></li>').join('')+'<li><a href="#/checkout">Order by name</a></li></ul></nav>'
++'<div><h2>About Dehleez</h2><ul><li>Dehleez Official Store</li><li>Delivered to your doorstep. Pay at your doorstep.</li><li>Cash on Delivery</li><li>No advance payment</li><li>Prices include delivery</li></ul></div>'
++'<nav aria-label="Help and contact"><h2>Help and Contact</h2><ul><li><a href="'+FB+'" target="_blank" rel="noreferrer">Message on Facebook</a></li><li><a href="#/checkout">Ask for an item</a></li><li><a href="'+FB+'" target="_blank" rel="noreferrer">Facebook Page</a></li></ul></nav>'
++'<div><h2>Stay Connected</h2><a class="fblink" href="'+FB+'" target="_blank" rel="noreferrer"><span class="f">f</span>Facebook</a><p class="country">Country</p><span class="countrybox">Pakistan</span><p class="hint">Delivery in Pakistan only</p></div>'
++'</div><p class="copy">Copyright © '+new Date().getFullYear()+' Dehleez. All rights reserved. Cash on Delivery · No advance payment · Pakistan only.</p></footer>'}
+const SLIDE_LINES={'Electric Lint Remover':'Clean sweaters in minutes','Electric Heater AHB 600 Watt':'Warm rooms, easy winter','5-in-1 Vegetable Slicer':'Cut vegetables fast','Rechargeable Coffee Beater':'Frothy coffee at home','Mini USB Humidifier':'Fresh air for your desk','Electric Hot Water Bag':'Warmth for cold nights','Best Seller Portable Blender, Rechargeable Fresh Juice Maker':'Blend anywhere, anytime','Summer Best Seller Neck Fan Portable Bladeless USB Cooler':'Cool air on the go','Foldable Steam Iron Lightweight Portable Steam Iron 700W':'Neat clothes, less effort','Automatic Electric Kettle 2.0L - Stainless Steel, 1000W Fast':'Hot tea, ready fast','Electric Juicer Blender 1 Pc Portable Rechargeable Kitchen':'Fresh juice in minutes','360 Degree Rotatable Adjustable Cleaning Mop':'Easy cleaning, every corner'};
+const SLIDE_BG=['#07332a','#0b4f3a','#14532d','#134e4a'];
+let heroTimer=null,heroIndex=0,heroPaused=false,heroSlides=[];
+function heroHTML(){
+  const picked=[];
+  Object.keys(SLIDE_LINES).forEach(name=>{const f=P.find(p=>p.name===name&&p.photos.length>=3);if(f)picked.push(f)});
+  for(const p of P){if(picked.length>=12)break;if(p.photos.length>=3&&!picked.some(x=>x.id===p.id))picked.push(p)}
+  heroSlides=picked.slice(0,12);heroIndex=0;
+  if(!heroSlides.length)return '<section class="hero" style="background:#07332a;height:auto"><div style="padding:24px 32px"><p class="k" style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Dehleez Official Store</p><h1 style="font-size:30px;margin:4px 0">Delivered to your doorstep. Pay at your doorstep.</h1><p style="color:rgba(236,253,245,.9)">Cash on Delivery all over Pakistan. No advance payment.</p></div></section>';
+  const slides=heroSlides.map((p,i)=>'<div class="slide'+(i===0?' on':'')+'" style="background:'+SLIDE_BG[i%4]+'"><div class="in"><div class="txt"><p class="k">Dehleez Official Store · '+esc(p.cat)+'</p><h1>'+esc(SLIDE_LINES[p.name]||('Shop '+p.cat+' essentials'))+'</h1><p class="pn">'+esc(p.name)+'</p><p class="pp">'+rs(p.price)+'</p><p class="pd">Delivery included · Cash on Delivery</p><button class="shopnow" onclick="location.hash=\'#/product/'+p.id+'\'">Shop Now</button></div>'+ph(p.photos[0])+'</div></div>').join('');
+  const dots=heroSlides.map((p,i)=>'<button aria-label="Go to slide '+(i+1)+'" class="'+(i===0?'on':'')+'" onclick="heroGo('+i+')"></button>').join('');
+  return '<section class="hero" aria-label="Featured offers" onmouseenter="heroPaused=true" onmouseleave="heroPaused=false">'+slides+'<div class="dots" id="heroDots">'+dots+'</div><div class="arrows"><button aria-label="Previous slide" onclick="heroGo(heroIndex-1)">‹</button><button aria-label="Next slide" onclick="heroGo(heroIndex+1)">›</button><button aria-label="Pause slides" id="heroPause" onclick="heroPaused=!heroPaused;this.textContent=heroPaused?\'▶\':\'❚❚\'">❚❚</button></div></section>';
 }
-function category(c){catsHTML(c);const list=P.filter(p=>p.cat===c);app.innerHTML=`<a href="#/">← Back</a><h2>${esc(c)} (${list.length} products)</h2>${gridHTML(list)}`;scrollTo(0,0)}
-function search(q){catsHTML('');const words=q.toLowerCase().split(/\s+/).filter(Boolean);const list=P.filter(p=>words.every(w=>(p.name+' '+p.cat).toLowerCase().includes(w)));app.innerHTML=`<a href="#/">← Back</a><h2>Search: ${esc(q)} (${list.length} products)</h2>`+(list.length?gridHTML(list):`<div class="notice">Ye cheez nahi mili. Naam likh kar order karein ya chat mein poochein.</div><button class="buy" onclick="location.hash='#/checkout'">Order by name</button> <button class="buy" onclick="toggleChat(true)">Ask in chat</button>`);scrollTo(0,0)}
-function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHTML='<h2>Product nahi mila</h2>';return}
- app.innerHTML=`<a href="#/">← Back</a><div class="pwrap" style="margin-top:16px"><div><div id="mainPh">${ph(p.photos[0],'main')}</div><div class="thumbs">${p.photos.map((x,i)=>`<div onclick="setPhoto(${p.id},${i},this)">${ph(x,i===0?'on':'')}</div>`).join('')}</div><p class="cod">Photo 1 of ${p.photos.length}</p></div>
- <div><h1>${esc(p.name)}</h1><div class="price" style="font-size:34px">${rs(p.price)}</div><p>${esc(p.desc||'Dehleez par available hai. Order karne ke liye Buy Now dabayein, paisay samaan milne par dein.')}</p><div class="sheet"><div class="row"><span>Qeemat</span><b>${rs(p.price)}</b></div><div class="row"><span>Delivery</span><b>Included</b></div><div class="row"><span>Advance</span><b>Koi nahi</b></div><div class="row"><span>Total delivery par</span><b>${rs(p.price)}</b></div><button class="buy" onclick="location.hash='#/checkout/${p.id}'">Buy Now — Order karein</button><p class="cod" style="text-align:center;margin-top:10px">Cash on Delivery · Pakistan only</p></div></div></div>`;scrollTo(0,0)}
-function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('mainPh').innerHTML=ph(p.photos[i],'main');document.querySelectorAll('.thumbs .ph').forEach(x=>x.classList.remove('on'));el.firstChild.classList.add('on')}
-function checkout(id){catsHTML('');const p=P.find(x=>x.id==id);
- app.innerHTML=`<a href="#/">← Back</a><h2>Checkout — Cash on Delivery</h2><div class="checkout">
- ${p?`<div class="card">${ph(p.photos[0])}<h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div><div class="cod">Delivery included · Advance koi nahi · Total ${rs(p.price)}</div></div>`:'<div class="notice">Cheez ka naam likh kar order karein, qeemat confirm karke batayenge.</div>'}
- <form id="orderForm" class="sheet" style="margin-top:0">
- ${p?'':'<label>Cheez ka naam</label><input name="item" required>'}
- <label>Poora naam</label><input name="name" required>
- <label>Mobile number</label><input name="mobile" required inputmode="tel">
- <label>Sheher</label><input name="city" required>
- <label>Poora pata</label><textarea name="address" required rows="3"></textarea>
- <label>Quantity</label><input name="qty" type="number" value="1" min="1">
- <label>Note (agar ho)</label><input name="note">
- <p><button class="buy" type="submit">Order karein — paisay delivery par</button></p>
- <div id="orderResult"></div></form></div>`;
- document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
-  const order={item:p?p.name:f.get('item'),product_id:p?p.id:null,price:p?p.price:null,name:f.get('name'),mobile:f.get('mobile'),city:f.get('city'),address:f.get('address'),qty:Number(f.get('qty')||1),note:f.get('note')||'',created_at:new Date().toISOString()};
-  const text=`Dehleez Order\nCheez: ${order.item}\nQeemat: ${order.price?rs(order.price):'confirm karein'}\nQuantity: ${order.qty}\nNaam: ${order.name}\nMobile: ${order.mobile}\nSheher: ${order.city}\nPata: ${order.address}\nNote: ${order.note}\nCash on Delivery`;
-  let saved=false;
-  if(CFG.supabaseUrl&&CFG.supabaseAnonKey){try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'apikey':CFG.supabaseAnonKey,'Authorization':'Bearer '+CFG.supabaseAnonKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(order)});saved=r.ok}catch(_){}}
-  const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');local.push(order);localStorage.setItem('dehleez_orders',JSON.stringify(local));
-  document.getElementById('orderResult').innerHTML=`<div class="notice"><b>${saved?'Order mil gaya hai.':'Order tayyar hai.'}</b><br>${saved?'Hum confirm karne ke liye rabta karenge. Paisay samaan milne par dein.':'Order mukammal karne ke liye neeche wala button dabakar ye order Facebook par bhej dein.'}<pre style="white-space:pre-wrap">${esc(text)}</pre>
-  <button class="buy" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(text).replace(/</g,'\\u003c')})">Order copy karein</button>
-  <a class="buy" style="display:inline-block" target="_blank" rel="noopener" href="${CFG.facebookPage}">Facebook par bhejein</a></div>`};
- scrollTo(0,0)}
-function owner(tab='orders'){catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;
- const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');
- let body='';
- if(tab==='products')body=`<p>${P.length} products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>${P.slice(0,100).map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${rs(p.price)}</td><td>${p.photos.length}</td></tr>`).join('')}</table><p class="cod">Pehle 100 dikhaye hain.</p>`;
- else if(tab==='chats')body=backend?'<p>Backend connect hai. Chats backend table se aayengi.</p>':'<div class="notice">Chatbot customer ko foran jawab deta hai. Chat history Owner Panel mein tab aayegi jab free backend (Supabase) connect hoga. Abhi customer Facebook par bhi baat kar sakta hai.</div>';
- else body=(backend?'<p>Backend connect hai, orders wahan save hote hain.</p>':'<div class="notice"><b>Backend abhi connect nahi hai.</b> Asal customer orders abhi Facebook message se aayenge. Neeche sirf is browser mein test kiye gaye orders hain, ye asal orders nahi.</div>')+(local.length?`<table><tr><th>Cheez</th><th>Naam</th><th>Mobile</th><th>Sheher</th></tr>${local.map(o=>`<tr><td>${esc(o.item)}</td><td>${esc(o.name)}</td><td>${esc(o.mobile)}</td><td>${esc(o.city)}</td></tr>`).join('')}</table>`:'<p>Is browser mein koi test order nahi.</p>');
- app.innerHTML=`<h2>Owner Panel</h2><div class="tabs">${['orders','chats','products'].map(t=>`<button class="${t===tab?'on':''}" onclick="owner('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>${body}`;scrollTo(0,0)}
-function route(){const h=location.hash||'#/';const parts=h.replace('#/','').split('/').map(decodeURIComponent);
- if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')search(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1]);else if(parts[0]==='owner')owner();else home()}
+function heroGo(i){if(!heroSlides.length)return;heroIndex=((i%heroSlides.length)+heroSlides.length)%heroSlides.length;document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('on',j===heroIndex));document.querySelectorAll('#heroDots button').forEach((el,j)=>el.classList.toggle('on',j===heroIndex))}
+function pickProducts(names,count,extra){const picked=[];names.forEach(name=>{const f=P.find(p=>p.name===name&&extra(p));if(f&&!picked.some(x=>x.id===f.id))picked.push(f)});for(const p of P){if(picked.length>=count)break;if(extra(p)&&!picked.some(x=>x.id===p.id))picked.push(p)}return picked.slice(0,count)}
+function winterHTML(){
+  const words=['heater','hot water','humidifier','lint remover','kettle','thermal','blanket'];
+  const winter=pickProducts(['Electric Heater AHB 600 Watt','Electric Hot Water Bag','Portable Electric Heater White 400W 220V','Mini USB Humidifier','Electric Lint Remover','Automatic Electric Kettle 2.0L - Stainless Steel, 1000W Fast'],6,p=>words.some(w=>p.name.toLowerCase().includes(w)));
+  const wids=new Set(winter.map(p=>p.id));
+  const under=pickProducts(['5-in-1 Vegetable Slicer','Mini Speedy Vegetable Chopper','360 Degree Rotatable Adjustable Cleaning Mop','Large Capacity Clothes & Toys Organizer Basket'],4,p=>p.price<=1500&&!wids.has(p.id));
+  if(!winter.length&&!under.length)return '';
+  let h='<section class="winter" aria-label="Winter must-haves"><div class="wh"><div><p class="k">❄ Sardiyon ke liye</p><h2>Winter Must-Haves</h2><p class="sub">Heaters, hot water bag, humidifier and more for cold days. Delivery included — pay cash when your parcel arrives.</p></div><p class="pill">Cash on Delivery · No advance</p></div>';
+  if(winter.length)h+='<div class="wgrid">'+winter.map(p=>'<article class="wcard"><a href="#/product/'+p.id+'">'+ph(p.photos[0])+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr" style="font-size:18px;font-weight:700">'+rs(p.price)+'</div><div class="cd" style="font-size:12px;color:var(--dim)">Delivery included · Cash on Delivery</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></article>').join('')+'</div>';
+  if(under.length)h+='<div class="under"><div class="uh"><h3>Under Rs 1,500</h3><p>Delivery included in every price</p></div><div class="ugrid">'+under.map(p=>'<article class="ucard"><a href="#/product/'+p.id+'">'+ph(p.photos[0])+'</a><div style="flex:1;min-width:0"><a href="#/product/'+p.id+'"><span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></div></article>').join('')+'</div></div>';
+  return h+'</section>';
+}
+function home(){
+  catsHTML('Sab');
+  let h=heroHTML()+'<section class="block"><h2 class="sec">Featured products <span>('+P.length+' products in store)</span></h2><div class="grid">'+P.slice(0,30).map(card).join('')+'</div>';
+  CATS.forEach(c=>{const items=P.filter(p=>p.cat===c);if(!items.length)return;h+='<div style="margin-top:32px"><div class="cathead"><h2 class="sec">'+c+'</h2><a href="#/cat/'+encodeURIComponent(c)+'">View all '+items.length+'</a></div><div class="grid">'+items.slice(0,10).map(card).join('')+'</div></div>'});
+  h+=winterHTML();
+  h+='<div class="orderby"><p><b>Looking for something else?</b> <span class="dim">Write the item name and order it. We confirm the price first.</span></p><button onclick="location.hash=\'#/checkout\'">Order by name</button></div>';
+  h+='<div class="trust"><div><b>Cash on Delivery</b><span>Pay only when your parcel arrives</span></div><div><b>No advance payment</b><span>Nothing to pay before delivery</span></div><div><b>Pakistan only</b><span>Delivery all over Pakistan</span></div></div>';
+  h+='</section>'+footerHTML();
+  app.innerHTML=h;
+  clearInterval(heroTimer);
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){heroTimer=setInterval(()=>{if(!heroPaused&&document.querySelector('.hero'))heroGo(heroIndex+1)},4000)}
+}
+function category(c){catsHTML(c);const list=P.filter(p=>p.cat===c);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">'+esc(c)+' <span>('+list.length+' products)</span></h2>'+gridHTML(list)+footerHTML();scrollTo(0,0)}
+function searchWords(q){return q.toLowerCase().split(/\s+/).filter(Boolean)}
+function searchMatches(q){const words=searchWords(q);if(!words.length)return[];const scored=P.map(p=>{const hay=(p.name+' '+p.cat).toLowerCase();const matched=words.filter(t=>hay.includes(t)).length;const rank=words.reduce((s,t)=>s+(p.name.toLowerCase().startsWith(t)?0:hay.indexOf(t)),0);return{p,matched,rank}}).filter(x=>x.matched>0);const full=scored.filter(x=>x.matched===words.length);return(full.length?full:scored).sort((a,b)=>b.matched-a.matched||a.rank-b.rank).map(x=>x.p)}
+function searchPage(q){catsHTML('');const list=searchMatches(q);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">Search: '+esc(q)+' <span>('+list.length+' products)</span></h2>'+(list.length?gridHTML(list):'<div class="notice" style="margin-top:16px"><p><b>Ye cheez list mein nahi mili.</b></p><p style="color:var(--dim)">Naam likh kar order karein, hum qeemat confirm karenge.</p><button class="buy" style="width:auto;padding:12px 28px" onclick="location.hash=\'#/checkout\'">Order by name</button></div>')+footerHTML();scrollTo(0,0)}
+let detailQty=1;
+function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHTML='<div class="notice"><b>Product nahi mila</b></div>';return}detailQty=1;
+  const desc=p.desc||(p.name+' is available at Dehleez Official Store with Cash on Delivery all over Pakistan. The price already includes delivery, so there are no extra charges. Pay cash only when your parcel arrives — no advance payment. Availability is confirmed when we confirm your order.');
+  app.innerHTML='<button class="back" onclick="history.back()">← Back to products</button>'
+  +'<p class="crumb"><a href="#/cat/'+encodeURIComponent(p.cat)+'">'+esc(p.cat)+'</a> · Dehleez Official Store</p>'
+  +'<div class="pwrap"><div><div id="mainPh">'+ph(p.photos[0],'main')+'</div>'
+  +(p.photos.length>1?'<div class="thumbs">'+p.photos.map((x,i)=>'<button class="'+(i===0?'on':'')+'" aria-label="Photo '+(i+1)+' of '+p.photos.length+'" onclick="setPhoto('+p.id+','+i+',this)">'+ph(x)+'</button>').join('')+'</div><p class="phnote">'+p.photos.length+' photos — tap a thumbnail to see another angle.</p>':'<p class="phnote">Product photo</p>')
+  +'</div><div class="pinfo"><h1>'+esc(p.name)+'</h1><p class="store">Dehleez Official Store · '+esc(p.cat)+'</p>'
+  +'<div class="pricebox"><div class="pr">'+rs(p.price)+'</div><p class="g">Delivery included · Cash on Delivery</p><p class="d">No advance payment. Pay cash when your parcel arrives. Delivery all over Pakistan.</p><p class="d">Availability is confirmed when we confirm your order.</p></div>'
+  +'<div class="qtyrow"><label for="detail-qty" style="font-size:14px;font-weight:600">Quantity</label><div class="qty"><button aria-label="Decrease quantity" onclick="setQty(detailQty-1,'+p.price+')">−</button><input id="detail-qty" type="number" min="1" max="50" value="1" onchange="setQty(Number(this.value)||1,'+p.price+')"><button aria-label="Increase quantity" onclick="setQty(detailQty+1,'+p.price+')">+</button></div><p style="font-size:14px;color:var(--dim)">Total: <b id="detailTotal" style="color:var(--text)">'+rs(p.price)+'</b></p></div>'
+  +'<button class="bigbuy" onclick="location.hash=\'#/checkout/'+p.id+'/'+detailQty+'\'">Buy Now — Cash on Delivery</button>'
+  +'<button class="askchat" onclick="openChatSeed(\'Assalam-o-Alaikum, mujhe '+esc(p.name).replace(/'/g,"\\'")+' ke baray mein poochna hai. Qeemat kya hai?\')">Ask in chat</button>'
+  +'<a class="askfb" href="'+FB+'" target="_blank" rel="noreferrer">Ask on Facebook</a>'
+  +'<div class="deliv"><b>Delivery &amp; payment</b><ul><li>Cash on Delivery — paisay samaan milne par</li><li>Delivery included in price, no extra charges</li><li>Pakistan only, delivery all over Pakistan</li><li>Order confirm karte waqt delivery time bata diya jata hai</li></ul></div>'
+  +'</div></div>'
+  +'<section class="about"><h2>About this item</h2><p>'+esc(desc)+'</p><ul><li>Cash on Delivery all over Pakistan — no advance payment.</li><li>Price includes delivery; the total you see is the total you pay.</li><li>Availability is confirmed when we confirm your order.</li><li>Sawal ho to website ki chat mein poochein, chatbot foran jawab dega.</li></ul></section>'
+  +'<section class="details"><h2 style="font-size:20px;font-weight:800;margin:0">Product details</h2><dl>'
+  +[['Product',p.name],['Category',p.cat],['Price',rs(p.price)+' (delivery included)'],['Payment','Cash on Delivery — no advance'],['Delivery','All over Pakistan'],['Store','Dehleez Official Store']].map(r=>'<div class="r"><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('')
+  +'</dl></section>'+footerHTML();scrollTo(0,0)}
+function setQty(q,price){detailQty=Math.max(1,Math.min(50,q||1));const i=document.getElementById('detail-qty');if(i)i.value=detailQty;const t=document.getElementById('detailTotal');if(t)t.textContent=rs(price*detailQty)}
+function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('mainPh').innerHTML=ph(p.photos[i],'main');document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+function checkout(id,qty){catsHTML('');const p=P.find(x=>x.id==id);const q0=Math.max(1,Math.min(50,Number(qty)||1));
+  app.innerHTML='<div class="checkwrap"><button class="back" onclick="history.back()">← Back to products</button><h1>Checkout</h1><p class="sub">Cash on Delivery. No advance payment. Pakistan only. Fill your details and place your order — pay cash when your parcel arrives.</p><div id="checkBody">'
+  +'<form class="sheet" id="orderForm">'
+  +(p?'<div class="sumbox">'+ph(p.photos[0])+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="d">Delivery included · Cash on Delivery</div><div class="tot" id="sumTotal">Total: '+rs(p.price*q0)+'<span>Pay cash when your parcel arrives.</span></div></div></div>'
+     :'<div style="margin-bottom:16px"><label class="fl" for="f-item">Item name *</label><input class="fi" id="f-item" placeholder="Write the item you want"><p class="hint">We will confirm the price with you first.</p></div>')
+  +'<div class="fgrid"><div><label class="fl" for="f-name">Full name *</label><input class="fi" id="f-name" placeholder="Your full name" autocomplete="name"></div>'
+  +'<div><label class="fl" for="f-mobile">Mobile number *</label><input class="fi" id="f-mobile" placeholder="03XXXXXXXXX" inputmode="tel" autocomplete="tel"></div>'
+  +'<div><label class="fl" for="f-city">City</label><input class="fi" id="f-city" placeholder="e.g. Lahore"></div>'
+  +'<div><label class="fl" for="f-qty">Quantity</label><input class="fi" id="f-qty" type="number" min="1" max="50" value="'+q0+'"></div></div>'
+  +'<div style="margin-top:14px"><label class="fl" for="f-address">Full address *</label><textarea class="fi" id="f-address" rows="2" placeholder="House number, street, area" autocomplete="street-address"></textarea></div>'
+  +'<div style="margin-top:14px"><label class="fl" for="f-note">Note (optional)</label><input class="fi" id="f-note" placeholder="Colour or size, if any"></div>'
+  +'<div id="formErr"></div>'
+  +'<div style="margin-top:20px"><label class="fl" for="orderText">Your order message</label><textarea class="fi" id="orderText" rows="7" readonly></textarea></div>'
+  +'<button class="place" type="submit">Place Order — Cash on Delivery</button>'
+  +'<p class="placenote">Order Facebook par bhej kar mukammal hoga. Hum confirm karenge, aur paisay samaan milne par dene hain.</p>'
+  +'<div class="orbox"><p>Ya Facebook par order bhejein</p><div class="orbtns"><button type="button" id="copyBtn">Copy order details</button><a href="'+FB+'" target="_blank" rel="noreferrer" id="fbBtn">Order on Facebook</a></div></div>'
+  +'</form></div></div>';
+  const val=id2=>document.getElementById(id2).value.trim();
+  function orderData(){const qty2=Math.max(1,Math.min(50,Number(val('f-qty'))||1));return{item:p?p.name:val('f-item'),product_id:p?p.id:null,price:p?p.price:null,qty:qty2,name:val('f-name'),mobile:val('f-mobile'),city:val('f-city'),address:val('f-address'),note:val('f-note')}}
+  function orderText(){const o=orderData();const total=p?p.price*o.qty:null;return['Assalam-o-Alaikum, I want to order from Dehleez:','Item: '+o.item+' x '+o.qty,total!==null?'Total: '+rs(total)+' including delivery (Cash on Delivery)':'Please confirm the price first.','Name: '+o.name,'Mobile: '+o.mobile,o.city?'City: '+o.city:null,'Address: '+o.address,o.note?'Note: '+o.note:null].filter(Boolean).join('\n')}
+  function refresh(){document.getElementById('orderText').value=orderText();const o=orderData();const st=document.getElementById('sumTotal');if(st&&p)st.innerHTML='Total: '+rs(p.price*o.qty)+'<span>Pay cash when your parcel arrives.</span>'}
+  function validate(){const o=orderData();let e='';if(o.name.length<2)e='Please enter your name.';else if(!/^(\+92|0)?3\d{9}$/.test(o.mobile.replace(/[\s-]/g,'')))e='Please enter a valid mobile number, e.g. 03XXXXXXXXX';else if(o.item.length<2)e='Please enter the item name.';else if(o.address.length<8)e='Please enter your full address.';document.getElementById('formErr').innerHTML=e?'<p class="err" role="alert">'+e+'</p>':'';return!e}
+  document.getElementById('orderForm').addEventListener('input',refresh);refresh();
+  document.getElementById('copyBtn').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText(orderText());document.getElementById('copyBtn').textContent='Copied ✓'}catch(_){document.getElementById('formErr').innerHTML='<p class="err">Copy did not work. Please copy the order text above yourself.</p>'}};
+  document.getElementById('fbBtn').onclick=e=>{if(!validate())e.preventDefault()};
+  document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();if(!validate())return;const o=orderData();const text=orderText();let saved=false;
+    if(CFG.supabaseUrl&&CFG.supabaseAnonKey){try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'apikey':CFG.supabaseAnonKey,'Authorization':'Bearer '+CFG.supabaseAnonKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({item:o.item,product_id:o.product_id,price:o.price,qty:o.qty,name:o.name,mobile:o.mobile,city:o.city,address:o.address,note:o.note,created_at:new Date().toISOString()})});saved=r.ok}catch(_){}}
+    try{const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');local.push(Object.assign({},o,{created_at:new Date().toISOString()}));localStorage.setItem('dehleez_orders',JSON.stringify(local))}catch(_){}
+    document.getElementById('checkBody').innerHTML='<div class="placed"><p class="tick">✓</p><h2>'+(saved?'Order mil gaya!':'Order tayyar hai!')+'</h2><p>'+esc(o.item)+' x '+o.qty+(p?' — Total '+rs(p.price*o.qty)+' including delivery':'')+'. '+(saved?'Hum aap ka order confirm karenge.':'Order mukammal karne ke liye ye message Facebook par bhej dein.')+' Paisay samaan milne par dene hain, advance koi nahi.</p><textarea class="fi" rows="7" readonly style="margin-top:16px;text-align:left">'+esc(text)+'</textarea><div class="orbtns" style="margin-top:12px"><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.querySelector(\'.placed textarea\').value);this.textContent=\'Copied ✓\'">Copy order details</button><a href="'+FB+'" target="_blank" rel="noreferrer">Order on Facebook</a></div><button class="buy" style="width:auto;padding:12px 32px;margin-top:20px" onclick="location.hash=\'#/\'">Continue shopping</button></div>';scrollTo(0,0)};
+  scrollTo(0,0)}
+function owner(tab){tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;let local=[];try{local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]')}catch(_){}
+  let body='';
+  if(tab==='products')body='<p>'+P.length+' products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>'+P.slice(0,100).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.cat)+'</td><td>'+rs(p.price)+'</td><td>'+p.photos.length+'</td></tr>').join('')+'</table><p class="hint">Pehle 100 dikhaye hain.</p>';
+  else if(tab==='chats')body='<div class="notice"><p><b>Chat history backend ke baghair nahi aati.</b></p><p style="color:var(--dim)">Chatbot customer ko foran jawab deta hai. Asal chat history Owner Panel mein tab aayegi jab backend connect hoga.</p></div>';
+  else body=(backend?'<p>Backend connect hai, orders wahan save hote hain.</p>':'<div class="notice" style="padding:24px"><p><b>Backend abhi connect nahi hai.</b></p><p style="color:var(--dim)">Asal customer orders abhi Facebook message se aayenge. Neeche sirf is browser ke test orders hain.</p></div>')+(local.length?'<table style="margin-top:16px"><tr><th>Cheez</th><th>Naam</th><th>Mobile</th><th>Sheher</th></tr>'+local.map(o=>'<tr><td>'+esc(o.item)+'</td><td>'+esc(o.name)+'</td><td>'+esc(o.mobile)+'</td><td>'+esc(o.city)+'</td></tr>').join('')+'</table>':'<p>Is browser mein koi test order nahi.</p>');
+  app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2><div class="tabs">'+['orders','chats','products'].map(t=>'<button class="'+(t===tab?'on':'')+'" onclick="owner(\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
+function route(){clearInterval(heroTimer);const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);
+  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else home()}
 addEventListener('hashchange',route);route();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
-si.addEventListener('input',()=>{const q=si.value.trim().toLowerCase();if(!q){sg.style.display='none';return}
- const list=P.filter(p=>p.name.toLowerCase().includes(q)).slice(0,8);
- sg.innerHTML=list.map(p=>`<a href="#/product/${p.id}">${ph(p.photos[0])}<span><b>${esc(p.name)}</b><br><small>${esc(p.cat)} · ${rs(p.price)}</small></span></a>`).join('')||'<a>No product found</a>';
- sg.style.display='block'});
-si.addEventListener('focus',()=>{if(!si.value){sg.innerHTML='<a><b>Popular searches:</b> lint remover, heater, blender, speaker</a>';sg.style.display='block'}});
-document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))sg.style.display='none'});
-document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();sg.style.display='none';location.hash='#/search/'+encodeURIComponent(si.value.trim())};
-// Chatbot
+function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
+function showSuggest(){const q=si.value.trim();const list=q?searchMatches(q).slice(0,8):searchMatches('heater').slice(0,0).concat(P.filter(p=>/lint remover|heater|blender|humidifier/i.test(p.name)).slice(0,5));
+  sg.innerHTML=(q?'':'<p class="pop">Popular searches</p>')+(list.length?list.map(p=>'<a href="#/search/'+encodeURIComponent(p.name)+'"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#707070" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>'+ph(p.photos[0])+'<span class="nm">'+highlight(p.name,q)+'<small>'+esc(p.cat)+'</small></span><span class="pr">'+rs(p.price)+'</span></a>').join('')
+  :'<a href="#/search/'+encodeURIComponent(q)+'"><span class="nm"><b>Search for “'+esc(q)+'”</b><small>Not listed? You can still order it by name.</small></span></a>');
+  sg.classList.add('open')}
+si.addEventListener('input',showSuggest);si.addEventListener('focus',showSuggest);
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))sg.classList.remove('open')});
+sg.addEventListener('click',()=>sg.classList.remove('open'));
+document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();sg.classList.remove('open');location.hash='#/search/'+encodeURIComponent(si.value.trim())};
+// Chatbot (local auto-reply, same chips/welcome as internal)
+const CHIPS=['Assalam-o-Alaikum','Cash on Delivery hai?','Delivery charges kitne hain?','Order kaise karoon?','Kitchen products dikhao'];
 let chatStarted=false;
-function toggleChat(open){document.getElementById('chatbox').classList.toggle('open',open);if(open&&!chatStarted){chatStarted=true;addMsg('bot','Assalam o alaikum! Dehleez mein khush aamdeed. Kis cheez ki qeemat ya maloomat chahiye? Naam likhein, main product dikha dunga. Cash on Delivery poore Pakistan mein hai, advance nahi.')}if(open)document.getElementById('chatInput').focus()}
-function addMsg(who,text,product){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;if(product){const a=document.createElement('a');a.href='#/product/'+product.id;a.innerHTML=ph(product.photos[0]);d.appendChild(a);const b=document.createElement('button');b.className='buy';b.textContent='Buy Now — '+rs(product.price);b.onclick=()=>location.hash='#/checkout/'+product.id;d.appendChild(b)}const m=document.getElementById('msgs');m.appendChild(d);m.scrollTop=m.scrollHeight}
-document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('chatInput').value.trim();if(!v)return;document.getElementById('chatInput').value='';addMsg('me',v);
- const q=v.toLowerCase();
- if(/delivery|cod|cash|advance|pais/.test(q)&&!/price|qeemat|kitn/.test(q)){addMsg('bot','Cash on Delivery hai: paisay samaan milne par dein, koi advance nahi. Delivery qeemat mein shamil hai, poore Pakistan mein.');return}
- if(/order|buy|kharid/.test(q)&&q.length<25){addMsg('bot','Order ke liye product par Buy Now dabayein, ya cheez ka naam yahan likhein. Naam, mobile, sheher aur pata lagega.');return}
- const words=q.split(/\s+/).filter(w=>w.length>2&&!['price','qeemat','kitne','kitna','hai','the','for'].includes(w));
- const found=P.filter(p=>words.some(w=>p.name.toLowerCase().includes(w))).slice(0,3);
- if(found.length){found.forEach(p=>addMsg('bot',`${p.name}\n${rs(p.price)} · Cash on Delivery`,p))}
- else addMsg('bot','Ye cheez mujhe list mein nahi mili. Doosra naam likh kar dekhein, ya Facebook page par message karein: facebook.com/dehleezpk1')};
-// Winter snow
-const snow=document.getElementById('snow');for(let i=0;i<45;i++){const s=document.createElement('i');const z=3+Math.random()*5;s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*10}s`;snow.appendChild(s)}
+document.getElementById('chips').innerHTML=CHIPS.map(c=>'<button onclick="sendChat(\''+c.replace(/'/g,"\\'")+'\')">'+c+'</button>').join('');
+function toggleChat(open){document.getElementById('chatbox').classList.toggle('open',open);document.getElementById('chatFab').style.display=open?'none':'flex';if(open&&!chatStarted){chatStarted=true;addMsg('bot','Assalam-o-Alaikum! Dehleez mein khush amdeed. Kisi product ki qeemat, delivery ya order ke baray mein poochein — ya product ka naam likhein.')}if(open)document.getElementById('chatInput').focus()}
+function openChatSeed(text){toggleChat(true);sendChat(text)}
+function addMsg(who,text,products){const m=document.getElementById('msgs');const row=document.createElement('div');row.className='msgrow '+who;const d=document.createElement('div');d.className='msg '+who;d.textContent=text;row.appendChild(d);
+  (products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0])+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'" onclick="toggleChat(false)">View</a><button class="buy2" onclick="toggleChat(false);location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></div></div>';row.appendChild(a)});
+  m.appendChild(row);m.scrollTop=m.scrollHeight}
+function sendChat(raw){const v=String(raw||'').trim();if(!v)return;addMsg('me',v);const q=v.toLowerCase();
+  setTimeout(()=>{
+    if(/assalam|salam|hello|hi\b/.test(q)&&q.length<30){addMsg('bot','Wa-Alaikum-Assalam! Dehleez mein khush amdeed. Kis product ki qeemat ya maloomat chahiye? Naam likhein, main dikha dunga.');return}
+    if(/kitchen/.test(q)&&/dikhao|products|show/.test(q)){addMsg('bot','Ye kuch Kitchen products hain. Poori list ke liye oopar Kitchen par click karein.',P.filter(p=>p.cat==='Kitchen').slice(0,3));return}
+    if(/delivery|cod|cash|advance|charges|pais/.test(q)&&!/qeemat|price|kitne ki|kitna hai/.test(q)){addMsg('bot','Cash on Delivery hai: paisay samaan milne par dein, koi advance nahi. Delivery qeemat mein shamil hai, alag charges nahi. Poore Pakistan mein delivery hoti hai.');return}
+    if(/order|buy|kharid/.test(q)&&q.length<40){addMsg('bot','Order ke liye product par Buy Now dabayein, naam, mobile, sheher aur pata bharein. Paisay delivery par dene hain, advance koi nahi.');return}
+    const words=q.split(/\s+/).filter(w=>w.length>2&&!['price','qeemat','kitne','kitna','hai','the','for','mujhe','baray','mein','poochna','kya'].includes(w));
+    const found=words.length?searchMatches(words.join(' ')).slice(0,3):[];
+    if(found.length)addMsg('bot','Ye mil gaya. Qeemat mein delivery shamil hai, Cash on Delivery hai.',found);
+    else addMsg('bot','Ye cheez mujhe list mein nahi mili. Doosra naam likh kar dekhein, ya Facebook page par message karein: facebook.com/dehleezpk1');
+  },350)}
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('chatInput').value;document.getElementById('chatInput').value='';sendChat(v)};
+// Snowfall (28 flakes, same as internal)
+(function(){const snow=document.getElementById('snow');for(let i=0;i<28;i++){const seed=(i*137+41)%100,seed2=(i*89+17)%100;const s=document.createElement('i');const z=3+(seed2%4);s.style.cssText='left:'+((seed*0.97+(i%5))%100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(0.45+(seed%40)/100)+';animation-duration:'+(11+(seed%8))+'s;animation-delay:'+(-((seed2%14)+(i%3)))+'s';snow.appendChild(s)}})();
 </script>
 </body>
 </html>
