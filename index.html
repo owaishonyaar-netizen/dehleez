@@ -35,7 +35,7 @@ header.site{position:sticky;top:0;z-index:40;border-bottom:1px solid #dcebf2;bac
 .hbtns .plain:hover{background:var(--surface-alt)}
 .chatbtn{background:var(--green);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700}
 nav.cats{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:0 16px 6px}
-nav.cats a{padding:4px 12px;border-radius:999px;font-size:14px;color:var(--dim)}
+nav.cats a{padding:6px 14px;border-radius:999px;font-size:16.5px;font-weight:700;color:var(--dim)}
 nav.cats a.on{color:var(--text);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 nav.cats .note{margin-left:auto;font-size:12px;color:var(--dim)}
 main{padding:0 16px 64px;max-width:none}
@@ -341,7 +341,7 @@ function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria
 let shown=40,currentList=[];
 function gridHTML(list){currentList=list;shown=42;return '<div class="grid" id="grid">'+list.slice(0,shown).map(card).join('')+'</div>'+(list.length>shown?'<button class="more" id="moreBtn" onclick="showMore()">Show more products ('+(list.length-shown)+' more)</button>':'')}
 function showMore(){shown+=42;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent='Show more products ('+(currentList.length-shown)+' more)'}}
-function catsHTML(active){document.getElementById('cats').innerHTML=['Sab'].concat(CATS).map(c=>'<a class="'+(c===active?'on':'')+'" href="'+(c==='Sab'?'#/':'#/cat/'+encodeURIComponent(c))+'">'+(c==='Sab'?'All':c)+'</a>').join('')+'<span class="note">Delivery included in price</span>'}
+function catsHTML(active){const items=[['Home','#/','Sab'],['Kitchen','#/cat/Kitchen','Kitchen'],['All','#/cat/All','All'],['Electronics','#/cat/Electronics','Electronics'],['Personal Care','#/cat/Personal%20Care','Personal Care']];document.getElementById('cats').innerHTML=items.map(x=>'<a class="'+(x[2]===active?'on':'')+'" href="'+x[1]+'">'+x[0]+'</a>').join('')+'<a href="https://wa.me/923064875203" target="_blank" rel="noreferrer" style="color:#128c4a">Contact Number</a><span class="note">Delivery included in price</span>'}
 function footerHTML(){
 const buy='<nav aria-label="Buy"><h2>Buy</h2><ul><li><a href="#/">All products</a></li>'+CATS.map(c=>'<li><a href="#/cat/'+encodeURIComponent(c)+'">'+c+'</a></li>').join('')+'<li><a href="#/checkout">Order by name</a></li></ul></nav>';
 const about='<div><h2>About Dehleez</h2><ul><li>Dehleez Official Store</li><li>Delivered to your doorstep. Pay at your doorstep.</li><li>Cash on Delivery</li><li>No advance payment</li><li>Prices include delivery</li></ul></div>';
@@ -390,7 +390,7 @@ function home(){
   clearInterval(heroTimer);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){heroTimer=setInterval(()=>{if(!heroPaused&&document.querySelector('.hero'))heroGo(heroIndex+1)},4000)}
 }
-function category(c){catsHTML(c==='All'?'Sab':c);const list=c==='All'?P:P.filter(p=>p.cat===c);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">'+esc(c==='All'?'All products':c)+' <span>('+list.length+' products)</span></h2>'+gridHTML(list)+footerHTML();scrollTo(0,0)}
+function category(c){catsHTML(c);const list=c==='All'?P:P.filter(p=>p.cat===c);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">'+esc(c==='All'?'All products':c)+' <span>('+list.length+' products)</span></h2>'+gridHTML(list)+footerHTML();scrollTo(0,0)}
 function searchWords(q){return q.toLowerCase().split(/\s+/).filter(Boolean)}
 function searchMatches(q){const words=searchWords(q);if(!words.length)return[];const scored=P.map(p=>{const hay=(p.name+' '+p.cat).toLowerCase();const matched=words.filter(t=>hay.includes(t)).length;const rank=words.reduce((s,t)=>s+(p.name.toLowerCase().startsWith(t)?0:hay.indexOf(t)),0);return{p,matched,rank}}).filter(x=>x.matched>0);const full=scored.filter(x=>x.matched===words.length);return(full.length?full:scored).sort((a,b)=>b.matched-a.matched||a.rank-b.rank).map(x=>x.p)}
 function searchPage(q){catsHTML('');const list=searchMatches(q);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">Search: '+esc(q)+' <span>('+list.length+' products)</span></h2>'+(list.length?gridHTML(list):'<div class="notice" style="margin-top:16px"><p><b>Ye cheez list mein nahi mili.</b></p><p style="color:var(--dim)">Naam likh kar order karein, hum qeemat confirm karenge.</p><button class="buy" style="width:auto;padding:12px 28px" onclick="location.hash=\'#/checkout\'">Order by name</button></div>')+footerHTML();scrollTo(0,0)}
