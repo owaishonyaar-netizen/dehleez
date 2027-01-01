@@ -99,7 +99,7 @@ h2.sec span{font-size:14px;font-weight:400;color:var(--dim)}
 .trust div{border:1px solid var(--border);border-radius:16px;padding:16px}
 .trust b{display:block}.trust span{font-size:14px;color:var(--dim)}
 footer.site{margin-top:40px;border-top:1px solid var(--border);padding:32px 0 8px}
-footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 footer h2{font-size:16px;font-weight:700;margin:0}
 footer ul{list-style:none;margin:12px 0 0;padding:0}
 footer li{margin:0 0 6px;font-size:14px;color:var(--dim)}
@@ -257,7 +257,7 @@ main{padding:0 10px 112px}
 .trust span{font-size:10.5px}
 h2.sec{font-size:16px}
 section.block{padding-top:14px}
-footer .cols{grid-template-columns:repeat(2,1fr);gap:32px 16px}
+footer .cols{grid-template-columns:repeat(3,1fr);gap:20px 10px}footer h2{font-size:13.5px}footer li,footer li a{font-size:12px}footer.site{padding-top:20px}
 .pwrap{grid-template-columns:1fr}
 .pinfo h1{font-size:24px}
 .thumbs .ph{width:64px;height:64px}
@@ -275,7 +275,7 @@ footer .cols{grid-template-columns:repeat(2,1fr);gap:32px 16px}
 .slide .ph{width:88px;height:88px;flex-basis:88px}
 .slide h1{font-size:23px}
 .card .nm{font-size:14px}
-footer .cols{grid-template-columns:repeat(2,1fr)}
+footer .cols{grid-template-columns:repeat(3,1fr)}
 .orbtns{flex-direction:column}
 }
 </style>
@@ -344,8 +344,7 @@ function catsHTML(active){document.getElementById('cats').innerHTML=['Sab'].conc
 function footerHTML(){return '<footer class="site"><div class="cols">'
 +'<nav aria-label="Buy"><h2>Buy</h2><ul><li><a href="#/">All products</a></li>'+CATS.map(c=>'<li><a href="#/cat/'+encodeURIComponent(c)+'">'+c+'</a></li>').join('')+'<li><a href="#/checkout">Order by name</a></li></ul></nav>'
 +'<div><h2>About Dehleez</h2><ul><li>Dehleez Official Store</li><li>Delivered to your doorstep. Pay at your doorstep.</li><li>Cash on Delivery</li><li>No advance payment</li><li>Prices include delivery</li></ul></div>'
-+'<nav aria-label="Help and contact"><h2>Help and Contact</h2><ul><li><a href="'+FB+'" target="_blank" rel="noreferrer">Message on Facebook</a></li><li><a href="#/checkout">Ask for an item</a></li><li><a href="'+FB+'" target="_blank" rel="noreferrer">Facebook Page</a></li></ul></nav>'
-+'<div><h2>Stay Connected</h2><a class="fblink" href="'+FB+'" target="_blank" rel="noreferrer"><span class="f">f</span>Facebook</a><p class="country">Country</p><span class="countrybox">Pakistan</span><p class="hint">Delivery in Pakistan only</p></div>'
++'<nav aria-label="Help and contact"><h2>Help and Contact</h2><ul><li><a href="'+FB+'" target="_blank" rel="noreferrer">Message on Facebook</a></li><li><a href="#/checkout">Ask for an item</a></li><li><a href="'+FB+'" target="_blank" rel="noreferrer">Facebook Page</a></li></ul><h2 style="margin-top:16px">Stay Connected</h2><a class="fblink" href="'+FB+'" target="_blank" rel="noreferrer"><span class="f">f</span>Facebook</a><p class="country">Country</p><span class="countrybox">Pakistan</span><p class="hint">Delivery in Pakistan only</p></nav>'
 +'</div><p class="copy">Copyright © '+new Date().getFullYear()+' Dehleez. All rights reserved. Cash on Delivery · No advance payment · Pakistan only.</p></footer>'}
 const SLIDE_LINES={'Electric Lint Remover':'Clean sweaters in minutes','Electric Heater AHB 600 Watt':'Warm rooms, easy winter','5-in-1 Vegetable Slicer':'Cut vegetables fast','Rechargeable Coffee Beater':'Frothy coffee at home','Mini USB Humidifier':'Fresh air for your desk','Electric Hot Water Bag':'Warmth for cold nights','Best Seller Portable Blender, Rechargeable Fresh Juice Maker':'Blend anywhere, anytime','Summer Best Seller Neck Fan Portable Bladeless USB Cooler':'Cool air on the go','Foldable Steam Iron Lightweight Portable Steam Iron 700W':'Neat clothes, less effort','Automatic Electric Kettle 2.0L - Stainless Steel, 1000W Fast':'Hot tea, ready fast','Electric Juicer Blender 1 Pc Portable Rechargeable Kitchen':'Fresh juice in minutes','360 Degree Rotatable Adjustable Cleaning Mop':'Easy cleaning, every corner'};
 const SLIDE_BG=['#07332a','#0b4f3a','#14532d','#134e4a'];
