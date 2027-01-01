@@ -455,6 +455,17 @@ section{margin-top:34px}
 .ownrow .mid{flex:1;min-width:0}.ownrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ownrow span{font-size:13px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .newbadge{background:#c0392b;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
+.ordlist{display:flex;flex-direction:column;background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.ordrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #eef1f0;padding:12px 14px;background:#fff;cursor:pointer;font:inherit}
+.ordrow:last-child{border-bottom:0}
+.ordrow:hover{background:#f2f7f4}
+.ordava{width:52px;height:52px;flex:0 0 52px;border-radius:999px;background:#07332a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.ordmid{flex:1;min-width:0}
+.ordmid b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#111}
+.ordside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
+.ordtime{font-size:12.5px;color:var(--dim);white-space:nowrap}
+.ordrow.unseen .ordtime{color:#1faa55;font-weight:700}
+.greendot{width:22px;height:22px;border-radius:999px;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1}
 @media(max-width:900px){.wa-msgs{max-height:55vh}}
 /* Full-screen chat (WhatsApp-like): sirf back + chat, website ka baaki sab chhupa */
 body.chat-full{overflow:hidden}
@@ -751,6 +762,7 @@ async function deleteOrder(id,fromDetail){if(!confirm('Ye order hamesha ke liye 
    alert('Order delete ho gaya.');if(fromDetail){location.hash='#/owner'}else owner('orders')}
   else alert('Order delete nahi hua. '+(r.ok?'Database ne delete ki ijazat nahi di (policy check karni hogi).':'Dobara login karke try karein.'))}
  catch(e){alert('Order delete nahi hua, net check karke dobara try karein.')}}
+function orderTime(d){const t=new Date(d),now=new Date();const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const diff=Math.round((day(now)-day(t))/86400000);if(diff===0)return t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(diff===1)return 'Yesterday';return t.toLocaleDateString([],{day:'2-digit',month:'2-digit',year:'numeric'})}
 async function ownerLive(tab){const el=document.getElementById('ownerLive');if(!el)return;await ensureAuth();let tok=isOwner()?authToken():'';
  if(isLoggedIn()&&!isOwner()){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Ye Owner Panel hai.</b></p><p style="color:var(--dim)">Aap customer account ('+esc(authEmail())+') se login hain. Owner wali email se login karein, ya customer ke tor par chat aur orders dekhein.</p><button class="buy" style="width:auto;padding:10px 20px;margin:6px" onclick="location.hash=\'#/chat\'">Chat</button><button class="buy" style="width:auto;padding:10px 20px;margin:6px" onclick="location.hash=\'#/myorders\'">Mere Orders</button><button class="buy" style="width:auto;padding:10px 20px;margin:6px;background:#c0392b" onclick="custSignOut();owner()">Sign out</button></div>';return}
  if(!tok){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Owner login</b></p><p style="color:var(--dim)">Sirf owner orders aur chats dekh sakta hai.</p>'+oauthBtnsHTML()+'<div class="ordiv">ya email se</div><input id="ownEmail" class="fi" placeholder="Email" style="margin:8px 0"><input id="ownPass" type="password" class="fi" placeholder="Password" style="margin:8px 0"><button class="buy" onclick="ownerLogin()">Login</button><p id="ownErr" style="color:#c00"></p></div>';return}
@@ -760,7 +772,7 @@ async function ownerLive(tab){const el=document.getElementById('ownerLive');if(!
  if(r.status===401){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Login dobara karein.</b></p><button class="buy" style="width:auto;padding:10px 20px" onclick="requireLogin(\'Owner Panel ke liye email se login karein.\',\'#/owner\')">Email se login karein</button></div>';return}
  const rows=await r.json();
  if(!rows.length){el.innerHTML='<p>Abhi koi '+(tab==='chats'?'chat':'order')+' nahi aaya.</p>';return}
- el.innerHTML='<table><tr><th>Waqt</th><th>Naam</th><th>Phone</th><th>Address</th><th>'+(tab==='chats'?'Message':'Order')+'</th><th>Status</th></tr>'+rows.map(o=>'<tr onclick="location.hash=\'#/order/'+o.id+'\'" style="cursor:pointer"><td>'+esc(new Date(o.created_at).toLocaleString())+'</td><td>'+esc(o.customer_name||'')+'</td><td>'+esc(o.phone||'')+'</td><td>'+esc(tab==='chats'?(o.message||''):((o.items&&o.items[0]?o.items[0].item+' x '+o.items[0].qty:'')+' — '+rs(o.total||0)))+'</td><td>'+(((!o.status||o.status==='new')&&!isOrderSeen(o.id))?'<span class="newbadge">New</span> ':'')+esc(statusText(o.status))+'</td></tr>'+(tab==='orders'?'<tr class="orderdetail" style="display:none"><td colspan="6"><b>Poori maloomat</b><br>Naam: '+esc(o.customer_name||'')+'<br>Phone: '+esc(o.phone||'')+'<br>Address: '+esc(o.address||'')+'<br>Note: '+esc(o.notes||'')+'<br>Order: '+esc(o.items&&o.items[0]?o.items[0].item+' x '+o.items[0].qty:'')+'<br>Total: '+rs(o.total||0)+'<br><button class="buy" style="width:auto;padding:8px 16px;margin:8px 4px" onclick="event.stopPropagation();setOrderStatus(\''+o.id+'\',\'pending\')">Pending — bhej diya</button><button class="buy" style="width:auto;padding:8px 16px;margin:8px 4px;background:#c0392b" onclick="event.stopPropagation();setOrderStatus(\''+o.id+'\',\'cancelled\')">Cancel karo</button><button class="buy" style="width:auto;padding:8px 16px;margin:8px 4px" onclick="event.stopPropagation();setOrderStatus(\''+o.id+'\',\'confirmed\')">Confirm — pohanch gaya</button><button class="buy" style="width:auto;padding:8px 16px;margin:8px 4px;background:#555" onclick="event.stopPropagation();deleteOrder(\''+o.id+'\',false)">🗑 Delete</button></td></tr>':'')).join('')+'</table>';
+ el.innerHTML='<div class="ordlist">'+rows.map(o=>{const unseen=(!o.status||o.status==='new')&&!isOrderSeen(o.id);const nm=(o.customer_name||'Customer').trim()||'Customer';return '<button class="ordrow'+(unseen?' unseen':'')+'" onclick="location.hash=\'#/order/'+o.id+'\'"><span class="ordava">'+esc(nm.slice(0,1).toUpperCase())+'</span><span class="ordmid"><b>'+esc(nm)+'</b></span><span class="ordside"><span class="ordtime">'+esc(orderTime(o.created_at))+'</span>'+(unseen?'<span class="greendot">1</span>':'')+'</span></button>'}).join('')+'</div>';
  }catch(e){el.innerHTML='<p>Load nahi hua, dobara kholo.</p>'}}
 async function ownerLogin(){const email=document.getElementById('ownEmail').value.trim().toLowerCase(),pass=document.getElementById('ownPass').value;
  if(email!==OWNER_EMAIL){document.getElementById('ownErr').textContent='Ye owner wali email nahi hai. Customer login ke liye Chat mein login karein.';return}
