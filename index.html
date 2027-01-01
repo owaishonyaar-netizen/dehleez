@@ -301,9 +301,14 @@ footer .cols{grid-template-columns:repeat(2,1fr);gap:26px 16px}.pakwrap{display:
 #welcome .wbold{font-weight:900;color:#07332a;letter-spacing:.01em}
 #welcome h1 span span{display:inline-block;opacity:0;transform:translateY(14px) rotate(-4deg);animation:wletter .55s cubic-bezier(.22,.8,.3,1) forwards}
 @keyframes wletter{to{opacity:1;transform:none}}
+
+#welcome h1{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+#welcome .wthin{font-family:'Great Vibes',cursive;font-style:normal;font-size:64px;line-height:1.15;color:#000}
+#welcome .wbold{font-size:52px;font-weight:900;letter-spacing:.14em;color:#000;line-height:1.1}
+@media(max-width:640px){#welcome .wthin{font-size:48px}#welcome .wbold{font-size:38px}}
 </style>
-</head>
-<body><div id="welcome"><img src="logo.png" alt="Dehleez"><h1 id="welcomeTitle"><span class="wthin">Welcome to</span> <span class="wbold">Dehleez</span></h1><p>Samaan dehleez tak, paisa dehleez par</p><div class="bar"><i></i></div></div>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></head>
+<body><div id="welcome"><h1 id="welcomeTitle"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="top">Cash on Delivery · No advance payment · Pakistan only</div>
 <header class="site">
