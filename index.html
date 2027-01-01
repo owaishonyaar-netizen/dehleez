@@ -523,6 +523,20 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 .wa-auth .oauthbtn{width:auto;padding:8px 14px;margin:4px 4px 4px 0;font-size:14px;display:inline-flex}
 @media(max-width:900px){.hrow{gap:8px}.logo{font-size:21px;gap:7px;flex:0 0 auto}.logo img{width:40px;height:40px}.hbtns{margin-left:auto;flex:0 0 auto;gap:5px}.hbtns #authBtn{display:inline-block!important;padding:8px 11px;font-size:13px}#authName{display:none}.chatbtn{padding:8px 11px;font-size:13px}.searchwrap{order:3;flex-basis:100%}}
 @media(max-width:400px){.logo{font-size:19px}.logo img{width:36px;height:36px}.hbtns #authBtn{padding:7px 9px;font-size:12px}.chatbtn{padding:7px 9px;font-size:12px}}
+.tikprof{max-width:760px;margin:0 auto;padding:18px 14px 40px;text-align:center}
+.tikprof .dp{width:104px;height:104px;border-radius:999px;object-fit:cover;margin:0 auto;display:block;background:var(--green);color:#fff;font-size:42px;font-weight:900;line-height:104px}
+.tikprof h2{margin:12px 0 2px;font-size:24px}.tikprof .un{color:var(--dim);font-weight:700}.tikprof .bio{max-width:480px;margin:10px auto;color:#333;line-height:1.5}
+.tikprof .editbtn{background:#111;color:#fff;border:0;border-radius:10px;padding:11px 34px;font-weight:800;cursor:pointer}
+.tikstats{display:flex;justify-content:center;gap:44px;margin:18px 0 6px}.tikstats b{display:block;font-size:18px}.tikstats span{color:var(--dim);font-size:13px}
+.tiktabs{display:flex;border-top:1px solid var(--border);margin-top:14px}.tiktabs span{flex:1;padding:12px;font-weight:900;border-bottom:3px solid #111}
+.ordgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:3px}
+.ordtile{position:relative;border:0;padding:0;background:#eee;cursor:pointer;text-align:left;overflow:hidden;aspect-ratio:3/4}
+.ordtile .ph{position:absolute;inset:0;width:100%;height:100%}
+.ordtile .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 8px;color:#fff;font-size:12px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.stbadge{position:absolute;top:7px;left:7px;z-index:2;color:#fff;font-size:11px;font-weight:900;padding:4px 9px;border-radius:999px}
+.st-pending{background:#d4a72c;color:#1a1405}.st-cancel{background:#c0392b}.st-confirm{background:#159947}
+.stbadge.inline{position:static;display:inline-block}
+@media(max-width:560px){.ordgrid{grid-template-columns:repeat(3,1fr)}.ordtile .cap{font-size:11px}}
 </style>
 <link rel="preconnect" href="https://img3.pixhost.to" crossorigin><link rel="dns-prefetch" href="https://img3.pixhost.to"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
 <body><div id="welcome"><h1 id="welcomeTitle" style="visibility:hidden"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
@@ -540,7 +554,7 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
     </div>
     <div class="hbtns">
       <a class="plain" href="#/checkout">Checkout</a>
-      <span id="authName" style="display:none"></span><button id="profileBtn" onclick="openProfile(true)" title="Meri profile"></button><button class="plain" id="ownerBtn" style="display:none" onclick="location.hash='#/owner'">Owner Panel</button><button class="plain" id="authBtn" onclick="headerAuth()">Login / Sign in</button>
+      <span id="authName" style="display:none"></span><button id="profileBtn" onclick="location.hash='#/profile'" title="Meri profile"></button><button class="plain" id="ownerBtn" style="display:none" onclick="location.hash='#/owner'">Owner Panel</button><button class="plain" id="authBtn" onclick="headerAuth()">Login / Sign in</button>
     </div>
   </div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
@@ -834,7 +848,7 @@ async function saveProfile(){const msg=document.getElementById('pfMsg');
  try{localStorage.setItem(profileKey(),JSON.stringify(pf))}catch(_){try{localStorage.setItem(profileKey(),JSON.stringify(Object.assign({},pf,{dp:''})))}catch(__){}}
  try{sessionStorage.removeItem('dehleez_profile_skip_'+authEmail())}catch(_){}
  const hadCb=!!profileAfterSave;updateAuthBtn();closeProfile();
- if(!hadCb){if(location.hash.startsWith('#/chat'))chatPage();else if(location.hash.startsWith('#/checkout'))route()}}
+ if(!hadCb){if(location.hash.startsWith('#/profile'))profilePage();else if(location.hash.startsWith('#/chat'))chatPage();else if(location.hash.startsWith('#/checkout'))route()}}
 
 function owner(tab){setChatFull(false);tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;let local=[];try{local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]')}catch(_){}
   let body='';
@@ -982,8 +996,8 @@ function goBackFromChat(){setChatFull(false);location.hash=prevRoute&&prevRoute!
 function chatPage(seed){setChatFull(true);catsHTML('');seenMsgKeys=new Set();
  if(!currentSession){currentSession=uid();localStorage.setItem('dehleez_current_session',currentSession);touchSession(currentSession,'Nayi chat',chatMode)}
  const email=custEmail();
- const pf0=getProfile();const profBtnHTML=isOwner()?'':('<button class="wa-profilebtn" title="Profile" onclick="'+(email?'openProfile(true)':'requireLogin(\'Profile banane se pehle login karein.\',\'#/chat\')')+'">'+((pf0&&(pf0.dpUrl||pf0.dp))?'<img src="'+esc(pf0.dpUrl||pf0.dp)+'" alt="DP">':'<span class="profava">'+esc((email?custName():'P').slice(0,1).toUpperCase())+'</span>')+'<span class="wpmeta"><b>'+esc(email?custName():'Profile banao')+'</b><span>'+esc(profileSub()||'Profile')+'</span></span></button>');
- const sideProfHTML=isOwner()?'':('<button class="wa-sideprofile" onclick="'+(email?'openProfile(true)':'requireLogin(\'Profile banane se pehle login karein.\',\'#/chat\')')+'">'+((pf0&&(pf0.dpUrl||pf0.dp))?'<img src="'+esc(pf0.dpUrl||pf0.dp)+'" alt="DP">':'<span class="profava">'+esc((email?custName():'P').slice(0,1).toUpperCase())+'</span>')+'<span style="min-width:0"><b>'+esc(email?custName():'Create Profile')+'</b><span>'+esc(profileSub()||(email?'DP, username, bio lagao':'Login karke profile banao'))+'</span><span style="color:var(--green);font-weight:800">'+(pf0?'Edit Profile':'Create Profile')+'</span></span></button>');
+ const pf0=getProfile();const profBtnHTML=isOwner()?'':('<button class="wa-profilebtn" title="Profile" onclick="'+(email?'location.hash=\'#/profile\'':'requireLogin(\'Profile banane se pehle login karein.\',\'#/chat\')')+'">'+((pf0&&(pf0.dpUrl||pf0.dp))?'<img src="'+esc(pf0.dpUrl||pf0.dp)+'" alt="DP">':'<span class="profava">'+esc((email?custName():'P').slice(0,1).toUpperCase())+'</span>')+'<span class="wpmeta"><b>'+esc(email?custName():'Profile banao')+'</b><span>'+esc(profileSub()||'Profile')+'</span></span></button>');
+ const sideProfHTML=isOwner()?'':('<button class="wa-sideprofile" onclick="'+(email?'location.hash=\'#/profile\'':'requireLogin(\'Profile banane se pehle login karein.\',\'#/chat\')')+'">'+((pf0&&(pf0.dpUrl||pf0.dp))?'<img src="'+esc(pf0.dpUrl||pf0.dp)+'" alt="DP">':'<span class="profava">'+esc((email?custName():'P').slice(0,1).toUpperCase())+'</span>')+'<span style="min-width:0"><b>'+esc(email?custName():'Create Profile')+'</b><span>'+esc(profileSub()||(email?'DP, username, bio lagao':'Login karke profile banao'))+'</span><span style="color:var(--green);font-weight:800">'+(pf0?'Edit Profile':'Create Profile')+'</span></span></button>');
  app.innerHTML='<div class="wa"><div class="wa-overlay" id="waOverlay" onclick="toggleHistory(false)"></div><aside class="wa-side" id="waSide"><button class="wa-sess" style="width:auto;float:right" onclick="toggleHistory(false)">× Band karo</button>'+sideProfHTML
  +'<button class="wa-new" onclick="newChat()">+ New Chat</button>'
  +'<h3 id="waHistTitle">History — '+(chatMode==='human'?'Website Owner':'AI')+' chats</h3><div id="waSessions"><p style="color:var(--dim);font-size:13px">Load ho rahi hai…</p></div>'
@@ -1099,6 +1113,30 @@ async function sendOwnerReply(){const v=(document.getElementById('ownerReply')||
 function statusText(st){return st==='cancelled'?'❌ Order cancel ho gaya hai. Hum is jagah tak nahi pohanch sakte.':st==='pending'?'🚚 Order bhej diya gaya hai, raste mein hai (Pending).':st==='confirmed'?'✅ Order pohanch gaya hai (Confirm). Shukriya!':'🕐 Order mil gaya hai, jald confirm karenge.'}
 function myOrderIds(){try{return JSON.parse(localStorage.getItem('dehleez_my_order_ids')||'[]')}catch(_){return[]}}
 function rememberOrder(id){if(!id)return;let a=myOrderIds();if(!a.includes(id)){a.unshift(id);localStorage.setItem('dehleez_my_order_ids',JSON.stringify(a.slice(0,50)))}}
+
+function statusBadge(st,inline){const k=st==='cancelled'?'cancel':st==='confirmed'?'confirm':'pending';const t=k==='cancel'?'Cancel':k==='confirm'?'Confirm':'Pending';return '<span class="stbadge st-'+k+(inline?' inline':'')+'">'+t+'</span>'}
+async function fetchMyOrders(){let rows=[];try{let q='select=*&order=created_at.desc&limit=100';const email=custEmail();const ids=myOrderIds();
+ if(email)q+='&payload->>email=eq.'+encodeURIComponent(email);else if(ids.length)q+='&id=in.('+ids.join(',')+')';
+ if(email||ids.length){const r=await fetch(CFG.supabaseUrl+'/rest/v1/orders?'+q,{headers:sbH(custToken())});const d=await r.json();if(Array.isArray(d))rows=d}
+ if(!rows.length){const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');rows=local.map(o=>({created_at:o.created_at,customer_name:o.name,phone:o.mobile,address:o.address+', '+o.city,items:[{item:o.item,qty:o.qty,price:o.price,product_id:o.product_id}],total:o.price*o.qty,status:o.status||'new'}))}
+}catch(_){}return rows}
+function orderTiles(rows){if(!rows.length)return '<p style="color:var(--dim);padding:28px 10px">Abhi koi order nahi.<br><a href="#/" style="color:var(--green);font-weight:800">Products dekho aur order karo</a></p>';
+ return '<div class="ordgrid">'+rows.map(o=>{const it=(o.items&&o.items[0])||{};const pr=P.find(x=>x.id==it.product_id);return '<button class="ordtile" onclick="'+(o.id?'location.hash=\'#/order/'+o.id+'\'':'location.hash=\'#/myorders\'')+'">'+statusBadge(o.status)+(pr?ph(pr.photos[0],'',pr.customPhoto,true):'<span class="ph"></span>')+'<span class="cap">'+esc(it.item||'Order')+'<br>'+rs(o.total||0)+'</span></button>'}).join('')+'</div>'}
+async function profilePage(){catsHTML('');if(!isLoggedIn()){requireLogin('Profile dekhne se pehle login karein.','#/profile');app.innerHTML='<p style="padding:24px">Login karein, phir profile ayegi.</p>';return}
+ if(needsProfile()){openProfile(false,()=>profilePage())}
+ const pf=getProfile()||{};const dp=pf.dpUrl||pf.dp||'';
+ app.innerHTML='<div class="tikprof"><button class="wa-sess" style="width:auto;float:left" onclick="location.hash=\'#/\'">←</button>'
+ +(dp?'<img class="dp" src="'+esc(dp)+'" alt="DP">':'<span class="dp">'+esc((pf.name||'C').slice(0,1).toUpperCase())+'</span>')
+ +'<h2>'+esc(pf.name||'Customer')+'</h2><div class="un">'+esc(custUsername()||'@dehleez')+'</div>'
+ +(pf.bio?'<p class="bio">'+esc(pf.bio)+'</p>':'')
+ +'<button class="editbtn" onclick="openProfile(true)">Edit Profile</button>'
+ +'<div class="tikstats"><div><b id="tikOrdCount">–</b><span>Orders</span></div><div><b id="tikPendCount">–</b><span>Pending</span></div><div><b id="tikConfCount">–</b><span>Confirm</span></div></div>'
+ +'<div class="tiktabs"><span>🛍 Mere Orders</span></div><div id="tikOrders"><p>Load ho raha hai…</p></div>'
+ +'<p style="color:var(--dim);font-size:13px;margin-top:16px">Pending = order raste mein / confirm hona baqi · Cancel = cancel ho gaya · Confirm = pohanch gaya</p></div>';
+ const load=async()=>{const el=document.getElementById('tikOrders');if(!el)return;const rows=await fetchMyOrders();el.innerHTML=orderTiles(rows);
+  const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  set('tikOrdCount',rows.length);set('tikPendCount',rows.filter(o=>o.status!=='cancelled'&&o.status!=='confirmed').length);set('tikConfCount',rows.filter(o=>o.status==='confirmed').length)};
+ await load();clearInterval(orderPoll);orderPoll=setInterval(load,8000);scrollTo(0,0)}
 async function myOrdersPage(){catsHTML('');app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Mere Orders</h2><p style="color:var(--dim)">Order status yahan ayega. Cancel = order cancel, Pending = order raste mein, Confirm = order pohanch gaya.</p><div id="myOrders"><p>Load ho raha hai…</p></div>';
  const load=async()=>{const el=document.getElementById('myOrders');if(!el)return;let rows=[];
   try{let q='select=*&order=created_at.desc&limit=100';const email=custEmail();const ids=myOrderIds();
@@ -1112,28 +1150,27 @@ async function myOrdersPage(){catsHTML('');app.innerHTML='<h2 class="sec" style=
  await load();clearInterval(orderPoll);orderPoll=setInterval(load,8000);scrollTo(0,0)}
 function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><p>Order load ho raha hai…</p></div>';
  (async()=>{await ensureAuth();const el=document.getElementById('orderDetail');
-  if(!isOwner()){el.innerHTML='<p>Pehle <a href="#/owner" style="color:var(--green);font-weight:800">Owner Panel</a> mein owner wali email se login karein.</p>';return}
-  try{const r=await authFetch(CFG.supabaseUrl+'/rest/v1/orders?select=*&id=eq.'+encodeURIComponent(id));const rows=await r.json();const o=rows&&rows[0];
+  try{const r=await (isOwner()?authFetch(CFG.supabaseUrl+'/rest/v1/orders?select=*&id=eq.'+encodeURIComponent(id)):fetch(CFG.supabaseUrl+'/rest/v1/orders?select=*&id=eq.'+encodeURIComponent(id),{headers:sbH(custToken())}));const rows=await r.json();const o=rows&&rows[0];
    if(!o){el.innerHTML='<p>Order nahi mila.</p>';return}
-   const it=(o.items&&o.items[0])||{};const p=P.find(x=>x.id==it.product_id);markOrderSeen(o.id,o.status);
-   el.innerHTML='<button class="wa-sess" style="width:auto" onclick="location.hash=\'#/owner\'">← Saaray orders</button>'
+   const it=(o.items&&o.items[0])||{};const p=P.find(x=>x.id==it.product_id);if(isOwner())markOrderSeen(o.id,o.status);
+   el.innerHTML='<button class="wa-sess" style="width:auto" onclick="location.hash=\''+(isOwner()?'#/owner':'#/profile')+'\'">← '+(isOwner()?'Saaray orders':'Meri Profile')+'</button>'
    +'<div style="max-width:640px;margin:14px auto;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff">'
    +(p?'<div class="card" style="border:0;box-shadow:none;padding:0">'+ph(p.photos[0],'',p.customPhoto,true)+'</div>':'')
    +'<div style="padding:18px"><h2 style="margin:0 0 6px">'+esc(it.item||'Order')+'</h2><p style="font-size:20px;font-weight:800;margin:4px 0">'+rs(o.total||0)+' <span style="font-size:13px;color:var(--dim)">x '+esc(it.qty||1)+' · delivery shamil</span></p>'
-   +'<p><b>Status:</b> '+esc(statusText(o.status))+'</p><hr style="border:0;border-top:1px solid var(--border)">'
+   +'<p><b>Status:</b> '+statusBadge(o.status,true)+' '+esc(statusText(o.status))+'</p><hr style="border:0;border-top:1px solid var(--border)">'
    +'<p><b>Customer:</b> '+esc(o.customer_name||'')+'<br><b>Phone:</b> '+esc(o.phone||'')+'<br><b>Address:</b> '+esc(o.address||'')+'<br><b>Note:</b> '+esc(o.notes||'')+'<br><b>Waqt:</b> '+esc(new Date(o.created_at).toLocaleString())+'</p>'
-   +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">'
-   +'<button class="buy" style="width:auto;padding:11px 20px;background:#c0392b" onclick="setOrderStatus2(\''+o.id+'\',\'cancelled\')">Cancel</button>'
-   +'<button class="buy" style="width:auto;padding:11px 20px;background:#d4a72c;color:#1a1405" onclick="setOrderStatus2(\''+o.id+'\',\'pending\')">Pending — bhej diya</button>'
-   +'<button class="buy" style="width:auto;padding:11px 20px" onclick="setOrderStatus2(\''+o.id+'\',\'confirmed\')">Confirm — pohanch gaya</button>'
-   +'<button class="buy" style="width:auto;padding:11px 20px;background:#555" onclick="deleteOrder(\''+o.id+'\',true)">🗑 Delete</button></div>'
+   +(isOwner()?'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">':'')
+   +(isOwner()?'<button class="buy" style="width:auto;padding:11px 20px;background:#c0392b" onclick="setOrderStatus2(\''+o.id+'\',\'cancelled\')">Cancel</button>':'')
+   +(isOwner()?'<button class="buy" style="width:auto;padding:11px 20px;background:#d4a72c;color:#1a1405" onclick="setOrderStatus2(\''+o.id+'\',\'pending\')">Pending — bhej diya</button>':'')
+   +(isOwner()?'<button class="buy" style="width:auto;padding:11px 20px" onclick="setOrderStatus2(\''+o.id+'\',\'confirmed\')">Confirm — pohanch gaya</button>':'')
+   +(isOwner()?'<button class="buy" style="width:auto;padding:11px 20px;background:#555" onclick="deleteOrder(\''+o.id+'\',true)">🗑 Delete</button></div>':'')
    +'<p style="font-size:12px;color:var(--dim)">Cancel = customer ko cancel ki khabar, Pending = order raste mein, Confirm = customer ko pohanch gaya.</p></div></div>';
   }catch(e){el.innerHTML='<p>Order load nahi hua.</p>'}})();scrollTo(0,0)}
 async function setOrderStatus2(id,status){const tok=authToken();
  await fetch(CFG.supabaseUrl+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:Object.assign(sbH(tok),{Prefer:'return=minimal'}),body:JSON.stringify({status})});orderDetailPage(id)}
 
 function route(){document.body.classList.remove('clean-page');if(location.hash.includes('access_token=')||location.hash.includes('error=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
-  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='myorders'){document.body.classList.add('clean-page');myOrdersPage()}else if(parts[0]==='order'){document.body.classList.add('clean-page');orderDetailPage(parts[1])}else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
+  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='profile'){document.body.classList.add('clean-page');profilePage()}else if(parts[0]==='myorders'){document.body.classList.add('clean-page');myOrdersPage()}else if(parts[0]==='order'){document.body.classList.add('clean-page');orderDetailPage(parts[1])}else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
 addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route();else setTimeout(maybeProfilePrompt,600)});route();scanLazy();(window.requestIdleCallback?requestIdleCallback(()=>loadCustom(),{timeout:2500}):setTimeout(loadCustom,1500));(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
