@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dehleez — Cash on Delivery Pakistan</title>
+<meta name="description" content="Dehleez online store. Ghar ki zaroorat ki cheezein, Cash on Delivery poore Pakistan mein, koi advance nahi.">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#17211b;background:#fff}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
+.top{background:#0b3d2e;color:#fff;text-align:center;padding:8px;font-size:14px}
+header{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid #e3e8e4;position:sticky;top:0;background:#fff;z-index:20}
+.logo{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:800;color:#0b3d2e;white-space:nowrap}
+.logo img{width:46px;height:46px;border-radius:10px}
+.searchwrap{flex:1;position:relative}
+.searchbar{display:flex;border:2px solid #0b3d2e;border-radius:26px;overflow:hidden}
+.searchbar input{flex:1;border:0;padding:13px 16px;font-size:16px;outline:none;min-width:0}
+.searchbar button{background:#0b3d2e;color:#fff;border:0;padding:0 24px;font-weight:700}
+.suggest{position:absolute;left:0;right:0;top:52px;background:#fff;border:1px solid #d8e0da;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.15);overflow:hidden;display:none;z-index:30}
+.suggest a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid #eef2ef}
+.suggest a:hover{background:#f2f7f3}.suggest .ph{width:46px;height:46px;flex:0 0 46px}
+.chatbtn{background:#e9f4ec;border:1px solid #bcd8c3;border-radius:22px;padding:11px 18px;font-weight:700;color:#0b3d2e;white-space:nowrap}
+.cats{display:flex;gap:10px;padding:12px 18px;overflow-x:auto;border-bottom:1px solid #eef2ef}
+.cats a{padding:9px 18px;border:1px solid #cfdcd2;border-radius:20px;white-space:nowrap;font-weight:700}
+.cats a.on{background:#0b3d2e;color:#fff}
+main{max-width:1240px;margin:0 auto;padding:18px}
+.banner{background:linear-gradient(120deg,#0b3d2e,#14634b);color:#fff;border-radius:20px;display:flex;align-items:center;gap:24px;padding:26px;min-height:230px}
+.banner h1{font-size:38px;margin:0 0 8px}.banner p{font-size:18px;margin:4px 0}
+.banner .ph{width:210px;height:210px;flex:0 0 210px;border-radius:16px}
+.banner button,.buy{background:#f5b301;border:0;border-radius:24px;padding:12px 26px;font-weight:800;font-size:16px}
+.dots{text-align:center;padding:10px}.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9d6cc;margin:0 4px}.dots span.on{background:#0b3d2e}
+h2{margin:26px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.card{border:1px solid #e3e8e4;border-radius:16px;padding:12px;background:#fff}
+.card:hover{box-shadow:0 8px 24px rgba(0,0,0,.09)}
+.ph{background-repeat:no-repeat;background-size:500% 500%;border-radius:12px;background-color:#f2f5f2}
+.card .ph{width:100%;aspect-ratio:1}
+.card h3{font-size:15px;line-height:1.35;height:40px;overflow:hidden;margin:10px 0 6px}
+.price{font-size:19px;font-weight:800;color:#0b3d2e}.cod{font-size:13px;color:#5b6b60}
+.card .buy{width:100%;margin-top:10px;padding:10px}
+.more{display:block;margin:24px auto;background:#0b3d2e;color:#fff;border:0;border-radius:24px;padding:13px 34px;font-weight:800}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
+.strip div{background:#eef6f0;border-radius:16px;padding:18px;font-weight:700}
+footer{background:#0b3d2e;color:#fff;margin-top:40px;padding:34px 18px}
+footer .cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+footer a{display:block;margin:7px 0;opacity:.92}
+.pwrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.pwrap .main{width:100%;aspect-ratio:1}
+.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.thumbs .ph{width:74px;height:74px;border:2px solid transparent;cursor:pointer}
+.thumbs .ph.on{border-color:#0b3d2e}
+form label{display:block;font-weight:700;margin:14px 0 6px}
+form input,form textarea{width:100%;padding:13px;border:1px solid #cbd8ce;border-radius:12px;font-size:16px}
+.notice{background:#fff7df;border:1px solid #eed88a;border-radius:14px;padding:16px;margin:16px 0}
+.chatbox{position:fixed;right:16px;bottom:16px;width:min(370px,calc(100vw - 24px));height:min(540px,calc(100vh - 90px));background:#fff;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.28);display:none;flex-direction:column;z-index:50;overflow:hidden}
+.chatbox.open{display:flex}
+.chathead{background:#0b3d2e;color:#fff;padding:15px;font-weight:800;display:flex;justify-content:space-between}
+.chathead button{background:none;border:0;color:#fff;font-size:20px}
+.msgs{flex:1;overflow-y:auto;padding:14px;background:#f4f7f4}
+.msg{max-width:85%;padding:10px 13px;border-radius:15px;margin:8px 0;line-height:1.4;white-space:pre-wrap}
+.msg.bot{background:#fff}.msg.me{background:#d9efdf;margin-left:auto}
+.msg .ph{width:120px;height:120px;margin:6px 0}
+.chatform{display:flex;border-top:1px solid #e0e7e1}.chatform input{flex:1;border:0;padding:14px;outline:none;min-width:0}
+.chatform button{background:#0b3d2e;color:#fff;border:0;padding:0 20px;font-weight:800}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e5eae6;padding:10px;text-align:left;vertical-align:top}
+.tabs{display:flex;gap:10px;margin:16px 0}.tabs button{padding:10px 20px;border-radius:20px;border:1px solid #cfdcd2;background:#fff;font-weight:700}.tabs button.on{background:#0b3d2e;color:#fff}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(max-width:720px){
+.top{font-size:12px;padding:7px 6px;line-height:1.35}
+header{flex-wrap:wrap;padding:10px 12px;gap:10px}
+.logo{font-size:24px}.logo img{width:38px;height:38px}
+.chatbtn{margin-left:auto;padding:9px 16px}
+.searchwrap{order:3;flex-basis:100%}
+.searchbar input{padding:12px 14px}.searchbar button{padding:0 18px}
+.cats{padding:10px 12px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+main{padding:12px}
+.banner{flex-direction:column;text-align:center;padding:20px 16px;gap:14px;min-height:0}
+.banner h1{font-size:26px;line-height:1.2}.banner p{font-size:16px}
+.banner .ph{width:170px;height:170px;flex-basis:170px}
+.grid{grid-template-columns:repeat(2,1fr);gap:10px}
+.card{padding:9px}.card h3{font-size:14px;height:38px}
+.price{font-size:17px}.cod{font-size:12px}
+.strip{grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
+.strip div{padding:13px;font-size:14px}
+.pwrap{grid-template-columns:1fr;gap:18px}
+footer .cols{grid-template-columns:repeat(2,1fr);gap:16px}
+h2{font-size:21px;margin:20px 0 12px}
+}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<div class="top">Cash on Delivery · No advance payment · Pakistan only</div>
+<header>
+  <a class="logo" href="#/"><img src="logo.png" alt="Dehleez">Dehleez</a>
+  <div class="searchwrap">
+    <form class="searchbar" id="searchForm"><input id="searchInput" placeholder="Search products..." autocomplete="off"><button>Search</button></form>
+    <div class="suggest" id="suggest"></div>
+  </div>
+  <button class="chatbtn" onclick="toggleChat(true)">Chat</button>
+</header>
+<nav class="cats" id="cats"></nav>
+<main id="app"></main>
+<footer>
+  <div class="cols">
+    <div><b>Dehleez</b><p>Samaan dehleez tak, paisa dehleez par.</p></div>
+    <div><b>Buy</b><a href="#/cat/Kitchen">Kitchen</a><a href="#/cat/Home">Home</a><a href="#/cat/Electronics">Electronics</a><a href="#/cat/Personal%20Care">Personal Care</a></div>
+    <div><b>Help</b><a href="#/checkout">Order / Checkout</a><a href="#" onclick="toggleChat(true);return false">Ask in chat</a></div>
+    <div><b>Stay Connected</b><a href="https://www.facebook.com/dehleezpk1" target="_blank" rel="noopener">Facebook Page</a><p>Country: Pakistan</p></div>
+  </div>
+  <p style="text-align:center;opacity:.85">Copyright Dehleez</p>
+</footer>
+
+<div class="chatbox" id="chatbox">
+  <div class="chathead"><span>Dehleez Chat</span><button onclick="toggleChat(false)">×</button></div>
+  <div class="msgs" id="msgs"></div>
+  <form class="chatform" id="chatForm"><input id="chatInput" placeholder="Message likhein..."><button>Send</button></form>
+</div>
+
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script>
+const P=window.PRODUCTS, ATLAS=window.ATLAS, CFG=window.DEHLEEZ_CONFIG;
+const CATS=['All','Kitchen','Home','Electronics','Personal Care'];
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
+function ph(photo,cls=''){const [a,c,r]=photo;return `<div class="ph ${cls}" role="img" style="background-image:url('${ATLAS[a]}');background-position:${c*25}% ${r*25}%"></div>`}
+function card(p){return `<div class="card"><a href="#/product/${p.id}">${ph(p.photos[0])}<h3>${esc(p.name)}</h3></a><div class="price">${rs(p.price)}</div><div class="cod">Cash on Delivery · Delivery included</div><button class="buy" onclick="location.hash='#/checkout/${p.id}'">Buy Now</button></div>`}
+let shown=40,currentList=[];
+function gridHTML(list){currentList=list;shown=40;return `<div class="grid" id="grid">${list.slice(0,shown).map(card).join('')}</div>`+(list.length>shown?`<button class="more" id="moreBtn" onclick="showMore()">Show more products (${list.length-shown} more)</button>`:'')}
+function showMore(){shown+=40;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent=`Show more products (${currentList.length-shown} more)`}}
+function catsHTML(active){document.getElementById('cats').innerHTML=CATS.map(c=>`<a class="${c===active?'on':''}" href="${c==='All'?'#/':'#/cat/'+encodeURIComponent(c)}">${c}</a>`).join('')}
+let bannerTimer=null;
+function home(){
+ catsHTML('All');
+ const slides=[1,3,4,5].map(id=>P.find(p=>p.id===id)).filter(Boolean);
+ const winter=P.filter(p=>/heater|hot water|humidifier|lint|kettle/i.test(p.name)).slice(0,8);
+ const under=P.filter(p=>p.price<1500).slice(0,8);
+ app.innerHTML=`<section class="banner" id="banner"></section><div class="dots" id="dots"></div>
+ <div class="strip"><div>💵 Cash on Delivery</div><div>🚚 Delivery included</div><div>🇵🇰 Pakistan only</div><div>📦 ${P.length} products in store</div></div>
+ <h2>Winter Must-Haves</h2><div class="grid">${winter.map(card).join('')}</div>
+ <h2>Under Rs 1,500</h2><div class="grid">${under.map(card).join('')}</div>
+ <h2>Featured products</h2>${gridHTML(P)}`;
+ let i=0;const draw=()=>{const p=slides[i%slides.length];document.getElementById('banner').innerHTML=`<div><h1>${esc(p.name)}</h1><p>${rs(p.price)} · Cash on Delivery</p><p>Samaan dehleez tak, paisa dehleez par.</p><button onclick="location.hash='#/product/${p.id}'">Shop Now</button></div>${ph(p.photos[0])}`;document.getElementById('dots').innerHTML=slides.map((_,j)=>`<span class="${j===i%slides.length?'on':''}"></span>`).join('');i++};
+ draw();clearInterval(bannerTimer);bannerTimer=setInterval(()=>{if(document.getElementById('banner'))draw()},2500);
+}
+function category(c){catsHTML(c);const list=P.filter(p=>p.cat===c);app.innerHTML=`<a href="#/">← Back</a><h2>${esc(c)} (${list.length} products)</h2>${gridHTML(list)}`;scrollTo(0,0)}
+function search(q){catsHTML('');const words=q.toLowerCase().split(/\s+/).filter(Boolean);const list=P.filter(p=>words.every(w=>(p.name+' '+p.cat).toLowerCase().includes(w)));app.innerHTML=`<a href="#/">← Back</a><h2>Search: ${esc(q)} (${list.length} products)</h2>`+(list.length?gridHTML(list):`<div class="notice">Ye cheez nahi mili. Naam likh kar order karein ya chat mein poochein.</div><button class="buy" onclick="location.hash='#/checkout'">Order by name</button> <button class="buy" onclick="toggleChat(true)">Ask in chat</button>`);scrollTo(0,0)}
+function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHTML='<h2>Product nahi mila</h2>';return}
+ app.innerHTML=`<a href="#/">← Back</a><div class="pwrap" style="margin-top:16px"><div><div id="mainPh">${ph(p.photos[0],'main')}</div><div class="thumbs">${p.photos.map((x,i)=>`<div onclick="setPhoto(${p.id},${i},this)">${ph(x,i===0?'on':'')}</div>`).join('')}</div><p class="cod">Photo 1 of ${p.photos.length}</p></div>
+ <div><h1>${esc(p.name)}</h1><div class="price" style="font-size:30px">${rs(p.price)}</div><p>Cash on Delivery · Delivery included · No advance payment</p><p>${esc(p.desc||'Dehleez par available hai. Order karne ke liye Buy Now dabayein, paisay samaan milne par dein.')}</p><button class="buy" onclick="location.hash='#/checkout/${p.id}'">Buy Now</button></div></div>`;scrollTo(0,0)}
+function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('mainPh').innerHTML=ph(p.photos[i],'main');document.querySelectorAll('.thumbs .ph').forEach(x=>x.classList.remove('on'));el.firstChild.classList.add('on')}
+function checkout(id){catsHTML('');const p=P.find(x=>x.id==id);
+ app.innerHTML=`<a href="#/">← Back</a><h2>Checkout — Cash on Delivery</h2>
+ ${p?`<div class="card" style="max-width:420px">${ph(p.photos[0])}<h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div><div class="cod">Delivery included · Total ${rs(p.price)}</div></div>`:''}
+ <form id="orderForm" style="max-width:620px">
+ ${p?'':'<label>Cheez ka naam</label><input name="item" required>'}
+ <label>Poora naam</label><input name="name" required>
+ <label>Mobile number</label><input name="mobile" required inputmode="tel">
+ <label>Sheher</label><input name="city" required>
+ <label>Poora pata</label><textarea name="address" required rows="3"></textarea>
+ <label>Quantity</label><input name="qty" type="number" value="1" min="1">
+ <label>Note (agar ho)</label><input name="note">
+ <p><button class="buy" type="submit">Order karein — paisay delivery par</button></p>
+ <div id="orderResult"></div></form>`;
+ document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
+  const order={item:p?p.name:f.get('item'),product_id:p?p.id:null,price:p?p.price:null,name:f.get('name'),mobile:f.get('mobile'),city:f.get('city'),address:f.get('address'),qty:Number(f.get('qty')||1),note:f.get('note')||'',created_at:new Date().toISOString()};
+  const text=`Dehleez Order\nCheez: ${order.item}\nQeemat: ${order.price?rs(order.price):'confirm karein'}\nQuantity: ${order.qty}\nNaam: ${order.name}\nMobile: ${order.mobile}\nSheher: ${order.city}\nPata: ${order.address}\nNote: ${order.note}\nCash on Delivery`;
+  let saved=false;
+  if(CFG.supabaseUrl&&CFG.supabaseAnonKey){try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'apikey':CFG.supabaseAnonKey,'Authorization':'Bearer '+CFG.supabaseAnonKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(order)});saved=r.ok}catch(_){}}
+  const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');local.push(order);localStorage.setItem('dehleez_orders',JSON.stringify(local));
+  document.getElementById('orderResult').innerHTML=`<div class="notice"><b>${saved?'Order mil gaya hai.':'Order tayyar hai.'}</b><br>${saved?'Hum confirm karne ke liye rabta karenge. Paisay samaan milne par dein.':'Order mukammal karne ke liye neeche wala button dabakar ye order Facebook par bhej dein.'}<pre style="white-space:pre-wrap">${esc(text)}</pre>
+  <button class="buy" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(text).replace(/</g,'\\u003c')})">Order copy karein</button>
+  <a class="buy" style="display:inline-block" target="_blank" rel="noopener" href="${CFG.facebookPage}">Facebook par bhejein</a></div>`};
+ scrollTo(0,0)}
+function owner(tab='orders'){catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;
+ const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');
+ let body='';
+ if(tab==='products')body=`<p>${P.length} products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>${P.slice(0,100).map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${rs(p.price)}</td><td>${p.photos.length}</td></tr>`).join('')}</table><p class="cod">Pehle 100 dikhaye hain.</p>`;
+ else if(tab==='chats')body=backend?'<p>Backend connect hai. Chats backend table se aayengi.</p>':'<div class="notice">Chatbot customer ko foran jawab deta hai. Chat history Owner Panel mein tab aayegi jab free backend (Supabase) connect hoga. Abhi customer Facebook par bhi baat kar sakta hai.</div>';
+ else body=(backend?'<p>Backend connect hai, orders wahan save hote hain.</p>':'<div class="notice"><b>Backend abhi connect nahi hai.</b> Asal customer orders abhi Facebook message se aayenge. Neeche sirf is browser mein test kiye gaye orders hain, ye asal orders nahi.</div>')+(local.length?`<table><tr><th>Cheez</th><th>Naam</th><th>Mobile</th><th>Sheher</th></tr>${local.map(o=>`<tr><td>${esc(o.item)}</td><td>${esc(o.name)}</td><td>${esc(o.mobile)}</td><td>${esc(o.city)}</td></tr>`).join('')}</table>`:'<p>Is browser mein koi test order nahi.</p>');
+ app.innerHTML=`<h2>Owner Panel</h2><div class="tabs">${['orders','chats','products'].map(t=>`<button class="${t===tab?'on':''}" onclick="owner('${t}')">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>${body}`;scrollTo(0,0)}
+function route(){const h=location.hash||'#/';const parts=h.replace('#/','').split('/').map(decodeURIComponent);
+ if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')search(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1]);else if(parts[0]==='owner')owner();else home()}
+addEventListener('hashchange',route);route();
+// Search suggestions
+const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
+si.addEventListener('input',()=>{const q=si.value.trim().toLowerCase();if(!q){sg.style.display='none';return}
+ const list=P.filter(p=>p.name.toLowerCase().includes(q)).slice(0,8);
+ sg.innerHTML=list.map(p=>`<a href="#/product/${p.id}">${ph(p.photos[0])}<span><b>${esc(p.name)}</b><br><small>${esc(p.cat)} · ${rs(p.price)}</small></span></a>`).join('')||'<a>No product found</a>';
+ sg.style.display='block'});
+si.addEventListener('focus',()=>{if(!si.value){sg.innerHTML='<a><b>Popular searches:</b> lint remover, heater, blender, speaker</a>';sg.style.display='block'}});
+document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))sg.style.display='none'});
+document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();sg.style.display='none';location.hash='#/search/'+encodeURIComponent(si.value.trim())};
+// Chatbot
+let chatStarted=false;
+function toggleChat(open){document.getElementById('chatbox').classList.toggle('open',open);if(open&&!chatStarted){chatStarted=true;addMsg('bot','Assalam o alaikum! Dehleez mein khush aamdeed. Kis cheez ki qeemat ya maloomat chahiye? Naam likhein, main product dikha dunga. Cash on Delivery poore Pakistan mein hai, advance nahi.')}if(open)document.getElementById('chatInput').focus()}
+function addMsg(who,text,product){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;if(product){const a=document.createElement('a');a.href='#/product/'+product.id;a.innerHTML=ph(product.photos[0]);d.appendChild(a);const b=document.createElement('button');b.className='buy';b.textContent='Buy Now — '+rs(product.price);b.onclick=()=>location.hash='#/checkout/'+product.id;d.appendChild(b)}const m=document.getElementById('msgs');m.appendChild(d);m.scrollTop=m.scrollHeight}
+document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('chatInput').value.trim();if(!v)return;document.getElementById('chatInput').value='';addMsg('me',v);
+ const q=v.toLowerCase();
+ if(/delivery|cod|cash|advance|pais/.test(q)&&!/price|qeemat|kitn/.test(q)){addMsg('bot','Cash on Delivery hai: paisay samaan milne par dein, koi advance nahi. Delivery qeemat mein shamil hai, poore Pakistan mein.');return}
+ if(/order|buy|kharid/.test(q)&&q.length<25){addMsg('bot','Order ke liye product par Buy Now dabayein, ya cheez ka naam yahan likhein. Naam, mobile, sheher aur pata lagega.');return}
+ const words=q.split(/\s+/).filter(w=>w.length>2&&!['price','qeemat','kitne','kitna','hai','the','for'].includes(w));
+ const found=P.filter(p=>words.some(w=>p.name.toLowerCase().includes(w))).slice(0,3);
+ if(found.length){found.forEach(p=>addMsg('bot',`${p.name}\n${rs(p.price)} · Cash on Delivery`,p))}
+ else addMsg('bot','Ye cheez mujhe list mein nahi mili. Doosra naam likh kar dekhein, ya Facebook page par message karein: facebook.com/dehleezpk1')};
+// Winter snow
+const snow=document.getElementById('snow');for(let i=0;i<45;i++){const s=document.createElement('i');const z=3+Math.random()*5;s.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*10}s`;snow.appendChild(s)}
+</script>
+</body>
+</html>
