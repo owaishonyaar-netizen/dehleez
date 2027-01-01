@@ -493,7 +493,13 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 .loginmodal{position:fixed;inset:0;z-index:200;background:rgba(3,32,25,.55);display:flex;align-items:center;justify-content:center;padding:18px}
 .loginbox{background:#fff;border-radius:20px;padding:24px;max-width:400px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .loginbox h3{margin:0 0 6px;font-size:22px}.loginbox p{color:var(--dim);margin:0 0 14px}
-.loginbox .fi{margin:6px 0}.loginbox .rowbtns{display:flex;gap:8px;margin-top:12px}.loginbox .rowbtns button{flex:1}
+.loginbox .fi{margin:6px 0}
+#profileBtn{display:none;align-items:center;gap:7px;background:#e8f3ee;color:#07332a;border-radius:999px;padding:5px 12px 5px 5px;font-weight:800;font-size:13px;white-space:nowrap}
+#profileBtn img,.profava{width:30px;height:30px;border-radius:999px;object-fit:cover;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
+.profwrap{text-align:center;margin:4px 0 12px}.profwrap img,.profwrap .profava{width:92px;height:92px;font-size:36px;border:3px solid var(--green)}
+.msgdp{width:30px;height:30px;border-radius:999px;object-fit:cover;align-self:flex-end;flex:0 0 auto}
+.ownava img{width:100%;height:100%;border-radius:999px;object-fit:cover;display:block}
+@media(max-width:900px){#profileBtn{padding:3px}#profileBtn .pflabel{display:none}}.loginbox .rowbtns{display:flex;gap:8px;margin-top:12px}.loginbox .rowbtns button{flex:1}
 #ownerBtn{background:var(--green);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800}
 #authBtn{background:#07332a;color:#fff;border-radius:999px;padding:9px 18px;font-weight:800;white-space:nowrap}
 #authBtn:hover{background:var(--green)}
@@ -526,7 +532,7 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
     </div>
     <div class="hbtns">
       <a class="plain" href="#/checkout">Checkout</a>
-      <span id="authName" style="display:none"></span><button class="plain" id="ownerBtn" style="display:none" onclick="location.hash='#/owner'">Owner Panel</button><button class="plain" id="authBtn" onclick="headerAuth()">Login / Sign in</button>
+      <span id="authName" style="display:none"></span><button id="profileBtn" onclick="openProfile(true)" title="Meri profile"></button><button class="plain" id="ownerBtn" style="display:none" onclick="location.hash='#/owner'">Owner Panel</button><button class="plain" id="authBtn" onclick="headerAuth()">Login / Sign in</button>
     </div>
   </div>
   <nav class="cats" id="cats" aria-label="Categories"></nav>
@@ -672,11 +678,12 @@ function checkout(id,qty){catsHTML('');const p=P.find(x=>x.id==id);const q0=Math
   function orderText(){const o=orderData();const total=p?p.price*o.qty:null;return['Assalam-o-Alaikum, I want to order from Dehleez:','Item: '+o.item+' x '+o.qty,total!==null?'Total: '+rs(total)+' including delivery (Cash on Delivery)':'Please confirm the price first.','Name: '+o.name,'Mobile: '+o.mobile,o.city?'City: '+o.city:null,'Address: '+o.address,o.note?'Note: '+o.note:null].filter(Boolean).join('\n')}
   function refresh(){document.getElementById('orderText').value=orderText();const o=orderData();const st=document.getElementById('sumTotal');if(st&&p)st.innerHTML='Total: '+rs(p.price*o.qty)+'<span>Pay cash when your parcel arrives.</span>'}
   function validate(){const o=orderData();let e='';if(o.name.length<2)e='Please enter your name.';else if(!/^(\+92|0)?3\d{9}$/.test(o.mobile.replace(/[\s-]/g,'')))e='Please enter a valid mobile number, e.g. 03XXXXXXXXX';else if(o.item.length<2)e='Please enter the item name.';else if(o.address.length<8)e='Please enter your full address.';document.getElementById('formErr').innerHTML=e?'<p class="err" role="alert">'+e+'</p>':'';return!e}
+  {const pf=getProfile();if(pf){const setF=(i,v)=>{const e=document.getElementById(i);if(e&&v)e.value=v};setF('f-name',pf.name);setF('f-mobile',pf.phone);setF('f-city',pf.city);setF('f-address',pf.address)}}
   document.getElementById('orderForm').addEventListener('input',refresh);refresh();
   document.getElementById('copyBtn').onclick=async()=>{if(!validate())return;try{await navigator.clipboard.writeText(orderText());document.getElementById('copyBtn').textContent='Copied ✓'}catch(_){document.getElementById('formErr').innerHTML='<p class="err">Copy did not work. Please copy the order text above yourself.</p>'}};
   document.getElementById('fbBtn').onclick=e=>{if(!validate())e.preventDefault()};
   document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();if(!isLoggedIn()){requireLogin('Order karne se pehle email se login karein.',location.hash);return}if(!validate())return;const o=orderData();const text=orderText();let saved=false;const newOrderId=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():null;
-    if(CFG.supabaseUrl&&CFG.supabaseAnonKey){try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'apikey':CFG.supabaseAnonKey,'Authorization':'Bearer '+CFG.supabaseAnonKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({id:newOrderId||undefined,customer_name:o.name,phone:o.mobile,address:o.address+', '+o.city,items:[{item:o.item,product_id:o.product_id,price:o.price,qty:o.qty}],total:o.price*o.qty,notes:o.note,status:'new',payload:Object.assign({},o,{email:custEmail(),session_id:guestId()})})});saved=r.ok;if(saved&&newOrderId)rememberOrder(newOrderId)}catch(_){}}
+    if(CFG.supabaseUrl&&CFG.supabaseAnonKey){try{const r=await fetch(CFG.supabaseUrl.replace(/\/$/,'')+'/rest/v1/orders',{method:'POST',headers:{'apikey':CFG.supabaseAnonKey,'Authorization':'Bearer '+CFG.supabaseAnonKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({id:newOrderId||undefined,customer_name:o.name,phone:o.mobile,address:o.address+', '+o.city,items:[{item:o.item,product_id:o.product_id,price:o.price,qty:o.qty}],total:o.price*o.qty,notes:o.note,status:'new',payload:Object.assign({},o,{email:custEmail(),session_id:guestId(),profile_name:(getProfile()||{}).name||o.name,dp_url:(getProfile()||{}).dpUrl||''})})});saved=r.ok;if(saved&&newOrderId)rememberOrder(newOrderId)}catch(_){}}
     try{const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');local.push(Object.assign({},o,{created_at:new Date().toISOString()}));localStorage.setItem('dehleez_orders',JSON.stringify(local))}catch(_){}
     document.getElementById('checkBody').innerHTML='<div class="placed"><p class="tick">✓</p><h2>'+(saved?'Order mil gaya!':'Order tayyar hai!')+'</h2><p>'+esc(o.item)+' x '+o.qty+(p?' — Total '+rs(p.price*o.qty)+' including delivery':'')+'. '+(saved?'Hum aap ka order confirm karenge. Status yahan dekhein: <a href="#/myorders" style="color:var(--green);font-weight:800">Mere Orders</a>.':'Order mukammal karne ke liye ye message Facebook par bhej dein.')+' Paisay samaan milne par dene hain, advance koi nahi.</p><textarea class="fi" rows="7" readonly style="margin-top:16px;text-align:left">'+esc(text)+'</textarea><div class="orbtns" style="margin-top:12px"><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.querySelector(\'.placed textarea\').value);this.textContent=\'Copied ✓\'">Copy order details</button><a href="'+FB+'" target="_blank" rel="noreferrer">Order on Facebook</a></div><button class="buy" style="width:auto;padding:12px 32px;margin-top:20px" onclick="location.hash=\'#/\'">Continue shopping</button></div>';scrollTo(0,0)};
   scrollTo(0,0)}
@@ -746,11 +753,72 @@ async function modalAuth(signup){const email=document.getElementById('lmEmail').
 function modalLogin(){modalAuth(false)}
 function modalSignup(){modalAuth(true)}
 function afterLogin(){updateAuthBtn();
+ if(isOwner()){location.hash='#/owner';owner();return}
+ if(needsProfile()){openProfile(false,continueAfterLogin);return}
+ continueAfterLogin()}
+function continueAfterLogin(){updateAuthBtn();
  const pendingMsg=sessionStorage.getItem('dehleez_pending_chat');sessionStorage.removeItem('dehleez_pending_chat');
  if(isOwner()){location.hash='#/owner';owner();return}
  if(pendingAfterLogin){const t=pendingAfterLogin;pendingAfterLogin='';if(location.hash===t)route();else location.hash=t;return}
  if(pendingMsg){if(location.hash.startsWith('#/chat'))sendChatPage(pendingMsg);else{sessionStorage.setItem('dehleez_chat_seed',pendingMsg);location.hash='#/chat'}return}
  if(location.hash.startsWith('#/chat'))chatPage();else route()}
+/* ===== Customer profile: naam, DP, phone, address ===== */
+var profileAfterSave=null,profileDpData='';
+function profileKey(email){return 'dehleez_profile_'+String(email||authEmail()||'').toLowerCase()}
+function getProfile(email){try{const d=JSON.parse(localStorage.getItem(profileKey(email))||'null');return d&&d.name?d:null}catch(_){return null}}
+function needsProfile(){return isLoggedIn()&&!isOwner()&&!getProfile()&&!sessionStorage.getItem('dehleez_profile_skip_'+authEmail())}
+function custName(){const pf=getProfile();return pf?pf.name:'Customer'}
+function custDp(){const pf=getProfile();return pf?(pf.dpUrl||pf.dp||''):''}
+function chatPayload(){const pf=getProfile()||{};return{email:custEmail(),profile_name:pf.name||'Customer',dp:pf.dpUrl||pf.dp||'',phone:pf.phone||''}}
+function displayName(r){const pl=(r&&r.payload)||{};let n=pl.profile_name||(r&&r.customer_name)||'';if(!n||/@/.test(n))n='Customer';return n}
+function displayDp(r){const pl=(r&&r.payload)||{};return pl.dp||pl.dp_url||''}
+function maybeProfilePrompt(){if(needsProfile())openProfile(false,null)}
+function closeProfile(){const m=document.getElementById('profileModal');if(m)m.remove();const cb=profileAfterSave;profileAfterSave=null;if(cb)cb()}
+function skipProfile(){try{sessionStorage.setItem('dehleez_profile_skip_'+authEmail(),'1')}catch(_){}closeProfile()}
+function openProfile(edit,after){if(!isLoggedIn()){requireLogin('Profile banane se pehle login karein.','');return}
+ if(after!==undefined)profileAfterSave=after;
+ const pf=getProfile()||{};profileDpData=pf.dp||'';
+ const old=document.getElementById('profileModal');if(old)old.remove();
+ const m=document.createElement('div');m.className='loginmodal';m.id='profileModal';
+ m.innerHTML='<div class="loginbox" style="max-height:92vh;overflow:auto"><h3>Apni profile banao</h3><p>Naam aur DP lagao, taake chat aur order mein aap ki pehchan aye. Details checkout mein khud bhar jayengi.</p>'
+ +'<div class="profwrap" id="pfPreview">'+((pf.dpUrl||pf.dp)?'<img src="'+esc(pf.dpUrl||pf.dp)+'" alt="DP">':'<span class="profava">'+esc((pf.name||'C').slice(0,1).toUpperCase())+'</span>')+'</div>'
+ +'<label class="buy" style="display:block;text-align:center;cursor:pointer;background:#fff;color:var(--green);border:2px solid var(--green)">📷 DP photo lagao<input id="pfPhoto" type="file" accept="image/*" hidden></label>'
+ +'<input id="pfName" class="fi" placeholder="Aap ka naam *" value="'+esc(pf.name||'')+'">'
+ +'<input id="pfPhone" class="fi" placeholder="Mobile number 03XXXXXXXXX" inputmode="tel" value="'+esc(pf.phone||'')+'">'
+ +'<input id="pfCity" class="fi" placeholder="Sheher (City)" value="'+esc(pf.city||'')+'">'
+ +'<textarea id="pfAddress" class="fi" rows="2" placeholder="Poora address">'+esc(pf.address||'')+'</textarea>'
+ +'<p id="pfMsg" style="color:#c0392b;margin:6px 0 0"></p>'
+ +'<div class="rowbtns"><button class="buy" onclick="saveProfile()">Profile save karo</button>'
+ +(edit?'<button class="buy" style="background:#fff;color:var(--green);border:2px solid var(--green)" onclick="closeProfile()">Band karo</button>'
+        :'<button class="buy" style="background:#fff;color:var(--green);border:2px solid var(--green)" onclick="skipProfile()">Baad mein</button>')
+ +'</div></div>';
+ document.body.appendChild(m);
+ document.getElementById('pfPhoto').onchange=e=>{const f=e.target.files[0];if(f)readProfilePhoto(f)};
+ const n=document.getElementById('pfName');if(n&&!pf.name)n.focus()}
+function readProfilePhoto(file){const img=new Image();const url=URL.createObjectURL(file);
+ img.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');const side=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,256,256);
+  profileDpData=c.toDataURL('image/jpeg',0.82);
+  document.getElementById('pfPreview').innerHTML='<img src="'+profileDpData+'" alt="DP">';
+ }catch(_){}URL.revokeObjectURL(url)};
+ img.src=url}
+async function uploadProfileDp(dataUrl){try{const blob=await(await fetch(dataUrl)).blob();
+ const path='profiles/'+encodeURIComponent(authEmail().replace(/[^a-z0-9]/gi,'_'))+'-'+Date.now()+'.jpg';
+ const r=await fetch(CFG.supabaseUrl+'/storage/v1/object/chat-media/'+path,{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+(authToken()||CFG.supabaseAnonKey),'Content-Type':'image/jpeg','x-upsert':'true'},body:blob});
+ if(r.ok)return CFG.supabaseUrl+'/storage/v1/object/public/chat-media/'+path}catch(_){}return ''}
+async function saveProfile(){const msg=document.getElementById('pfMsg');
+ const name=document.getElementById('pfName').value.trim(),phone=document.getElementById('pfPhone').value.trim(),
+ city=document.getElementById('pfCity').value.trim(),address=document.getElementById('pfAddress').value.trim();
+ if(name.length<2){msg.textContent='Apna naam likhein.';return}
+ if(phone&&!/^(\+92|0)?3\d{9}$/.test(phone.replace(/[\s-]/g,''))){msg.textContent='Mobile number sahi likhein, maslan 03XXXXXXXXX';return}
+ msg.style.color='var(--dim)';msg.textContent='Save ho raha hai…';
+ const old=getProfile()||{};let dpUrl=old.dpUrl||'';
+ if(profileDpData&&profileDpData!==old.dp)dpUrl=await uploadProfileDp(profileDpData)||dpUrl;
+ const pf={name,phone,city,address,dp:profileDpData||old.dp||'',dpUrl,email:authEmail(),updated_at:new Date().toISOString()};
+ try{localStorage.setItem(profileKey(),JSON.stringify(pf))}catch(_){try{localStorage.setItem(profileKey(),JSON.stringify(Object.assign({},pf,{dp:''})))}catch(__){}}
+ try{sessionStorage.removeItem('dehleez_profile_skip_'+authEmail())}catch(_){}
+ updateAuthBtn();closeProfile();
+ if(location.hash.startsWith('#/chat'))chatPage();else if(location.hash.startsWith('#/checkout'))route()}
 
 function owner(tab){setChatFull(false);tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;let local=[];try{local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]')}catch(_){}
   let body='';
@@ -830,10 +898,7 @@ async function handleAuthLink(){const h=location.hash;const q=new URLSearchParam
   if(u&&u.email){saveSession({access_token:tok,refresh_token:q.get('refresh_token')||'',expires_in:+q.get('expires_in')||3600,user:u},u.email);
    try{pendingAfterLogin=sessionStorage.getItem('dehleez_after_login')||'';sessionStorage.removeItem('dehleez_after_login')}catch(_){}
    history.replaceState(null,'',location.pathname);
-   if(isOwner()){location.hash='#/owner';owner()}
-   else if(pendingAfterLogin){const t=pendingAfterLogin;pendingAfterLogin='';location.hash=t;route()}
-   else{location.hash='#/';route()}
-   updateAuthBtn();return}
+   afterLogin();return}
  }catch(_){}
  history.replaceState(null,'',location.pathname);route();requireLogin('Login mukammal nahi hua. Email se login karein, ya dobara try karein.','')}
 async function setOwnerPass(tok){const pass=document.getElementById('newPass').value;const r=await fetch(CFG.supabaseUrl+'/auth/v1/user',{method:'PUT',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({password:pass})});
@@ -871,13 +936,13 @@ function msgKey(r){return (r.id||'')+'|'+(r.created_at||'')+'|'+r.sender+'|'+(r.
 function renderChatMsg(r,box){box=box||document.getElementById('waMsgs');if(!box)return;let k=msgKey(r);if(seenMsgKeys.has(k))return;seenMsgKeys.add(k);
  const mine=(box.id==='waMsgs')?(r.sender==='customer'):(r.sender==='owner');
  const row=document.createElement('div');row.className='msgrow '+(mine?'me':'bot');const d=document.createElement('div');d.className='msg '+(mine?'me':'bot');
- const who=r.sender==='owner'?'Website Owner':r.sender==='bot'?'AI':(r.customer_name||'Customer');
+ const who=r.sender==='owner'?'Website Owner':r.sender==='bot'?'AI':displayName(r);
  let inner='<span class="who">'+esc(who)+'</span>';
  if(r.kind==='photo'&&r.media_url)inner+='<img class="chatimg" src="'+esc(r.media_url)+'" alt="photo">';
  else if(r.kind==='voice'&&r.media_url)inner+='<audio controls src="'+esc(r.media_url)+'"></audio>';
  if(r.message)inner+=esc(r.message);
  if(r.created_at)inner+='<span class="when">'+esc(new Date(r.created_at).toLocaleString())+'</span>';
- d.innerHTML=inner;row.appendChild(d);
+ d.innerHTML=inner;const _dp=r.sender==='customer'?displayDp(r):'';if(_dp){const im=document.createElement('img');im.className='msgdp';im.src=_dp;im.alt='';row.appendChild(im)}row.appendChild(d);
  (r._products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0],'',p.customPhoto,true)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'">View</a><button class="buy2" onclick="buyNow('+p.id+')">Order karo</button></div></div>';row.appendChild(a)});
  box.appendChild(row);box.scrollTop=box.scrollHeight}
 function botAnswer(v){const q=v.toLowerCase();
@@ -906,7 +971,7 @@ function chatPage(seed){setChatFull(true);catsHTML('');seenMsgKeys=new Set();
  +'<h3 id="waHistTitle">History — '+(chatMode==='human'?'Website Owner':'AI')+' chats</h3><div id="waSessions"><p style="color:var(--dim);font-size:13px">Load ho rahi hai…</p></div>'
  +'<h3>Order</h3><a class="wa-sess" href="#/"><b>Order karo — products dekho</b><span>Buy Now se order place karein</span></a>'
  +'<a class="wa-sess" href="#/myorders"><b>Mere Orders</b><span>Order status aur history</span></a></aside>'
- +'<section class="wa-main"><div class="wa-head"><button class="wa-back" title="Wapas" aria-label="Wapas jao" onclick="goBackFromChat()">←</button><img src="logo.png" alt="" style="width:40px;height:40px;border-radius:999px;object-fit:cover"><div class="t"><b>Dehleez Chat</b><span>'+(email?esc(email):'Guest chat — history is phone par mehfooz hai')+'</span></div>'
+ +'<section class="wa-main"><div class="wa-head"><button class="wa-back" title="Wapas" aria-label="Wapas jao" onclick="goBackFromChat()">←</button><img src="logo.png" alt="" style="width:40px;height:40px;border-radius:999px;object-fit:cover"><div class="t"><b>Dehleez Chat</b><span>'+(email?esc(isOwner()?'Owner':custName()):'Guest chat — history is phone par mehfooz hai')+'</span></div>'
  +'<button class="wa-dots" title="History" aria-label="History kholo" onclick="toggleHistory(true)">⋮</button><div class="wa-toggle"><button id="modeAi" class="'+(chatMode==='ai'?'on':'')+'" onclick="setChatMode(\'ai\')">AI</button><button id="modeHuman" class="'+(chatMode==='human'?'on':'')+'" onclick="setChatMode(\'human\')">Website Owner</button></div></div>'
  +'<div class="wa-auth" id="waAuth"></div>'
  +'<div class="wa-msgs" id="waMsgs"></div>'
@@ -915,7 +980,7 @@ function chatPage(seed){setChatFull(true);catsHTML('');seenMsgKeys=new Set();
  +'<button type="button" class="wa-icon" id="waMic" title="Voice message" onclick="toggleVoice(\'customer\')">🎤</button>'
  +'<input type="text" id="waInput" placeholder="Message likhein…" autocomplete="off"><button class="wa-send" type="submit">Bhejo</button></form>'
  +'<p id="waNote" style="padding:0 14px 10px;font-size:12px;color:var(--dim);margin:0"></p></section></div>';
- renderAuth();loadSessions();loadSessionMessages(currentSession);
+ renderAuth();loadSessions();loadSessionMessages(currentSession);if(needsProfile())setTimeout(()=>openProfile(false,null),350);
  document.getElementById('waForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('waInput').value;document.getElementById('waInput').value='';sendChatPage(v)};
  document.getElementById('waPhoto').onchange=e=>{if(e.target.files[0])sendChatMedia(e.target.files[0],'photo',false);e.target.value=''};
  clearInterval(chatPoll);chatPoll=setInterval(()=>pollOwnerReplies(),6000);
@@ -923,9 +988,12 @@ function chatPage(seed){setChatFull(true);catsHTML('');seenMsgKeys=new Set();
  scrollTo(0,0)}
 function renderAuth(){const el=document.getElementById('waAuth');const email=custEmail();updateAuthBtn();
  if(!el)return;
- if(email){el.innerHTML='<span>Login: <b>'+esc(email)+'</b></span>'+(isOwner()?'<button onclick="location.hash=\'#/owner\'">Owner Panel</button>':'<button onclick="location.hash=\'#/myorders\'">Mere Orders</button>')+'<button onclick="custSignOut()">Sign out</button><span style="color:var(--dim)">History aap ke account se judi hai.</span>';return}
+ if(email){const pf=getProfile();el.innerHTML=((pf&&(pf.dpUrl||pf.dp))?'<img class="msgdp" src="'+esc(pf.dpUrl||pf.dp)+'" alt="">':'')+'<span>Assalamualaikum, <b>'+esc(isOwner()?'Owner':custName())+'</b></span>'+(isOwner()?'<button onclick="location.hash=\'#/owner\'">Owner Panel</button>':'<button onclick="openProfile(true)">Meri Profile</button><button onclick="location.hash=\'#/myorders\'">Mere Orders</button>')+'<button onclick="custSignOut()">Sign out</button>';return}
  el.innerHTML='<b>Login / Signup</b> '+oauthBtnsHTML()+'<input id="cuEmail" type="email" placeholder="Email"><input id="cuPass" type="password" placeholder="Password"><button onclick="custLogin()">Login</button><button onclick="custSignup()">Signup</button><span id="cuMsg" style="color:var(--dim)"></span>'}
-function updateAuthBtn(){const b=document.getElementById('authBtn');const em=authEmail();if(b)b.textContent=isLoggedIn()?'Sign out':'Login / Sign in';const n=document.getElementById('authName');if(n){n.textContent=em?('Assalamualaikum, '+em.split('@')[0]):'';n.style.display=em?'':'none'}const o=document.getElementById('ownerBtn');if(o)o.style.display=isOwner()?'inline-block':'none'}
+function updateAuthBtn(){const b=document.getElementById('authBtn');const em=authEmail();if(b)b.textContent=isLoggedIn()?'Sign out':'Login / Sign in';
+ const pf=getProfile();const n=document.getElementById('authName');if(n){n.textContent=em?('Assalamualaikum, '+(isOwner()?'Owner':custName())):'';n.style.display=em?'':'none'}
+ const pb=document.getElementById('profileBtn');if(pb){if(em&&!isOwner()){pb.style.display='inline-flex';pb.innerHTML=((pf&&(pf.dpUrl||pf.dp))?'<img src="'+esc(pf.dpUrl||pf.dp)+'" alt="">':'<span class="profava">'+esc(custName().slice(0,1).toUpperCase())+'</span>')+'<span class="pflabel">Profile</span>'}else pb.style.display='none'}
+ const o=document.getElementById('ownerBtn');if(o)o.style.display=isOwner()?'inline-block':'none'}
 async function custSignup(){const email=document.getElementById('cuEmail').value.trim(),pass=document.getElementById('cuPass').value;const m=document.getElementById('cuMsg');
  const r=await fetch(CFG.supabaseUrl+'/auth/v1/signup',{method:'POST',headers:sbH(),body:JSON.stringify({email,password:pass})});const d=await r.json().catch(()=>({}));
  if(d.access_token){saveSession(d,email);afterLogin()}
@@ -946,8 +1014,7 @@ function newChat(){currentSession=uid();localStorage.setItem('dehleez_current_se
 function openSession(id){currentSession=id;localStorage.setItem('dehleez_current_session',id);const s=mySessions().find(x=>x.id===id);if(s&&s.mode)chatMode=s.mode;chatPage()}
 async function loadSessions(){const el=document.getElementById('waSessions');if(!el)return;const ht=document.getElementById('waHistTitle');if(ht)ht.textContent='History — '+(chatMode==='human'?'Website Owner':'AI')+' chats';let list=mySessions().filter(x=>(x.mode||'ai')===chatMode);
  const email=custEmail();
- if(email){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=session_id,message,mode,created_at&customer_name=eq.'+encodeURIComponent(email)+'&order=created_at.desc&limit=300',{headers:sbH(custToken())});
-  const rows=await r.json();if(Array.isArray(rows)){rows.forEach(o=>{if(o.session_id&&!list.find(x=>x.id===o.session_id))list.push({id:o.session_id,title:o.message||'Chat',mode:o.mode||'ai',ts:new Date(o.created_at).getTime()})});list.sort((a,b)=>b.ts-a.ts);saveSessions(list)}}catch(_){}}
+ if(email){try{let rows=[];for(const q of ['payload->>email=eq.'+encodeURIComponent(email),'customer_name=eq.'+encodeURIComponent(email)]){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=session_id,message,mode,created_at&'+q+'&order=created_at.desc&limit=300',{headers:sbH(custToken())});const d=await r.json();if(Array.isArray(d))rows=rows.concat(d)}catch(_){}}if(Array.isArray(rows)){rows.forEach(o=>{if(o.session_id&&!list.find(x=>x.id===o.session_id))list.push({id:o.session_id,title:o.message||'Chat',mode:o.mode||'ai',ts:new Date(o.created_at).getTime()})});list.sort((a,b)=>b.ts-a.ts);saveSessions(list)}}catch(_){}}
  list=list.filter(x=>(x.mode||'ai')===chatMode);el.innerHTML=list.length?list.map(s=>swipeWrap('<button class="wa-sess swipefront'+(s.id===currentSession?' on':'')+'" onclick="openSession(\''+esc(s.id)+'\')"><b>'+esc(s.title||'Chat')+'</b><span>'+(s.mode==='human'?'Website Owner':'AI')+' · '+esc(new Date(s.ts).toLocaleString())+'</span></button>',"deleteMyChat('"+esc(s.id)+"','"+(s.mode||'ai')+"')")).join(''):'<p style="color:var(--dim);font-size:13px">'+(chatMode==='human'?'Website Owner':'AI')+' ki abhi koi purani chat nahi.</p>';attachSwipe(el)}
 async function loadSessionMessages(id){const box=document.getElementById('waMsgs');if(!box)return;box.innerHTML='';seenMsgKeys=new Set();
  let rows=chatCache(id);
@@ -962,18 +1029,18 @@ async function pollOwnerReplies(){if(!document.getElementById('waMsgs'))return;
 async function sendChatPage(raw){const v=String(raw||'').trim();if(!v)return;
  if(!isLoggedIn()){sessionStorage.setItem('dehleez_pending_chat',v);requireLogin('Chat karne se pehle email se login karein.','#/chat');return}
  touchSession(currentSession,v.slice(0,60),chatMode);
- const row={customer_name:custEmail()||'Guest',phone:'',message:v,sender:'customer',session_id:currentSession,mode:chatMode,kind:'text',media_url:null,status:'new',created_at:new Date().toISOString()};
+ const row={customer_name:custName(),phone:(getProfile()||{}).phone||'',message:v,sender:'customer',session_id:currentSession,mode:chatMode,kind:'text',media_url:null,status:'new',payload:chatPayload(),created_at:new Date().toISOString()};
  renderChatMsg(row);await insertChat(row);loadSessions();
- if(chatMode==='ai'){setTimeout(async()=>{const a=botAnswer(v);const br={customer_name:custEmail()||'Guest',message:a.text,sender:'bot',session_id:currentSession,mode:'ai',kind:'text',media_url:null,status:'read',created_at:new Date().toISOString(),_products:a.products};
+ if(chatMode==='ai'){setTimeout(async()=>{const a=botAnswer(v);const br={customer_name:custName(),message:a.text,sender:'bot',session_id:currentSession,mode:'ai',kind:'text',media_url:null,status:'read',created_at:new Date().toISOString(),_products:a.products};
    renderChatMsg(br);const save=Object.assign({},br);delete save._products;await insertChat(save)},350)}
  else{const n=document.getElementById('waNote');if(n)n.textContent='Message Website Owner ko bhej diya gaya hai. Jawab yahin ayega.'}}
 async function sendChatMedia(file,kind,ownerSide){if(!ownerSide&&!isLoggedIn()){requireLogin('Chat karne se pehle email se login karein.','#/chat');return}const sessionId=ownerSide?(currentOwnerSession&&currentOwnerSession.id):currentSession;if(!sessionId)return;
  const note=document.getElementById(ownerSide?'ownNote':'waNote');if(note)note.textContent='Bhej raha hai…';
  try{const url=await uploadChatMedia(file,kind,sessionId,ownerSide);
-  const row={customer_name:ownerSide?(currentOwnerSession.name||''): (custEmail()||'Guest'),phone:'',message:kind==='voice'?'Voice message':'Photo',sender:ownerSide?'owner':'customer',session_id:sessionId,mode:ownerSide?'human':chatMode,kind,media_url:url,status:ownerSide?'read':'new',created_at:new Date().toISOString()};
+  const row={customer_name:ownerSide?(currentOwnerSession.name||''):custName(),phone:ownerSide?'':((getProfile()||{}).phone||''),message:kind==='voice'?'Voice message':'Photo',sender:ownerSide?'owner':'customer',session_id:sessionId,mode:ownerSide?'human':chatMode,kind,media_url:url,status:ownerSide?'read':'new',payload:ownerSide?{}:chatPayload(),created_at:new Date().toISOString()};
   renderChatMsg(row,document.getElementById(ownerSide?'ownMsgs':'waMsgs'));await insertChat(row);
   if(note)note.textContent='Bhej diya gaya.';
-  if(!ownerSide&&chatMode==='ai'){const br={customer_name:custEmail()||'Guest',message:'Shukriya, mil gaya. Owner se baat karni ho to oopar Website Owner dabayein.',sender:'bot',session_id:sessionId,mode:'ai',kind:'text',status:'read',created_at:new Date().toISOString()};renderChatMsg(br);await insertChat(br)}
+  if(!ownerSide&&chatMode==='ai'){const br={customer_name:custName(),message:'Shukriya, mil gaya. Owner se baat karni ho to oopar Website Owner dabayein.',sender:'bot',session_id:sessionId,mode:'ai',kind:'text',status:'read',created_at:new Date().toISOString()};renderChatMsg(br);await insertChat(br)}
  }catch(e){if(note)note.textContent='Bhejna nahi hua, dobara try karein.'}}
 async function toggleVoice(target){if(target!=='owner'&&!isLoggedIn()){requireLogin('Voice bhejne se pehle email se login karein.','#/chat');return}recTarget=target;const btn=document.getElementById(target==='owner'?'ownMic':'waMic');
  if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();return}
@@ -988,13 +1055,13 @@ async function toggleVoice(target){if(target!=='owner'&&!isLoggedIn()){requireLo
 async function ownerChatsLive(el,tok){try{const r=await authFetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&order=created_at.desc&limit=500');
  if(r.status===401){el.innerHTML='<p>Login dobara karein. <button class="buy" style="width:auto;padding:8px 16px" onclick="requireLogin(\'Owner Panel ke liye email se login karein.\',\'#/owner\')">Email se login karein</button></p>';return}
  const rows=await r.json();if(!Array.isArray(rows)||!rows.length){el.innerHTML='<p>Abhi koi chat nahi aayi.</p>';return}
- const map={};rows.forEach(o=>{const id=o.session_id||('old-'+(o.customer_name||o.phone||'guest'));if(!map[id])map[id]={id,name:o.customer_name||o.phone||'Guest',phone:o.phone||'',last:o,unread:0,rows:[],mode:o.mode||'human'};if(o.sender==='customer'&&o.mode)map[id].mode=o.mode;map[id].rows.push(o);if(o.sender==='customer'&&o.status==='new')map[id].unread++});
+ const map={};rows.forEach(o=>{const id=o.session_id||('old-'+(o.customer_name||o.phone||'guest'));if(!map[id])map[id]={id,name:displayName(o),dp:displayDp(o),phone:o.phone||((o.payload||{}).phone)||'',last:o,unread:0,rows:[],mode:o.mode||'human'};if(o.sender==='customer'){map[id].name=displayName(o);if(displayDp(o))map[id].dp=displayDp(o);if(o.phone)map[id].phone=o.phone}if(o.sender==='customer'&&o.mode)map[id].mode=o.mode;map[id].rows.push(o);if(o.sender==='customer'&&o.status==='new')map[id].unread++});
  ownerSessions=Object.values(map).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
- el.innerHTML='<div class="ownlist">'+ownerSessions.map((s,i)=>swipeWrap('<button class="ownrow swipefront" onclick="openOwnerChat('+i+')"><span class="ownava">'+esc((s.name||'G').slice(0,1).toUpperCase())+'</span><span class="mid"><b>'+esc(s.name)+(s.phone?' · '+esc(s.phone):'')+'</b><span>'+esc(s.last.kind==='voice'?'🎤 Voice message':s.last.kind==='photo'?'📷 Photo':(s.last.message||''))+'</span><span>'+esc(new Date(s.last.created_at).toLocaleString())+'</span></span>'+(s.unread?'<span class="newbadge">New '+s.unread+'</span>':'')+'</button>','deleteOwnerChat('+i+')')).join('')+'</div>';attachSwipe(el);
+ el.innerHTML='<div class="ownlist">'+ownerSessions.map((s,i)=>swipeWrap('<button class="ownrow swipefront" onclick="openOwnerChat('+i+')"><span class="ownava">'+(s.dp?'<img src="'+esc(s.dp)+'" alt="">':esc((s.name||'C').slice(0,1).toUpperCase()))+'</span><span class="mid"><b>'+esc(s.name)+(s.phone?' · '+esc(s.phone):'')+'</b><span>'+esc(s.last.kind==='voice'?'🎤 Voice message':s.last.kind==='photo'?'📷 Photo':(s.last.message||''))+'</span><span>'+esc(new Date(s.last.created_at).toLocaleString())+'</span></span>'+(s.unread?'<span class="newbadge">New '+s.unread+'</span>':'')+'</button>','deleteOwnerChat('+i+')')).join('')+'</div>';attachSwipe(el);
  }catch(e){el.innerHTML='<p>Chats load nahi huin, dobara kholo.</p>'}}
 async function openOwnerChat(i){const s=ownerSessions[i];if(!s)return;setChatFull(true);currentOwnerSession=s;seenMsgKeys=new Set();
  const el=document.getElementById('ownerLive');const tok=authToken();
- el.innerHTML='<section class="wa-main"><div class="wa-head"><button class="wa-back" title="Saari chats" aria-label="Saari chats par wapas" onclick="owner(\'chats\')">←</button><span class="ownava">'+esc((s.name||'G').slice(0,1).toUpperCase())+'</span><div class="t"><b>'+esc(s.name)+'</b><span>'+esc(s.phone||'Website chat')+'</span></div></div>'
+ el.innerHTML='<section class="wa-main"><div class="wa-head"><button class="wa-back" title="Saari chats" aria-label="Saari chats par wapas" onclick="owner(\'chats\')">←</button><span class="ownava">'+(s.dp?'<img src="'+esc(s.dp)+'" alt="">':esc((s.name||'C').slice(0,1).toUpperCase()))+'</span><div class="t"><b>'+esc(s.name)+'</b><span>'+esc(s.phone||'Website chat')+'</span></div></div>'
  +'<div class="wa-msgs" id="ownMsgs"></div><form class="wa-form" id="ownForm"><label class="wa-icon" title="Photo bhejo">+<input id="ownPhoto" type="file" accept="image/*" hidden></label>'
  +'<button type="button" class="wa-icon" id="ownMic" onclick="toggleVoice(\'owner\')">🎤</button><input type="text" id="ownInput" placeholder="Jawab likhein…"><button class="wa-send">Bhejo</button></form>'
  +'<p id="ownNote" style="padding:0 14px 10px;font-size:12px;color:var(--dim);margin:0"></p></section>';
@@ -1048,7 +1115,7 @@ async function setOrderStatus2(id,status){const tok=authToken();
 
 function route(){document.body.classList.remove('clean-page');if(location.hash.includes('access_token=')||location.hash.includes('error=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='myorders'){document.body.classList.add('clean-page');myOrdersPage()}else if(parts[0]==='order'){document.body.classList.add('clean-page');orderDetailPage(parts[1])}else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
-addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route()});route();scanLazy();(window.requestIdleCallback?requestIdleCallback(()=>loadCustom(),{timeout:2500}):setTimeout(loadCustom,1500));(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
+addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route();else setTimeout(maybeProfilePrompt,600)});route();scanLazy();(window.requestIdleCallback?requestIdleCallback(()=>loadCustom(),{timeout:2500}):setTimeout(loadCustom,1500));(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
 function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
