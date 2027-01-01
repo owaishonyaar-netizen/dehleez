@@ -514,7 +514,7 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 .loginbox .fi{margin:6px 0}
 .profava{width:30px;height:30px;border-radius:999px;object-fit:cover;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:0 0 auto}
 .profwrap{text-align:center;margin:4px 0 12px}.profwrap img,.profwrap .profava{width:92px;height:92px;font-size:36px;border:3px solid var(--green)}
-.msgdp{width:30px;height:30px;border-radius:999px;object-fit:cover;align-self:flex-end;flex:0 0 auto}
+.msgrow.bot .msgdp{align-self:flex-start;margin-bottom:4px}.ownfull{position:fixed;inset:0;z-index:120;height:100dvh;border:0;border-radius:0}.ownfull .wa-msgs{max-height:none;flex:1}.msgdp{width:30px;height:30px;border-radius:999px;object-fit:cover;align-self:flex-end;flex:0 0 auto}
 .ownava img{width:100%;height:100%;border-radius:999px;object-fit:cover;display:block}
 .loginbox .rowbtns{display:flex;gap:8px;margin-top:12px}.loginbox .rowbtns button{flex:1}
 #ownerBtn{background:var(--green);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800}
@@ -1163,7 +1163,7 @@ async function ownerChatsLive(el,tok,mode){mode=mode||'human';sendTick('__presen
  }catch(e){el.innerHTML='<p>Chats load nahi huin, dobara kholo.</p>'}}
 async function openOwnerChat(i){const s=ownerSessions[i];if(!s)return;tickInfo={seen:0,online:0};setChatFull(true);currentOwnerSession=s;seenMsgKeys=new Set();
  const el=document.getElementById('ownerLive');const tok=authToken();
- el.innerHTML='<section class="wa-main"><div class="wa-head"><button class="wa-back" title="Saari chats" aria-label="Saari chats par wapas" onclick="owner(currentOwnerSession&&currentOwnerSession.mode===\'ai\'?\'aichats\':\'chats\')">←</button><button class="wa-ident" title="Customer profile dekho" onclick="showProfileInfo(currentOwnerSession,\'customer\')"><span class="ownava">'+(s.dp?'<img src="'+esc(s.dp)+'" alt="">':esc((s.name||'C').slice(0,1).toUpperCase()))+'</span><span class="t"><b>'+esc(s.name)+'</b><span>'+esc([s.username,s.bio,s.phone].filter(Boolean).join(' · ')||'Profile dekhne ke liye dabayein')+'</span></span></button></div>'
+ el.innerHTML='<section class="wa-main ownfull"><div class="wa-head"><button class="wa-back" title="Saari chats" aria-label="Saari chats par wapas" onclick="owner(currentOwnerSession&&currentOwnerSession.mode===\'ai\'?\'aichats\':\'chats\')">←</button><button class="wa-ident" title="Customer profile dekho" onclick="showProfileInfo(currentOwnerSession,\'customer\')"><span class="ownava">'+(s.dp?'<img src="'+esc(s.dp)+'" alt="">':esc((s.name||'C').slice(0,1).toUpperCase()))+'</span><span class="t"><b>'+esc(s.name)+'</b><span>'+esc([s.username,s.bio,s.phone].filter(Boolean).join(' · ')||'Profile dekhne ke liye dabayein')+'</span></span></button></div>'
  +'<div class="wa-msgs" id="ownMsgs"></div><form class="wa-form" id="ownForm"><label class="wa-icon" title="Photo bhejo">+<input id="ownPhoto" type="file" accept="image/*" hidden></label>'
  +'<button type="button" class="wa-icon" id="ownMic" onclick="toggleVoice(\'owner\')">🎤</button><input type="text" id="ownInput" placeholder="Jawab likhein…"><button class="wa-send">Bhejo</button></form>'
  +'<p id="ownNote" style="padding:0 14px 10px;font-size:12px;color:var(--dim);margin:0"></p></section>';
