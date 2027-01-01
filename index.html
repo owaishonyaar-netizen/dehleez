@@ -178,7 +178,7 @@ input.fi:focus,textarea.fi:focus{border-color:var(--green)}
 .bottomnav{display:none}
 .chatfab{position:fixed;right:16px;bottom:24px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;border-radius:999px;padding:12px 20px 12px 16px;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.25)}
 .chatbox{position:fixed;right:20px;bottom:24px;z-index:50;width:min(94vw,390px);max-height:72dvh;display:none;flex-direction:column;overflow:hidden;border:1px solid var(--border);border-radius:24px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-.chatbox.open{display:flex}
+.chatbox{display:none!important}
 .chathead{display:flex;align-items:center;gap:12px;background:#07332a;color:#fff;padding:12px 16px}
 .chathead img{width:40px;height:40px;border-radius:999px;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
 .chathead .t{flex:1;min-width:0}.chathead .t b{display:block}
@@ -418,8 +418,8 @@ section{margin-top:34px}
 @keyframes mwfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 /* WhatsApp-like chat page */
-.wa{display:grid;grid-template-columns:320px 1fr;gap:14px;margin-top:14px;min-height:70vh}
-.wa-side{border:1px solid var(--border);border-radius:18px;padding:14px;background:#fff;align-self:start;position:sticky;top:120px}
+.wa{display:block;margin-top:14px;min-height:70vh}.wa-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:59;display:none}.wa-overlay.open{display:block}.wa-dots{width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:24px;font-weight:800;line-height:1}
+.wa-side{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);z-index:60;border-right:1px solid var(--border);padding:16px;background:#fff;overflow-y:auto;transform:translateX(-105%);transition:transform .28s ease;box-shadow:8px 0 30px rgba(0,0,0,.2)}.wa-side.open{transform:translateX(0)}
 .wa-side h3{margin:14px 0 8px;font-size:15px}
 .wa-new{width:100%;background:var(--green);color:#fff;border-radius:999px;padding:11px;font-weight:800}
 .wa-sess{display:block;width:100%;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--border);margin:6px 0;background:#fbfdfb}
@@ -454,7 +454,7 @@ section{margin-top:34px}
 .ownrow .mid{flex:1;min-width:0}.ownrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ownrow span{font-size:13px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .newbadge{background:#c0392b;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
-@media(max-width:900px){.wa{grid-template-columns:1fr}.wa-side{position:static}.wa-msgs{max-height:55vh}}
+@media(max-width:900px){.wa-msgs{max-height:55vh}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
 <body><div id="welcome"><h1 id="welcomeTitle" style="visibility:hidden"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
@@ -489,20 +489,6 @@ section{margin-top:34px}
 <button class="chatfab" id="chatFab" onclick="location.hash='#/chat'" aria-label="Chat with Dehleez">
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l-1 1V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg>Chat
 </button>
-<section class="chatbox" id="chatbox" role="dialog" aria-label="Dehleez chat">
-  <div class="chathead">
-    <img src="logo.png" alt="">
-    <div class="t"><b>Dehleez Chat</b><span>Auto reply · Cash on Delivery · Pakistan only</span></div>
-    <a href="https://www.facebook.com/dehleezpk1" target="_blank" rel="noreferrer">Facebook</a>
-    <button onclick="toggleChat(false)" aria-label="Close chat">×</button>
-  </div>
-  <div class="msgs" id="msgs" aria-live="polite"></div>
-  <div class="chips" id="chips"></div>
-  <form class="chatform" id="chatForm">
-    <input id="chatInput" placeholder="Message likhein… e.g. humidifier ki qeemat?" aria-label="Write your message">
-    <button type="submit">Send</button>
-  </form>
-</section>
 
 <script src="config.js"></script>
 <script src="data.js"></script>
@@ -723,12 +709,13 @@ async function uploadChatMedia(file,kind,sessionId,ownerSide){const ext=(file.na
 function chatPage(seed){catsHTML('');seenMsgKeys=new Set();
  if(!currentSession){currentSession=uid();localStorage.setItem('dehleez_current_session',currentSession);touchSession(currentSession,'Nayi chat',chatMode)}
  const email=custEmail();
- app.innerHTML='<div class="wa"><aside class="wa-side"><button class="wa-new" onclick="newChat()">+ New Chat</button>'
- +'<h3>History — purani chats</h3><div id="waSessions"><p style="color:var(--dim);font-size:13px">Load ho rahi hai…</p></div>'
+ app.innerHTML='<div class="wa"><div class="wa-overlay" id="waOverlay" onclick="toggleHistory(false)"></div><aside class="wa-side" id="waSide"><button class="wa-sess" style="width:auto;float:right" onclick="toggleHistory(false)">× Band karo</button>'
+ +'<button class="wa-new" onclick="newChat()">+ New Chat</button>'
+ +'<h3 id="waHistTitle">History — '+(chatMode==='human'?'Website Owner':'AI')+' chats</h3><div id="waSessions"><p style="color:var(--dim);font-size:13px">Load ho rahi hai…</p></div>'
  +'<h3>Order</h3><a class="wa-sess" href="#/"><b>Order karo — products dekho</b><span>Buy Now se order place karein</span></a>'
  +'<a class="wa-sess" href="#/myorders"><b>Mere Orders</b><span>Order status aur history</span></a></aside>'
  +'<section class="wa-main"><div class="wa-head"><img src="logo.png" alt="" style="width:40px;height:40px;border-radius:999px;object-fit:cover"><div class="t"><b>Dehleez Chat</b><span>'+(email?esc(email):'Guest chat — history is phone par mehfooz hai')+'</span></div>'
- +'<div class="wa-toggle"><button id="modeAi" class="'+(chatMode==='ai'?'on':'')+'" onclick="setChatMode(\'ai\')">AI</button><button id="modeHuman" class="'+(chatMode==='human'?'on':'')+'" onclick="setChatMode(\'human\')">Website Owner</button></div></div>'
+ +'<button class="wa-dots" title="History" aria-label="History kholo" onclick="toggleHistory(true)">⋮</button><div class="wa-toggle"><button id="modeAi" class="'+(chatMode==='ai'?'on':'')+'" onclick="setChatMode(\'ai\')">AI</button><button id="modeHuman" class="'+(chatMode==='human'?'on':'')+'" onclick="setChatMode(\'human\')">Website Owner</button></div></div>'
  +'<div class="wa-auth" id="waAuth"></div>'
  +'<div class="wa-msgs" id="waMsgs"></div>'
  +'<div class="wa-tools"><a href="#/">🛒 Order karo</a><a href="#/myorders">Mere Orders</a>'+CHIPS.map(c=>'<button onclick="sendChatPage(\''+c.replace(/'/g,"\\'")+'\')">'+esc(c)+'</button>').join('')+'</div>'
@@ -758,16 +745,18 @@ async function custLogin(){const email=document.getElementById('cuEmail').value.
  else m.textContent='Login nahi hua, email ya password galat hai.'}
 function custSignOut(){localStorage.removeItem('dehleez_customer_token');localStorage.removeItem('dehleez_customer_email');updateAuthBtn();if(location.hash.startsWith('#/chat'))chatPage()}
 function headerAuth(){if(custEmail())custSignOut();else location.hash='#/chat'}
-function setChatMode(m){chatMode=m;localStorage.setItem('dehleez_chat_mode',m);touchSession(currentSession,null,m);
- const a=document.getElementById('modeAi'),h=document.getElementById('modeHuman');if(a)a.className=m==='ai'?'on':'';if(h)h.className=m==='human'?'on':'';
- const n=document.getElementById('waNote');if(n)n.textContent=m==='ai'?'AI auto jawab dega.':'Message Website Owner ko jayega, jawab yahin ayega.'}
+function setChatMode(m){if(m===chatMode){loadSessions();return}chatMode=m;localStorage.setItem('dehleez_chat_mode',m);
+ const prev=mySessions().find(x=>(x.mode||'ai')===m);
+ if(prev){currentSession=prev.id}else{currentSession=uid();touchSession(currentSession,'Nayi chat',m)}
+ localStorage.setItem('dehleez_current_session',currentSession);chatPage()}
+function toggleHistory(open){const d=document.getElementById('waSide'),o=document.getElementById('waOverlay');if(d)d.classList.toggle('open',!!open);if(o)o.classList.toggle('open',!!open);if(open)loadSessions()}
 function newChat(){currentSession=uid();localStorage.setItem('dehleez_current_session',currentSession);touchSession(currentSession,'Nayi chat',chatMode);chatPage()}
 function openSession(id){currentSession=id;localStorage.setItem('dehleez_current_session',id);const s=mySessions().find(x=>x.id===id);if(s&&s.mode)chatMode=s.mode;chatPage()}
-async function loadSessions(){const el=document.getElementById('waSessions');if(!el)return;let list=mySessions();
+async function loadSessions(){const el=document.getElementById('waSessions');if(!el)return;const ht=document.getElementById('waHistTitle');if(ht)ht.textContent='History — '+(chatMode==='human'?'Website Owner':'AI')+' chats';let list=mySessions().filter(x=>(x.mode||'ai')===chatMode);
  const email=custEmail();
  if(email){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=session_id,message,mode,created_at&customer_name=eq.'+encodeURIComponent(email)+'&order=created_at.desc&limit=300',{headers:sbH(custToken())});
   const rows=await r.json();if(Array.isArray(rows)){rows.forEach(o=>{if(o.session_id&&!list.find(x=>x.id===o.session_id))list.push({id:o.session_id,title:o.message||'Chat',mode:o.mode||'ai',ts:new Date(o.created_at).getTime()})});list.sort((a,b)=>b.ts-a.ts);saveSessions(list)}}catch(_){}}
- el.innerHTML=list.length?list.map(s=>'<button class="wa-sess'+(s.id===currentSession?' on':'')+'" onclick="openSession(\''+esc(s.id)+'\')"><b>'+esc(s.title||'Chat')+'</b><span>'+(s.mode==='human'?'Website Owner':'AI')+' · '+esc(new Date(s.ts).toLocaleString())+'</span></button>').join(''):'<p style="color:var(--dim);font-size:13px">Abhi koi purani chat nahi.</p>'}
+ list=list.filter(x=>(x.mode||'ai')===chatMode);el.innerHTML=list.length?list.map(s=>'<button class="wa-sess'+(s.id===currentSession?' on':'')+'" onclick="openSession(\''+esc(s.id)+'\')"><b>'+esc(s.title||'Chat')+'</b><span>'+(s.mode==='human'?'Website Owner':'AI')+' · '+esc(new Date(s.ts).toLocaleString())+'</span></button>').join(''):'<p style="color:var(--dim);font-size:13px">'+(chatMode==='human'?'Website Owner':'AI')+' ki abhi koi purani chat nahi.</p>'}
 async function loadSessionMessages(id){const box=document.getElementById('waMsgs');if(!box)return;box.innerHTML='';seenMsgKeys=new Set();
  let rows=chatCache(id);
  try{const tok=custToken();const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&session_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&limit=300',{headers:sbH(tok)});
@@ -879,14 +868,12 @@ sg.addEventListener('click',()=>sg.classList.remove('open'));
 document.getElementById('searchForm').onsubmit=e=>{e.preventDefault();sg.classList.remove('open');location.hash='#/search/'+encodeURIComponent(si.value.trim())};
 // Chatbot (local auto-reply, same chips/welcome as internal)
 let chatStarted=false;
-document.getElementById('chips').innerHTML=CHIPS.map(c=>'<button onclick="sendChat(\''+c.replace(/'/g,"\\'")+'\')">'+c+'</button>').join('');
-function toggleChat(open){if(open)location.hash='#/chat'}
+function toggleChat(){location.hash='#/chat'}
 function openChatSeed(text){sessionStorage.setItem('dehleez_chat_seed',text);location.hash='#/chat'}
-function addMsg(who,text,products){const m=document.getElementById('msgs');const row=document.createElement('div');row.className='msgrow '+who;const d=document.createElement('div');d.className='msg '+who;d.textContent=text;row.appendChild(d);
-  (products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0],'',p.customPhoto)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'" >View</a><button class="buy2" onclick="toggleChat(false);location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></div></div>';row.appendChild(a)});
+function addMsg(who,text,products){const m=document.getElementById('waMsgs');if(!m)return;const row=document.createElement('div');row.className='msgrow '+who;const d=document.createElement('div');d.className='msg '+who;d.textContent=text;row.appendChild(d);
+  (products||[]).forEach(p=>{const a=document.createElement('article');a.className='chatprod';a.innerHTML=ph(p.photos[0],'',p.customPhoto)+'<div style="flex:1;min-width:0"><div class="nm">'+esc(p.name)+'</div><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><div class="btns"><a class="view" href="#/product/'+p.id+'" >View</a><button class="buy2" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></div></div>';row.appendChild(a)});
   m.appendChild(row);m.scrollTop=m.scrollHeight}
 function sendChat(raw){if(location.hash.startsWith('#/chat'))sendChatPage(raw);else openChatSeed(raw)}
-document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();const v=document.getElementById('chatInput').value;document.getElementById('chatInput').value='';sendChat(v)};
 // Snowfall (28 flakes, same as internal)
 (function(){const snow=document.getElementById('snow');for(let i=0;i<28;i++){const seed=(i*137+41)%100,seed2=(i*89+17)%100;const s=document.createElement('i');const z=3+(seed2%4);s.style.cssText='left:'+((seed*0.97+(i%5))%100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(0.45+(seed%40)/100)+';animation-duration:'+(11+(seed%8))+'s;animation-delay:'+(-((seed2%14)+(i%3)))+'s';snow.appendChild(s)}})();
 </script>
