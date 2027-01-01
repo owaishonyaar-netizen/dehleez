@@ -466,6 +466,15 @@ section{margin-top:34px}
 .ordtime{font-size:12.5px;color:var(--dim);white-space:nowrap}
 .ordrow.unseen .ordtime{color:#1faa55;font-weight:700}
 .greendot{width:22px;height:22px;border-radius:999px;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;line-height:1}
+.swipewrap{position:relative;overflow:hidden;background:#e53935}
+.ordlist .swipewrap{border-bottom:1px solid #eef1f0}.ordlist .swipewrap:last-child{border-bottom:0}
+.ownlist .swipewrap{border-radius:14px}
+.wa-side .swipewrap{border-radius:12px;margin:6px 0}
+.swipedel{position:absolute;top:0;right:0;bottom:0;width:84px;background:#e53935;color:#fff;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.swipefront{position:relative;z-index:1;transition:transform .18s ease;touch-action:pan-y;will-change:transform;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.swipewrap.open .swipefront{transform:translateX(-84px)}
+.ordlist .ordrow{border-bottom:0}
+.wa-side .swipewrap .wa-sess{margin:0}
 @media(max-width:900px){.wa-msgs{max-height:55vh}}
 /* Full-screen chat (WhatsApp-like): sirf back + chat, website ka baaki sab chhupa */
 body.chat-full{overflow:hidden}
@@ -762,6 +771,36 @@ async function deleteOrder(id,fromDetail){if(!confirm('Ye order hamesha ke liye 
    alert('Order delete ho gaya.');if(fromDetail){location.hash='#/owner'}else owner('orders')}
   else alert('Order delete nahi hua. '+(r.ok?'Database ne delete ki ijazat nahi di (policy check karni hogi).':'Dobara login karke try karein.'))}
  catch(e){alert('Order delete nahi hua, net check karke dobara try karein.')}}
+function swipeWrap(front,delCall){return '<div class="swipewrap"><button class="swipedel" aria-label="Delete" onclick="event.stopPropagation();'+delCall+'">🗑<span>Delete</span></button>'+front+'</div>'}
+function closeSwipes(except){document.querySelectorAll('.swipewrap.open').forEach(w=>{if(w!==except){w.classList.remove('open');const f=w.querySelector('.swipefront');if(f)f.style.transform=''}})}
+function attachSwipe(scope){(scope||document).querySelectorAll('.swipewrap').forEach(w=>{if(w.dataset.sw)return;w.dataset.sw='1';const f=w.querySelector('.swipefront');if(!f)return;
+ let sx=0,sy=0,dx=0,drag=false,decided=false,lp=null,suppressUntil=0;
+ const open=()=>{closeSwipes(w);w.classList.add('open');f.style.transform=''};
+ const close=()=>{w.classList.remove('open');f.style.transform=''};
+ f.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;dx=0;drag=false;decided=false;
+  clearTimeout(lp);lp=setTimeout(()=>{if(!drag){open();suppressUntil=Date.now()+600;if(navigator.vibrate)navigator.vibrate(15)}},550)});
+ f.addEventListener('pointermove',e=>{const mx=e.clientX-sx,my=e.clientY-sy;
+  if(!decided&&Math.abs(mx)>8){decided=true;if(Math.abs(mx)>Math.abs(my)*1.4){drag=true;clearTimeout(lp);f.style.transition='none'}else clearTimeout(lp)}
+  if(drag){dx=Math.max(-84,Math.min(0,(w.classList.contains('open')?-84:0)+mx));f.style.transform='translateX('+dx+'px)'}});
+ const end=()=>{clearTimeout(lp);if(drag){f.style.transition='';if(dx<-40)open();else close();suppressUntil=Date.now()+400;drag=false}};
+ f.addEventListener('pointerup',end);f.addEventListener('pointercancel',end);
+ f.addEventListener('contextmenu',e=>{e.preventDefault();open();suppressUntil=Date.now()+600});
+ f.addEventListener('click',e=>{if(Date.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation();return}
+  if(w.classList.contains('open')){e.preventDefault();e.stopImmediatePropagation();close()}},true)})}
+async function deleteChatRows(sessionId,mode,tok){const q=String(sessionId).startsWith('old-')?'session_id=is.null':'session_id=eq.'+encodeURIComponent(sessionId)+'&mode=eq.'+encodeURIComponent(mode||'human');
+ const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?'+q,{method:'DELETE',headers:Object.assign(sbH(tok),{Prefer:'return=representation'})});
+ const d=await r.json().catch(()=>null);return{r,d,ok:r.ok&&Array.isArray(d)&&d.length>0}}
+async function deleteOwnerChat(i){const s=ownerSessions[i];if(!s)return;
+ if(!confirm('Ye poori chat hamesha ke liye delete kar dein? Wapas nahi ayegi.'))return;
+ try{const{ok}=await deleteChatRows(s.id,s.mode||'human',authToken());
+  if(ok){ownerSessions.splice(i,1);alert('Chat delete ho gayi.');owner('chats')}
+  else alert('Chat delete nahi hui. Database ne delete ki ijazat nahi di (policy check karni hogi).')}
+ catch(e){alert('Chat delete nahi hui, net check karke dobara try karein.')}}
+async function deleteMyChat(id,mode){if(!confirm('Ye chat delete kar dein? Wapas nahi ayegi.'))return;
+ let serverOk=false;try{serverOk=(await deleteChatRows(id,mode||'ai',custToken())).ok}catch(_){}
+ saveSessions(mySessions().filter(x=>x.id!==id));try{localStorage.removeItem('dehleez_chat_'+id)}catch(_){}
+ if(currentSession===id){currentSession=uid();localStorage.setItem('dehleez_current_session',currentSession);touchSession(currentSession,'Nayi chat',chatMode);chatPage();return}
+ loadSessions();if(!serverOk)alert('Chat is phone se hat gayi hai. Server se delete ki ijazat nahi mili, dobara login par wapas aa sakti hai.')}
 function orderTime(d){const t=new Date(d),now=new Date();const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();const diff=Math.round((day(now)-day(t))/86400000);if(diff===0)return t.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});if(diff===1)return 'Yesterday';return t.toLocaleDateString([],{day:'2-digit',month:'2-digit',year:'numeric'})}
 async function ownerLive(tab){const el=document.getElementById('ownerLive');if(!el)return;await ensureAuth();let tok=isOwner()?authToken():'';
  if(isLoggedIn()&&!isOwner()){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Ye Owner Panel hai.</b></p><p style="color:var(--dim)">Aap customer account ('+esc(authEmail())+') se login hain. Owner wali email se login karein, ya customer ke tor par chat aur orders dekhein.</p><button class="buy" style="width:auto;padding:10px 20px;margin:6px" onclick="location.hash=\'#/chat\'">Chat</button><button class="buy" style="width:auto;padding:10px 20px;margin:6px" onclick="location.hash=\'#/myorders\'">Mere Orders</button><button class="buy" style="width:auto;padding:10px 20px;margin:6px;background:#c0392b" onclick="custSignOut();owner()">Sign out</button></div>';return}
@@ -772,7 +811,7 @@ async function ownerLive(tab){const el=document.getElementById('ownerLive');if(!
  if(r.status===401){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Login dobara karein.</b></p><button class="buy" style="width:auto;padding:10px 20px" onclick="requireLogin(\'Owner Panel ke liye email se login karein.\',\'#/owner\')">Email se login karein</button></div>';return}
  const rows=await r.json();
  if(!rows.length){el.innerHTML='<p>Abhi koi '+(tab==='chats'?'chat':'order')+' nahi aaya.</p>';return}
- el.innerHTML='<div class="ordlist">'+rows.map(o=>{const unseen=(!o.status||o.status==='new')&&!isOrderSeen(o.id);const nm=(o.customer_name||'Customer').trim()||'Customer';return '<button class="ordrow'+(unseen?' unseen':'')+'" onclick="location.hash=\'#/order/'+o.id+'\'"><span class="ordava">'+esc(nm.slice(0,1).toUpperCase())+'</span><span class="ordmid"><b>'+esc(nm)+'</b></span><span class="ordside"><span class="ordtime">'+esc(orderTime(o.created_at))+'</span>'+(unseen?'<span class="greendot">1</span>':'')+'</span></button>'}).join('')+'</div>';
+ el.innerHTML='<div class="ordlist">'+rows.map(o=>{const unseen=(!o.status||o.status==='new')&&!isOrderSeen(o.id);const nm=(o.customer_name||'Customer').trim()||'Customer';return swipeWrap('<button class="ordrow swipefront'+(unseen?' unseen':'')+'" onclick="location.hash=\'#/order/'+o.id+'\'"><span class="ordava">'+esc(nm.slice(0,1).toUpperCase())+'</span><span class="ordmid"><b>'+esc(nm)+'</b></span><span class="ordside"><span class="ordtime">'+esc(orderTime(o.created_at))+'</span>'+(unseen?'<span class="greendot">1</span>':'')+'</span></button>',"deleteOrder('"+o.id+"',false)")}).join('')+'</div>';attachSwipe(el);
  }catch(e){el.innerHTML='<p>Load nahi hua, dobara kholo.</p>'}}
 async function ownerLogin(){const email=document.getElementById('ownEmail').value.trim().toLowerCase(),pass=document.getElementById('ownPass').value;
  if(email!==OWNER_EMAIL){document.getElementById('ownErr').textContent='Ye owner wali email nahi hai. Customer login ke liye Chat mein login karein.';return}
@@ -909,7 +948,7 @@ async function loadSessions(){const el=document.getElementById('waSessions');if(
  const email=custEmail();
  if(email){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=session_id,message,mode,created_at&customer_name=eq.'+encodeURIComponent(email)+'&order=created_at.desc&limit=300',{headers:sbH(custToken())});
   const rows=await r.json();if(Array.isArray(rows)){rows.forEach(o=>{if(o.session_id&&!list.find(x=>x.id===o.session_id))list.push({id:o.session_id,title:o.message||'Chat',mode:o.mode||'ai',ts:new Date(o.created_at).getTime()})});list.sort((a,b)=>b.ts-a.ts);saveSessions(list)}}catch(_){}}
- list=list.filter(x=>(x.mode||'ai')===chatMode);el.innerHTML=list.length?list.map(s=>'<button class="wa-sess'+(s.id===currentSession?' on':'')+'" onclick="openSession(\''+esc(s.id)+'\')"><b>'+esc(s.title||'Chat')+'</b><span>'+(s.mode==='human'?'Website Owner':'AI')+' · '+esc(new Date(s.ts).toLocaleString())+'</span></button>').join(''):'<p style="color:var(--dim);font-size:13px">'+(chatMode==='human'?'Website Owner':'AI')+' ki abhi koi purani chat nahi.</p>'}
+ list=list.filter(x=>(x.mode||'ai')===chatMode);el.innerHTML=list.length?list.map(s=>swipeWrap('<button class="wa-sess swipefront'+(s.id===currentSession?' on':'')+'" onclick="openSession(\''+esc(s.id)+'\')"><b>'+esc(s.title||'Chat')+'</b><span>'+(s.mode==='human'?'Website Owner':'AI')+' · '+esc(new Date(s.ts).toLocaleString())+'</span></button>',"deleteMyChat('"+esc(s.id)+"','"+(s.mode||'ai')+"')")).join(''):'<p style="color:var(--dim);font-size:13px">'+(chatMode==='human'?'Website Owner':'AI')+' ki abhi koi purani chat nahi.</p>';attachSwipe(el)}
 async function loadSessionMessages(id){const box=document.getElementById('waMsgs');if(!box)return;box.innerHTML='';seenMsgKeys=new Set();
  let rows=chatCache(id);
  try{const tok=custToken();const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&session_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&limit=300',{headers:sbH(tok)});
@@ -949,9 +988,9 @@ async function toggleVoice(target){if(target!=='owner'&&!isLoggedIn()){requireLo
 async function ownerChatsLive(el,tok){try{const r=await authFetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&order=created_at.desc&limit=500');
  if(r.status===401){el.innerHTML='<p>Login dobara karein. <button class="buy" style="width:auto;padding:8px 16px" onclick="requireLogin(\'Owner Panel ke liye email se login karein.\',\'#/owner\')">Email se login karein</button></p>';return}
  const rows=await r.json();if(!Array.isArray(rows)||!rows.length){el.innerHTML='<p>Abhi koi chat nahi aayi.</p>';return}
- const map={};rows.forEach(o=>{const id=o.session_id||('old-'+(o.customer_name||o.phone||'guest'));if(!map[id])map[id]={id,name:o.customer_name||o.phone||'Guest',phone:o.phone||'',last:o,unread:0,rows:[]};map[id].rows.push(o);if(o.sender==='customer'&&o.status==='new')map[id].unread++});
+ const map={};rows.forEach(o=>{const id=o.session_id||('old-'+(o.customer_name||o.phone||'guest'));if(!map[id])map[id]={id,name:o.customer_name||o.phone||'Guest',phone:o.phone||'',last:o,unread:0,rows:[],mode:o.mode||'human'};if(o.sender==='customer'&&o.mode)map[id].mode=o.mode;map[id].rows.push(o);if(o.sender==='customer'&&o.status==='new')map[id].unread++});
  ownerSessions=Object.values(map).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
- el.innerHTML='<div class="ownlist">'+ownerSessions.map((s,i)=>'<button class="ownrow" onclick="openOwnerChat('+i+')"><span class="ownava">'+esc((s.name||'G').slice(0,1).toUpperCase())+'</span><span class="mid"><b>'+esc(s.name)+(s.phone?' · '+esc(s.phone):'')+'</b><span>'+esc(s.last.kind==='voice'?'🎤 Voice message':s.last.kind==='photo'?'📷 Photo':(s.last.message||''))+'</span><span>'+esc(new Date(s.last.created_at).toLocaleString())+'</span></span>'+(s.unread?'<span class="newbadge">New '+s.unread+'</span>':'')+'</button>').join('')+'</div>';
+ el.innerHTML='<div class="ownlist">'+ownerSessions.map((s,i)=>swipeWrap('<button class="ownrow swipefront" onclick="openOwnerChat('+i+')"><span class="ownava">'+esc((s.name||'G').slice(0,1).toUpperCase())+'</span><span class="mid"><b>'+esc(s.name)+(s.phone?' · '+esc(s.phone):'')+'</b><span>'+esc(s.last.kind==='voice'?'🎤 Voice message':s.last.kind==='photo'?'📷 Photo':(s.last.message||''))+'</span><span>'+esc(new Date(s.last.created_at).toLocaleString())+'</span></span>'+(s.unread?'<span class="newbadge">New '+s.unread+'</span>':'')+'</button>','deleteOwnerChat('+i+')')).join('')+'</div>';attachSwipe(el);
  }catch(e){el.innerHTML='<p>Chats load nahi huin, dobara kholo.</p>'}}
 async function openOwnerChat(i){const s=ownerSessions[i];if(!s)return;setChatFull(true);currentOwnerSession=s;seenMsgKeys=new Set();
  const el=document.getElementById('ownerLive');const tok=authToken();
