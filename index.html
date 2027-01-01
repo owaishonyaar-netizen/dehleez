@@ -426,7 +426,7 @@ section{margin-top:34px}
 .wa-cross{width:42px;height:42px;flex:0 0 42px;border-radius:999px;background:rgba(255,255,255,.15);border:0;color:#fff;font-size:20px;font-weight:800;line-height:1;cursor:pointer}
 .wa-side .sidebrand{font-size:26px;font-weight:900;color:#111;margin:2px 0 14px;letter-spacing:-.5px}
 .wa-newchat{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#f0f0f0;border:0;border-radius:12px;padding:13px 14px;font-weight:700;font-size:16px;color:#111;cursor:pointer}
-.wa-recents{color:#8a8a8a;font-size:15px;font-weight:600;margin:22px 0 6px}
+.recentrow{display:block;width:100%;text-align:left;background:none;border:0;padding:13px 10px;font-size:16px;color:#111;border-radius:10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.recentrow.on{background:#f0f0f0;font-weight:700}.wa-recents{color:#8a8a8a;font-size:15px;font-weight:600;margin:22px 0 6px}
 .wa-side{position:fixed;top:0;left:0;bottom:0;width:min(86vw,340px);z-index:60;border-right:1px solid var(--border);padding:16px;background:#fff;overflow-y:auto;transform:translateX(-105%);transition:transform .28s ease;box-shadow:8px 0 30px rgba(0,0,0,.2)}.wa-side.open{transform:translateX(0)}
 .wa-side h3{margin:14px 0 8px;font-size:15px}
 .wa-new{width:100%;background:var(--green);color:#fff;border-radius:999px;padding:11px;font-weight:800}
@@ -1023,7 +1023,7 @@ function custToken(){return authToken()}
 function sbH(tok){return{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+(tok||CFG.supabaseAnonKey),'Content-Type':'application/json'}}
 function mySessions(){try{return JSON.parse(localStorage.getItem('dehleez_sessions')||'[]')}catch(_){return[]}}
 function saveSessions(a){localStorage.setItem('dehleez_sessions',JSON.stringify(a.slice(0,50)))}
-function touchSession(id,title,mode){let a=mySessions();let s=a.find(x=>x.id===id);if(!s){s={id,title:title||'Nayi chat',mode:mode||chatMode,ts:Date.now()};a.unshift(s)}else{s.ts=Date.now();if(title&&s.title==='Nayi chat')s.title=title;if(mode)s.mode=mode}a.sort((x,y)=>y.ts-x.ts);saveSessions(a)}
+function touchSession(id,title,mode){let a=mySessions();let s=a.find(x=>x.id===id);if(!s){s={id,title:title||'Nayi chat',mode:mode||chatMode,ts:Date.now()};a.unshift(s)}else{s.ts=Date.now();if(title&&(s.title==='Nayi chat'||P.some(p=>p.name===title)))s.title=title;if(mode)s.mode=mode}a.sort((x,y)=>y.ts-x.ts);saveSessions(a)}
 function chatCache(id){try{return JSON.parse(localStorage.getItem('dehleez_chat_'+id)||'[]')}catch(_){return[]}}
 function cacheMsg(id,row){let a=chatCache(id);let k=(row.created_at||'')+'|'+row.sender+'|'+(row.message||row.media_url||'');if(!a.some(x=>((x.created_at||'')+'|'+x.sender+'|'+(x.message||x.media_url||''))===k)){a.push(row);localStorage.setItem('dehleez_chat_'+id,JSON.stringify(a.slice(-200)))}}
 async function insertChat(row){cacheMsg(row.session_id,row);try{await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:Object.assign(sbH(row.sender==='owner'?authToken():custToken()),{Prefer:'return=minimal'}),body:JSON.stringify(row)})}catch(_){}}
@@ -1035,8 +1035,7 @@ async function sendTick(sessionId,state,upto){try{const key='dehleez_tick_'+sess
 function renderChatMsg(r,box){if(r.kind==='tick')return;box=box||document.getElementById('waMsgs');if(!box)return;let k=msgKey(r);if(seenMsgKeys.has(k))return;seenMsgKeys.add(k);
  const mine=(box.id==='waMsgs')?(r.sender==='customer'):(r.sender==='owner');
  const row=document.createElement('div');row.className='msgrow '+(mine?'me':'bot');const d=document.createElement('div');d.className='msg '+(mine?'me':'bot');
- const who=r.sender==='owner'?'Website Owner':r.sender==='bot'?'AI':displayName(r);
- let inner='<span class="who">'+esc(who)+'</span>';
+ let inner='';
  if(r.kind==='photo'&&r.media_url)inner+='<img class="chatimg" src="'+esc(r.media_url)+'" alt="photo">';
  else if(r.kind==='voice'&&r.media_url)inner+='<audio controls src="'+esc(r.media_url)+'"></audio>';
  if(r.message)inner+=esc(r.message);
@@ -1113,10 +1112,11 @@ function setChatMode(m){if(m===chatMode){loadSessions();return}chatMode=m;localS
 function toggleHistory(open){const d=document.getElementById('waSide'),o=document.getElementById('waOverlay');if(d)d.classList.toggle('open',!!open);if(o)o.classList.toggle('open',!!open);if(open)loadSessions()}
 function newChat(){currentSession=uid();localStorage.setItem('dehleez_current_session',currentSession);touchSession(currentSession,'Nayi chat',chatMode);chatPage()}
 function openSession(id){currentSession=id;localStorage.setItem('dehleez_current_session',id);const s=mySessions().find(x=>x.id===id);if(s&&s.mode)chatMode=s.mode;chatPage()}
+function chatTitle(t){t=String(t||'').trim();if(!t||t==='Nayi chat')return 'Nayi chat';const low=t.toLowerCase();let best=null,bestScore=0;for(const p of P){const words=p.name.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);if(!words.length)continue;const hit=words.filter(w=>low.includes(w)).length;const score=hit/words.length;if(score>bestScore){bestScore=score;best=p}}if(best&&bestScore>=0.5)return best.name;return t.length>42?t.slice(0,42)+'…':t}
 async function loadSessions(){const el=document.getElementById('waSessions');if(!el)return;const ht=document.getElementById('waHistTitle');if(ht)ht.textContent='Recents';let list=mySessions().filter(x=>(x.mode||'ai')===chatMode);
  const email=custEmail();
  if(email){try{let rows=[];for(const q of ['payload->>email=eq.'+encodeURIComponent(email),'customer_name=eq.'+encodeURIComponent(email)]){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=session_id,message,mode,created_at&'+q+'&order=created_at.desc&limit=300',{headers:sbH(custToken())});const d=await r.json();if(Array.isArray(d))rows=rows.concat(d)}catch(_){}}if(Array.isArray(rows)){rows.forEach(o=>{if(o.kind==='tick')return;if(o.session_id&&!list.find(x=>x.id===o.session_id))list.push({id:o.session_id,title:o.message||'Chat',mode:o.mode||'ai',ts:new Date(o.created_at).getTime()})});list.sort((a,b)=>b.ts-a.ts);saveSessions(list)}}catch(_){}}
- list=list.filter(x=>(x.mode||'ai')===chatMode);const op=ownerProfile();el.innerHTML=list.length?'<div class="ordlist">'+list.map(s=>{const nm=s.mode==='human'?(op.name||'Website Owner'):'AI';const dp=s.mode==='human'?op.dp:'';return swipeWrap('<button class="ordrow swipefront'+(s.id===currentSession?' on':'')+'" onclick="openSession(\''+esc(s.id)+'\')"><span class="ordava">'+(dp?'<img src="'+esc(dp)+'" alt="">':esc(nm.slice(0,1).toUpperCase()))+'</span><span class="ordmid"><b>'+esc(nm)+'</b><span>'+esc(s.title||'Chat')+'</span></span><span class="ordside"><span class="ordtime">'+esc(orderTime(s.ts))+'</span></span></button>',"deleteMyChat('"+esc(s.id)+"','"+(s.mode||'ai')+"')")}).join('')+'</div>':'<p style="color:var(--dim);font-size:13px">'+(chatMode==='human'?'Website Owner':'AI')+' ki abhi koi purani chat nahi.</p>';attachSwipe(el)}
+ list=list.filter(x=>(x.mode||'ai')===chatMode);el.innerHTML=list.length?list.map(s=>swipeWrap('<button class="recentrow swipefront'+(s.id===currentSession?' on':'')+'" onclick="openSession(\''+esc(s.id)+'\')">'+esc(chatTitle(s.title))+'</button>',"deleteMyChat('"+esc(s.id)+"','"+(s.mode||'ai')+"')")).join(''):'<p style="color:var(--dim);font-size:13px">Abhi koi purani chat nahi.</p>';attachSwipe(el)}
 async function loadSessionMessages(id){const box=document.getElementById('waMsgs');if(!box)return;box.innerHTML='';seenMsgKeys=new Set();
  let rows=chatCache(id);
  try{const tok=custToken();const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&session_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&limit=300',{headers:sbH(tok)});
@@ -1130,7 +1130,7 @@ async function pollOwnerReplies(){if(!document.getElementById('waMsgs'))return;
 async function sendChatPage(raw){const v=String(raw||'').trim();if(!v)return;
  if(!isLoggedIn()){sessionStorage.setItem('dehleez_pending_chat',v);requireLogin('Chat karne se pehle email se login karein.','#/chat');return}
  if(needsProfile()){openProfile(false,()=>sendChatPage(v));return}
- touchSession(currentSession,v.slice(0,60),chatMode);
+ touchSession(currentSession,chatTitle(v),chatMode);
  const row={customer_name:custName(),phone:(getProfile()||{}).phone||'',message:v,sender:'customer',session_id:currentSession,mode:chatMode,kind:'text',media_url:null,status:'new',payload:chatPayload(),created_at:new Date().toISOString()};
  renderChatMsg(row);await insertChat(row);loadSessions();
  if(chatMode==='ai'){setTimeout(async()=>{const a=botAnswer(v);const br={customer_name:custName(),message:a.text,sender:'bot',session_id:currentSession,mode:'ai',kind:'text',media_url:null,status:'read',created_at:new Date().toISOString(),_products:a.products};
