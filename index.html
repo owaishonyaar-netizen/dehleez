@@ -457,7 +457,7 @@ section{margin-top:34px}
 @media(max-width:900px){.wa-msgs{max-height:55vh}}
 /* Full-screen chat (WhatsApp-like): sirf back + chat, website ka baaki sab chhupa */
 body.chat-full{overflow:hidden}
-body.chat-full .top,body.chat-full header.site,body.chat-full .bottomnav,body.chat-full .chatfab,body.chat-full .snow,body.chat-full #welcome,body.chat-full footer.site,body.chat-full .trust{display:none!important}
+body.chat-full .top,body.chat-full header.site,body.chat-full .bottomnav,body.chat-full .chatfab,body.chat-full .snow,body.chat-full #welcome,body.chat-full footer.site,body.chat-full .trust,body.clean-page .top,body.clean-page header.site,body.clean-page .bottomnav,body.clean-page .chatfab,body.clean-page .snow,body.clean-page #welcome,body.clean-page footer.site,body.clean-page .trust{display:none!important}
 body.chat-full main{padding:0!important;margin:0;max-width:none}
 body.chat-full #app{height:100dvh}
 body.chat-full #app>h2.sec,body.chat-full #app>.tabs{display:none!important}
@@ -855,7 +855,7 @@ function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><
    const it=(o.items&&o.items[0])||{};const p=P.find(x=>x.id==it.product_id);
    el.innerHTML='<button class="wa-sess" style="width:auto" onclick="location.hash=\'#/owner\'">← Saaray orders</button>'
    +'<div style="max-width:640px;margin:14px auto;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:#fff">'
-   +(p?'<div style="aspect-ratio:1;max-height:480px">'+ph(p.photos[0],'main',p.customPhoto)+'</div>':'')
+   +(p?'<div class="card" style="border:0;box-shadow:none;padding:0">'+ph(p.photos[0],'',p.customPhoto)+'</div>':'')
    +'<div style="padding:18px"><h2 style="margin:0 0 6px">'+esc(it.item||'Order')+'</h2><p style="font-size:20px;font-weight:800;margin:4px 0">'+rs(o.total||0)+' <span style="font-size:13px;color:var(--dim)">x '+esc(it.qty||1)+' · delivery shamil</span></p>'
    +'<p><b>Status:</b> '+esc(statusText(o.status))+'</p><hr style="border:0;border-top:1px solid var(--border)">'
    +'<p><b>Customer:</b> '+esc(o.customer_name||'')+'<br><b>Phone:</b> '+esc(o.phone||'')+'<br><b>Address:</b> '+esc(o.address||'')+'<br><b>Note:</b> '+esc(o.notes||'')+'<br><b>Waqt:</b> '+esc(new Date(o.created_at).toLocaleString())+'</p>'
@@ -868,8 +868,8 @@ function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><
 async function setOrderStatus2(id,status){const tok=localStorage.getItem('dehleez_owner_token');
  await fetch(CFG.supabaseUrl+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:Object.assign(sbH(tok),{Prefer:'return=minimal'}),body:JSON.stringify({status})});orderDetailPage(id)}
 
-function route(){if(location.hash.includes('access_token=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
-  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='myorders')myOrdersPage();else if(parts[0]==='order')orderDetailPage(parts[1]);else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
+function route(){document.body.classList.remove('clean-page');if(location.hash.includes('access_token=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
+  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='myorders'){document.body.classList.add('clean-page');myOrdersPage()}else if(parts[0]==='order'){document.body.classList.add('clean-page');orderDetailPage(parts[1])}else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
 addEventListener('hashchange',route);route();loadCustom();(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
