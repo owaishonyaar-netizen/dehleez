@@ -306,6 +306,9 @@ footer .cols{grid-template-columns:repeat(2,1fr);gap:26px 16px}.pakwrap{display:
 #welcome .wthin{font-family:'Great Vibes',cursive;font-style:normal;font-size:64px;line-height:1.15;color:#000}
 #welcome .wbold{font-size:52px;font-weight:900;letter-spacing:.14em;color:#000;line-height:1.1}
 @media(max-width:640px){#welcome .wthin{font-size:48px}#welcome .wbold{font-size:38px}}
+
+#welcome .wbold{opacity:0;filter:blur(6px);animation:wfade 1.4s ease 1.35s forwards}
+@keyframes wfade{to{opacity:1;filter:blur(0)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></head>
 <body><div id="welcome"><h1 id="welcomeTitle"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
@@ -495,7 +498,7 @@ function owner(tab){tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl
   app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2><div class="tabs">'+['orders','chats','products'].map(t=>'<button class="'+(t===tab?'on':'')+'" onclick="owner(\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
 function route(){clearInterval(heroTimer);const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
-addEventListener('hashchange',route);route();(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin,.wbold').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.07)+'s';part.appendChild(sp)})})}})();setTimeout(()=>{const w=document.getElementById('welcome');if(w)w.classList.add('hide');setTimeout(()=>w&&w.remove(),800)},2100);
+addEventListener('hashchange',route);route();(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})})}})();setTimeout(()=>{const w=document.getElementById('welcome');if(w)w.classList.add('hide');setTimeout(()=>w&&w.remove(),800)},3300);
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
 function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
