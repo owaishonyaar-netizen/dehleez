@@ -299,7 +299,7 @@ footer .cols{grid-template-columns:repeat(2,1fr);gap:26px 16px}.pakwrap{display:
 #welcome h1{font-weight:300}
 #welcome .wthin{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:300;letter-spacing:.04em;color:#2c4a42}
 #welcome .wbold{font-weight:900;color:#07332a;letter-spacing:.01em}
-#welcome h1 span span{display:inline-block;opacity:0;transform:translateY(14px) rotate(-4deg);animation:wletter .55s cubic-bezier(.22,.8,.3,1) forwards}
+#welcome h1 span span{display:inline-block;opacity:0;transform:translateY(14px) rotate(-4deg)}#welcome.go h1 span span{animation:wletter .55s cubic-bezier(.22,.8,.3,1) forwards}
 @keyframes wletter{to{opacity:1;transform:none}}
 
 #welcome h1{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
@@ -307,7 +307,7 @@ footer .cols{grid-template-columns:repeat(2,1fr);gap:26px 16px}.pakwrap{display:
 #welcome .wbold{font-size:74px;-webkit-text-stroke:1.5px #000;font-weight:900;letter-spacing:.02em;color:#000;line-height:1.1}
 @media(max-width:640px){#welcome .wthin{font-size:48px}#welcome .wbold{font-size:52px}}
 
-#welcome .wbold{opacity:0;filter:blur(6px);animation:wfade 1.4s ease 1.35s forwards}
+#welcome .wbold{opacity:0;filter:blur(6px)}#welcome.go .wbold{animation:wfade 1.4s ease 1.35s forwards}
 @keyframes wfade{to{opacity:1;filter:blur(0)}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"></head>
@@ -498,7 +498,7 @@ function owner(tab){tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl
   app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2><div class="tabs">'+['orders','chats','products'].map(t=>'<button class="'+(t===tab?'on':'')+'" onclick="owner(\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
 function route(){clearInterval(heroTimer);const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
-addEventListener('hashchange',route);route();(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible'};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();setTimeout(()=>{const w=document.getElementById('welcome');if(w)w.classList.add('hide');setTimeout(()=>w&&w.remove(),800)},3300);
+addEventListener('hashchange',route);route();(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
 function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
