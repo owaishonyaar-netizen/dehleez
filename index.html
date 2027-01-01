@@ -613,7 +613,7 @@ async function ownerLive(tab){const el=document.getElementById('ownerLive');if(!
  if(r.status===401){localStorage.removeItem('dehleez_owner_token');ownerLive(tab);return}
  const rows=await r.json();
  if(!rows.length){el.innerHTML='<p>Abhi koi '+(tab==='chats'?'chat':'order')+' nahi aaya.</p>';return}
- el.innerHTML='<table><tr><th>Waqt</th><th>Naam</th><th>Phone</th><th>'+(tab==='chats'?'Message':'Order')+'</th><th>Status</th></tr>'+rows.map(o=>'<tr><td>'+esc(new Date(o.created_at).toLocaleString())+'</td><td>'+esc(o.customer_name||'')+'</td><td>'+esc(o.phone||'')+'</td><td>'+esc(tab==='chats'?(o.message||''):((o.items&&o.items[0]?o.items[0].item+' x '+o.items[0].qty:'')+' — '+rs(o.total||0)))+'</td><td>'+esc(o.status||'')+'</td></tr>').join('')+'</table>';
+ el.innerHTML='<table><tr><th>Waqt</th><th>Naam</th><th>Phone</th><th>Address</th><th>'+(tab==='chats'?'Message':'Order')+'</th><th>Status</th></tr>'+rows.map(o=>'<tr><td>'+esc(new Date(o.created_at).toLocaleString())+'</td><td>'+esc(o.customer_name||'')+'</td><td>'+esc(o.phone||'')+'</td><td>'+esc(tab==='chats'?(o.message||''):((o.items&&o.items[0]?o.items[0].item+' x '+o.items[0].qty:'')+' — '+rs(o.total||0)))+'</td><td>'+esc(o.status||'')+'</td></tr>').join('')+'</table>';
  }catch(e){el.innerHTML='<p>Load nahi hua, dobara kholo.</p>'}}
 async function ownerLogin(){const email=document.getElementById('ownEmail').value,pass=document.getElementById('ownPass').value;
  const r=await fetch(CFG.supabaseUrl+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
