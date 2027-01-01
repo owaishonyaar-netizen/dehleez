@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dehleez — Cash on Delivery Pakistan</title>
 <meta name="description" content="Dehleez Official Store. Cash on Delivery all over Pakistan. No advance payment. Prices include delivery.">
+<meta name="robots" content="index,follow"><link rel="canonical" href="https://dehleez.cc.cd/"><meta name="theme-color" content="#063f2e"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Dehleez — Cash on Delivery Pakistan"><meta name="twitter:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan, no advance payment."><meta name="twitter:image" content="https://dehleez.cc.cd/logo.png">
 <link rel="icon" href="logo.png"><link rel="manifest" href="manifest.webmanifest">
 <style>
 :root{--bg:#fff;--surface:#fff;--surface-alt:#f7f7f7;--text:#191919;--dim:#707070;--border:#e5e5e5;--accent:#07332a;--green:#128c4b;--gold:#d4a72c;--radius:14px}
@@ -475,13 +476,13 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 .loginbox .fi{margin:6px 0}.loginbox .rowbtns{display:flex;gap:8px;margin-top:12px}.loginbox .rowbtns button{flex:1}
 #ownerBtn{background:var(--green);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800}
 </style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
+<link rel="preconnect" href="https://img3.pixhost.to" crossorigin><link rel="dns-prefetch" href="https://img3.pixhost.to"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
 <body><div id="welcome"><h1 id="welcomeTitle" style="visibility:hidden"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <div class="top">Cash on Delivery · No advance payment · Pakistan only</div>
 <header class="site">
   <div class="hrow">
-    <a class="logo" href="#/"><img src="logo.png" alt="">Dehleez</a>
+    <a class="logo" href="#/"><img src="logo.png" alt="Dehleez" width="48" height="48" decoding="async">Dehleez</a>
     <div class="searchwrap">
       <form class="searchbar" id="searchForm" role="search">
         <input id="searchInput" type="search" placeholder="Search for anything…" autocomplete="off" aria-label="Search products">
@@ -518,7 +519,11 @@ const CATS=['Kitchen','Home','Electronics','Personal Care'];
 const app=document.getElementById('app');
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
-function ph(photo,cls,custom){cls=cls||'';if(custom)return '<div class="ph '+cls+'" role="img" style="background-image:url(\''+custom+'\');background-size:cover;background-position:center"></div>';if(!photo)return '<div class="ph '+cls+'"></div>';const a=photo[0],c=photo[1],r=photo[2];return '<div class="ph '+cls+'" role="img" style="background-image:url(\''+ATLAS[a]+'\');background-position:'+(c*25)+'% '+(r*25)+'%"></div>'}
+function ph(photo,cls,custom,eager){cls=cls||'';if(custom)return eager?'<div class="ph '+cls+'" role="img" style="background-image:url(\''+custom+'\');background-size:cover;background-position:center"></div>':'<div class="ph lazyph '+cls+'" role="img" data-bg="'+esc(custom)+'" style="background-size:cover;background-position:center"></div>';if(!photo)return '<div class="ph '+cls+'"></div>';const a=photo[0],c=photo[1],r=photo[2];return eager?'<div class="ph '+cls+'" role="img" style="background-image:url(\''+ATLAS[a]+'\');background-position:'+(c*25)+'% '+(r*25)+'%"></div>':'<div class="ph lazyph '+cls+'" role="img" data-bg="'+esc(ATLAS[a])+'" style="background-position:'+(c*25)+'% '+(r*25)+'%"></div>'}
+/* Speed: atlas backgrounds load only near viewport, full quality unchanged */
+const lazyIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;if(el.dataset.bg){el.style.backgroundImage="url('"+el.dataset.bg+"')";delete el.dataset.bg}el.classList.remove('lazyph');lazyIO.unobserve(el)}})},{rootMargin:'700px 0px'}):null;
+function scanLazy(){document.querySelectorAll('.lazyph').forEach(el=>{if(lazyIO)lazyIO.observe(el);else if(el.dataset.bg){el.style.backgroundImage="url('"+el.dataset.bg+"')";delete el.dataset.bg;el.classList.remove('lazyph')}})}
+new MutationObserver(()=>scanLazy()).observe(document.getElementById('app'),{childList:true,subtree:true});
 function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'">'+ph(p.photos[0],'',p.customPhoto)+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="buyNow('+p.id+')"">Buy Now</button></article>'}
 let shown=40,currentList=[];
 function gridHTML(list){currentList=list;shown=42;return '<div class="grid" id="grid">'+list.slice(0,shown).map(card).join('')+'</div>'+(list.length>shown?'<button class="more" id="moreBtn" onclick="showMore()">Show more products ('+(list.length-shown)+' more)</button>':'')}
@@ -553,7 +558,7 @@ function heroHTML(){
   for(const p of P){if(picked.length>=12)break;if(p.photos.length>=3&&!picked.some(x=>x.id===p.id))picked.push(p)}
   heroSlides=picked.slice(0,12);heroIndex=0;
   if(!heroSlides.length)return '<section class="hero" style="background:#07332a;height:auto"><div style="padding:24px 32px"><p class="k" style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Dehleez Official Store</p><h1 style="font-size:30px;margin:4px 0">Delivered to your doorstep. Pay at your doorstep.</h1><p style="color:rgba(236,253,245,.9)">Cash on Delivery all over Pakistan. No advance payment.</p></div></section>';
-  const slides=heroSlides.map((p,i)=>'<div class="slide'+(i===0?' on':'')+'" ><div class="in"><div class="txt"><p class="k">Dehleez Official Store · '+esc(p.cat)+'</p><h1>'+esc(SLIDE_LINES[p.name]||('Shop '+p.cat+' essentials'))+'</h1><p class="pn">'+esc(p.name)+'</p><p class="pp">'+rs(p.price)+'</p><p class="pd">Delivery included · Cash on Delivery</p><button class="shopnow" onclick="location.hash=\'#/product/'+p.id+'\'">Shop Now</button></div>'+ph(p.photos[0],'',p.customPhoto)+'</div></div>').join('');
+  const slides=heroSlides.map((p,i)=>'<div class="slide'+(i===0?' on':'')+'" ><div class="in"><div class="txt"><p class="k">Dehleez Official Store · '+esc(p.cat)+'</p><h1>'+esc(SLIDE_LINES[p.name]||('Shop '+p.cat+' essentials'))+'</h1><p class="pn">'+esc(p.name)+'</p><p class="pp">'+rs(p.price)+'</p><p class="pd">Delivery included · Cash on Delivery</p><button class="shopnow" onclick="location.hash=\'#/product/'+p.id+'\'">Shop Now</button></div>'+ph(p.photos[0],'',p.customPhoto,i===0)+'</div></div>').join('');
   const dots=heroSlides.map((p,i)=>'<button aria-label="Go to slide '+(i+1)+'" class="'+(i===0?'on':'')+'" onclick="heroGo('+i+')"></button>').join('');
   return '<section class="hero" aria-label="Featured offers" onmouseenter="heroPaused=true" onmouseleave="heroPaused=false"><div class="mwelcome"><p class="mw1">Assalamualaikum</p><p class="mw2">Welcome to <span>Dehleez</span></p><p class="mw3">Khush aamdeed hamare store mein.<br>Samaan dehleez tak, paisa dehleez par.</p><p class="mw4">Cash on Delivery · No advance payment · Pakistan only</p></div>'+slides+'<div class="dots" id="heroDots">'+dots+'</div><div class="arrows"><button aria-label="Previous slide" onclick="heroGo(heroIndex-1)">‹</button><button aria-label="Next slide" onclick="heroGo(heroIndex+1)">›</button><button aria-label="Pause slides" id="heroPause" onclick="heroPaused=!heroPaused;this.textContent=heroPaused?\'▶\':\'❚❚\'">❚❚</button></div></section>';
 }
@@ -596,7 +601,7 @@ function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHT
   const desc=p.desc||(p.name+' is available at Dehleez Official Store with Cash on Delivery all over Pakistan. The price already includes delivery, so there are no extra charges. Pay cash only when your parcel arrives — no advance payment. Availability is confirmed when we confirm your order.');
   app.innerHTML='<button class="back" onclick="history.back()">← Back to products</button>'
   +'<p class="crumb"><a href="#/cat/'+encodeURIComponent(p.cat)+'">'+esc(p.cat)+'</a> · Dehleez Official Store</p>'
-  +'<div class="pwrap"><div><div id="mainPh">'+ph(p.photos[0],'main')+'</div>'
+  +'<div class="pwrap"><div><div id="mainPh">'+ph(p.photos[0],'main',p.customPhoto,true)+'</div>'
   +(p.photos.length>1?'<div class="thumbs">'+p.photos.map((x,i)=>'<button class="'+(i===0?'on':'')+'" aria-label="Photo '+(i+1)+' of '+p.photos.length+'" onclick="setPhoto('+p.id+','+i+',this)">'+ph(x)+'</button>').join('')+'</div><p class="phnote">'+p.photos.length+' photos — tap a thumbnail to see another angle.</p>':'<p class="phnote">Product photo</p>')
   +'</div><div class="pinfo"><h1>'+esc(p.name)+'</h1><p class="store">Dehleez Official Store · '+esc(p.cat)+'</p>'
   +'<div class="pricebox"><div class="pr">'+rs(p.price)+'</div><p class="g">Delivery included · Cash on Delivery</p><p class="d">No advance payment. Pay cash when your parcel arrives. Delivery all over Pakistan.</p><p class="d">Availability is confirmed when we confirm your order.</p></div>'
@@ -611,7 +616,7 @@ function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHT
   +[['Product',p.name],['Category',p.cat],['Price',rs(p.price)+' (delivery included)'],['Payment','Cash on Delivery — no advance'],['Delivery','All over Pakistan'],['Store','Dehleez Official Store']].map(r=>'<div class="r"><dt>'+r[0]+'</dt><dd>'+esc(r[1])+'</dd></div>').join('')
   +'</dl></section>'+footerHTML();scrollTo(0,0)}
 function setQty(q,price){detailQty=Math.max(1,Math.min(50,q||1));const i=document.getElementById('detail-qty');if(i)i.value=detailQty;const t=document.getElementById('detailTotal');if(t)t.textContent=rs(price*detailQty)}
-function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('mainPh').innerHTML=ph(p.photos[i],'main');document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
+function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('mainPh').innerHTML=ph(p.photos[i],'main',null,true);document.querySelectorAll('.thumbs button').forEach(x=>x.classList.remove('on'));el.classList.add('on')}
 function checkout(id,qty){catsHTML('');const p=P.find(x=>x.id==id);const q0=Math.max(1,Math.min(50,Number(qty)||1));
   app.innerHTML='<div class="checkwrap"><button class="back" onclick="history.back()">← Back to products</button><h1>Checkout</h1><p class="sub">Cash on Delivery. No advance payment. Pakistan only. Fill your details and place your order — pay cash when your parcel arrives.</p><div id="checkBody">'
   +'<form class="sheet" id="orderForm">'
@@ -646,7 +651,7 @@ function checkout(id,qty){catsHTML('');const p=P.find(x=>x.id==id);const q0=Math
 /* ===== Unified login session: refresh par logout nahi hoga ===== */
 const OWNER_EMAIL='owaishonyaar@gmail.com';
 function getSession(){try{const d=JSON.parse(localStorage.getItem('dehleez_session')||'null');if(d&&d.access_token)return d}catch(_){}
- const ot=authToken(),ct=localStorage.getItem('dehleez_customer_token'),ce=localStorage.getItem('dehleez_customer_email')||'';
+ const ot=localStorage.getItem('dehleez_owner_token'),ct=localStorage.getItem('dehleez_customer_token'),ce=localStorage.getItem('dehleez_customer_email')||'';
  if(ot)return{access_token:ot,refresh_token:localStorage.getItem('dehleez_owner_refresh')||'',email:OWNER_EMAIL,expires_at:0};
  if(ct)return{access_token:ct,refresh_token:localStorage.getItem('dehleez_customer_refresh')||'',email:ce,expires_at:0};
  return null}
@@ -854,7 +859,7 @@ async function loadSessionMessages(id){const box=document.getElementById('waMsgs
  try{const tok=custToken();const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&session_id=eq.'+encodeURIComponent(id)+'&order=created_at.asc&limit=300',{headers:sbH(tok)});
   const db=await r.json();if(Array.isArray(db))db.forEach(o=>{cacheMsg(id,o);if(!rows.some(x=>msgKey(x)===msgKey(o)))rows.push(o)})}catch(_){}
  rows.sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
- if(!rows.length){renderChatMsg({sender:'bot',message:'Assalam-o-Alaikum! Dehleez mein khush amdeed. AI se poochein ya oopar Website Owner daba kar owner se baat karein.',created_at:new Date().toISOString()},box);return}
+ if(!rows.length){renderChatMsg({sender:chatMode==='human'?'owner':'bot',message:chatMode==='human'?'Main website owner hoon, aap ko kya chahiye?':'Main AI hoon, aap ko kis cheez mein help chahiye?',created_at:new Date().toISOString()},box);return}
  rows.forEach(r=>renderChatMsg(r,box))}
 async function pollOwnerReplies(){if(!document.getElementById('waMsgs'))return;
  try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&session_id=eq.'+encodeURIComponent(currentSession)+'&sender=eq.owner&order=created_at.asc&limit=100',{headers:sbH(custToken())});
@@ -947,7 +952,7 @@ async function setOrderStatus2(id,status){const tok=authToken();
 
 function route(){document.body.classList.remove('clean-page');if(location.hash.includes('access_token=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='myorders'){document.body.classList.add('clean-page');myOrdersPage()}else if(parts[0]==='order'){document.body.classList.add('clean-page');orderDetailPage(parts[1])}else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
-addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route()});route();loadCustom();(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
+addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route()});route();scanLazy();(window.requestIdleCallback?requestIdleCallback(()=>loadCustom(),{timeout:2500}):setTimeout(loadCustom,1500));(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
 function highlight(name,q){const i=name.toLowerCase().indexOf(q.toLowerCase());if(i<0||!q)return esc(name);return esc(name.slice(0,i))+'<b>'+esc(name.slice(i,i+q.length))+'</b>'+esc(name.slice(i+q.length))}
@@ -968,7 +973,7 @@ function addMsg(who,text,products){const m=document.getElementById('waMsgs');if(
   m.appendChild(row);m.scrollTop=m.scrollHeight}
 function sendChat(raw){if(location.hash.startsWith('#/chat'))sendChatPage(raw);else openChatSeed(raw)}
 // Snowfall (28 flakes, same as internal)
-(function(){const snow=document.getElementById('snow');for(let i=0;i<28;i++){const seed=(i*137+41)%100,seed2=(i*89+17)%100;const s=document.createElement('i');const z=3+(seed2%4);s.style.cssText='left:'+((seed*0.97+(i%5))%100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(0.45+(seed%40)/100)+';animation-duration:'+(11+(seed%8))+'s;animation-delay:'+(-((seed2%14)+(i%3)))+'s';snow.appendChild(s)}})();
+(function(){const startSnow=()=>{const snow=document.getElementById('snow');if(!snow||snow.children.length)return;for(let i=0;i<28;i++){const seed=(i*137+41)%100,seed2=(i*89+17)%100;const s=document.createElement('i');const z=3+(seed2%4);s.style.cssText='left:'+((seed*0.97+(i%5))%100)+'%;width:'+z+'px;height:'+z+'px;opacity:'+(0.45+(seed%40)/100)+';animation-duration:'+(11+(seed%8))+'s;animation-delay:'+(-((seed2%14)+(i%3)))+'s';snow.appendChild(s)}};if(window.requestIdleCallback)requestIdleCallback(startSnow,{timeout:3000});else setTimeout(startSnow,1200)})();
 </script>
 </body>
 </html>
