@@ -404,6 +404,19 @@ section{margin-top:34px}
 .slide .k{font-size:12.5px;letter-spacing:.14em}
 .shopnow{padding:12px 30px;font-size:15.5px;font-weight:600}
 @media(max-width:640px){.slide h1{font-size:25px}.slide .pn{font-size:15.5px}.slide .pp{font-size:24px}.slide .pd{font-size:12.5px}.slide .k{font-size:10.5px}}
+
+.mwelcome{display:none}
+@media(max-width:640px){
+.hero{min-height:0;height:auto}
+.slide,.dots,.arrows{display:none!important}
+.mwelcome{display:block;text-align:center;padding:44px 22px 40px}
+.mw1{font-family:'Great Vibes',cursive;font-size:44px;color:#0a7a5c;animation:mwfade 1s ease both}
+.mw2{font-size:30px;font-weight:700;color:#123c32;margin-top:6px;animation:mwfade 1s .35s ease both}
+.mw2 span{color:#0a7a5c}
+.mw3{font-size:16px;line-height:1.55;color:#4a5d57;margin-top:14px;animation:mwfade 1s .7s ease both}
+.mw4{font-size:12.5px;letter-spacing:.06em;color:#71837c;margin-top:18px;animation:mwfade 1s 1.05s ease both}
+@keyframes mwfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
 <body><div id="welcome"><h1 id="welcomeTitle" style="visibility:hidden"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
@@ -498,7 +511,7 @@ function heroHTML(){
   if(!heroSlides.length)return '<section class="hero" style="background:#07332a;height:auto"><div style="padding:24px 32px"><p class="k" style="color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase">Dehleez Official Store</p><h1 style="font-size:30px;margin:4px 0">Delivered to your doorstep. Pay at your doorstep.</h1><p style="color:rgba(236,253,245,.9)">Cash on Delivery all over Pakistan. No advance payment.</p></div></section>';
   const slides=heroSlides.map((p,i)=>'<div class="slide'+(i===0?' on':'')+'" ><div class="in"><div class="txt"><p class="k">Dehleez Official Store · '+esc(p.cat)+'</p><h1>'+esc(SLIDE_LINES[p.name]||('Shop '+p.cat+' essentials'))+'</h1><p class="pn">'+esc(p.name)+'</p><p class="pp">'+rs(p.price)+'</p><p class="pd">Delivery included · Cash on Delivery</p><button class="shopnow" onclick="location.hash=\'#/product/'+p.id+'\'">Shop Now</button></div>'+ph(p.photos[0])+'</div></div>').join('');
   const dots=heroSlides.map((p,i)=>'<button aria-label="Go to slide '+(i+1)+'" class="'+(i===0?'on':'')+'" onclick="heroGo('+i+')"></button>').join('');
-  return '<section class="hero" aria-label="Featured offers" onmouseenter="heroPaused=true" onmouseleave="heroPaused=false">'+slides+'<div class="dots" id="heroDots">'+dots+'</div><div class="arrows"><button aria-label="Previous slide" onclick="heroGo(heroIndex-1)">‹</button><button aria-label="Next slide" onclick="heroGo(heroIndex+1)">›</button><button aria-label="Pause slides" id="heroPause" onclick="heroPaused=!heroPaused;this.textContent=heroPaused?\'▶\':\'❚❚\'">❚❚</button></div></section>';
+  return '<section class="hero" aria-label="Featured offers" onmouseenter="heroPaused=true" onmouseleave="heroPaused=false"><div class="mwelcome"><p class="mw1">Assalamualaikum</p><p class="mw2">Welcome to <span>Dehleez</span></p><p class="mw3">Khush aamdeed hamare store mein.<br>Samaan dehleez tak, paisa dehleez par.</p><p class="mw4">Cash on Delivery · No advance payment · Pakistan only</p></div>'+slides+'<div class="dots" id="heroDots">'+dots+'</div><div class="arrows"><button aria-label="Previous slide" onclick="heroGo(heroIndex-1)">‹</button><button aria-label="Next slide" onclick="heroGo(heroIndex+1)">›</button><button aria-label="Pause slides" id="heroPause" onclick="heroPaused=!heroPaused;this.textContent=heroPaused?\'▶\':\'❚❚\'">❚❚</button></div></section>';
 }
 function heroGo(i){if(!heroSlides.length)return;heroIndex=((i%heroSlides.length)+heroSlides.length)%heroSlides.length;document.querySelectorAll('.slide').forEach((el,j)=>el.classList.toggle('on',j===heroIndex));document.querySelectorAll('#heroDots button').forEach((el,j)=>el.classList.toggle('on',j===heroIndex))}
 function pickProducts(names,count,extra){const picked=[];names.forEach(name=>{const f=P.find(p=>p.name===name&&extra(p));if(f&&!picked.some(x=>x.id===f.id))picked.push(f)});for(const p of P){if(picked.length>=count)break;if(extra(p)&&!picked.some(x=>x.id===p.id))picked.push(p)}return picked.slice(0,count)}
