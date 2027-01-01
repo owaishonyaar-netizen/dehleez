@@ -10,10 +10,10 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#17211b;background:#fff}
 a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
 .top{background:#0b3d2e;color:#fff;text-align:center;padding:8px;font-size:14px}
-header{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid #e3e8e4;position:sticky;top:0;background:#fff;z-index:20}
+header{display:flex;gap:14px;align-items:center;padding:14px 28px;border-bottom:1px solid #e3e8e4;position:sticky;top:0;background:#fff;z-index:20}
 .logo{display:flex;align-items:center;gap:10px;font-size:30px;font-weight:800;color:#0b3d2e;white-space:nowrap}
 .logo img{width:46px;height:46px;border-radius:10px}
-.searchwrap{flex:1;position:relative}
+.searchwrap{margin-left:auto;width:min(560px,48vw);position:relative}
 .searchbar{display:flex;border:2px solid #0b3d2e;border-radius:26px;overflow:hidden}
 .searchbar input{flex:1;border:0;padding:13px 16px;font-size:16px;outline:none;min-width:0}
 .searchbar button{background:#0b3d2e;color:#fff;border:0;padding:0 24px;font-weight:700}
@@ -21,17 +21,17 @@ header{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:
 .suggest a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid #eef2ef}
 .suggest a:hover{background:#f2f7f3}.suggest .ph{width:46px;height:46px;flex:0 0 46px}
 .chatbtn{background:#e9f4ec;border:1px solid #bcd8c3;border-radius:22px;padding:11px 18px;font-weight:700;color:#0b3d2e;white-space:nowrap}
-.cats{display:flex;gap:10px;padding:12px 18px;overflow-x:auto;border-bottom:1px solid #eef2ef}
+.cats{display:flex;gap:10px;padding:12px 28px;overflow-x:auto;border-bottom:1px solid #eef2ef}
 .cats a{padding:9px 18px;border:1px solid #cfdcd2;border-radius:20px;white-space:nowrap;font-weight:700}
 .cats a.on{background:#0b3d2e;color:#fff}
-main{max-width:1240px;margin:0 auto;padding:18px}
-.banner{background:linear-gradient(120deg,#0b3d2e,#14634b);color:#fff;border-radius:20px;display:flex;align-items:center;gap:24px;padding:26px;min-height:230px}
+main{max-width:none;margin:0;padding:18px 28px}
+.banner{background:linear-gradient(120deg,#0b3d2e,#14634b);color:#fff;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:30px 44px;min-height:260px}
 .banner h1{font-size:38px;margin:0 0 8px}.banner p{font-size:18px;margin:4px 0}
-.banner .ph{width:210px;height:210px;flex:0 0 210px;border-radius:16px}
+.banner .ph{width:240px;height:240px;flex:0 0 240px;border-radius:16px}
 .banner button,.buy{background:#f5b301;border:0;border-radius:24px;padding:12px 26px;font-weight:800;font-size:16px}
 .dots{text-align:center;padding:10px}.dots span{display:inline-block;width:9px;height:9px;border-radius:50%;background:#c9d6cc;margin:0 4px}.dots span.on{background:#0b3d2e}
 h2{margin:26px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
 .card{border:1px solid #e3e8e4;border-radius:16px;padding:12px;background:#fff}
 .card:hover{box-shadow:0 8px 24px rgba(0,0,0,.09)}
 .ph{background-repeat:no-repeat;background-size:500% 500%;border-radius:12px;background-color:#f2f5f2}
@@ -43,9 +43,13 @@ h2{margin:26px 0 14px}
 .strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0}
 .strip div{background:#eef6f0;border-radius:16px;padding:18px;font-weight:700}
 footer{background:#0b3d2e;color:#fff;margin-top:40px;padding:34px 18px}
-footer .cols{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+footer .cols{max-width:none;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
 footer a{display:block;margin:7px 0;opacity:.92}
-.pwrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.pwrap{display:grid;grid-template-columns:minmax(340px,680px) 1fr;gap:40px;align-items:start}
+.sheet{background:#f7faf7;border:1px solid #dfe9e1;border-radius:18px;padding:22px;margin-top:18px}
+.sheet .row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #e3ece5}
+.sheet .buy{width:100%;margin-top:16px;padding:15px;font-size:18px}
+.checkout{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:34px;align-items:start}
 .pwrap .main{width:100%;aspect-ratio:1}
 .thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
 .thumbs .ph{width:74px;height:74px;border:2px solid transparent;cursor:pointer}
@@ -73,7 +77,7 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #e5eae6;
 header{flex-wrap:wrap;padding:10px 12px;gap:10px}
 .logo{font-size:24px}.logo img{width:38px;height:38px}
 .chatbtn{margin-left:auto;padding:9px 16px}
-.searchwrap{order:3;flex-basis:100%}
+.searchwrap{order:3;flex-basis:100%;width:auto;margin-left:0}
 .searchbar input{padding:12px 14px}.searchbar button{padding:0 18px}
 .cats{padding:10px 12px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
 main{padding:12px}
@@ -86,6 +90,8 @@ main{padding:12px}
 .strip{grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0}
 .strip div{padding:13px;font-size:14px}
 .pwrap{grid-template-columns:1fr;gap:18px}
+.checkout{grid-template-columns:1fr;gap:18px}
+.banner{padding:20px 16px}
 footer .cols{grid-template-columns:repeat(2,1fr);gap:16px}
 h2{font-size:21px;margin:20px 0 12px}
 }
@@ -152,12 +158,12 @@ function category(c){catsHTML(c);const list=P.filter(p=>p.cat===c);app.innerHTML
 function search(q){catsHTML('');const words=q.toLowerCase().split(/\s+/).filter(Boolean);const list=P.filter(p=>words.every(w=>(p.name+' '+p.cat).toLowerCase().includes(w)));app.innerHTML=`<a href="#/">← Back</a><h2>Search: ${esc(q)} (${list.length} products)</h2>`+(list.length?gridHTML(list):`<div class="notice">Ye cheez nahi mili. Naam likh kar order karein ya chat mein poochein.</div><button class="buy" onclick="location.hash='#/checkout'">Order by name</button> <button class="buy" onclick="toggleChat(true)">Ask in chat</button>`);scrollTo(0,0)}
 function product(id){catsHTML('');const p=P.find(x=>x.id==id);if(!p){app.innerHTML='<h2>Product nahi mila</h2>';return}
  app.innerHTML=`<a href="#/">← Back</a><div class="pwrap" style="margin-top:16px"><div><div id="mainPh">${ph(p.photos[0],'main')}</div><div class="thumbs">${p.photos.map((x,i)=>`<div onclick="setPhoto(${p.id},${i},this)">${ph(x,i===0?'on':'')}</div>`).join('')}</div><p class="cod">Photo 1 of ${p.photos.length}</p></div>
- <div><h1>${esc(p.name)}</h1><div class="price" style="font-size:30px">${rs(p.price)}</div><p>Cash on Delivery · Delivery included · No advance payment</p><p>${esc(p.desc||'Dehleez par available hai. Order karne ke liye Buy Now dabayein, paisay samaan milne par dein.')}</p><button class="buy" onclick="location.hash='#/checkout/${p.id}'">Buy Now</button></div></div>`;scrollTo(0,0)}
+ <div><h1>${esc(p.name)}</h1><div class="price" style="font-size:34px">${rs(p.price)}</div><p>${esc(p.desc||'Dehleez par available hai. Order karne ke liye Buy Now dabayein, paisay samaan milne par dein.')}</p><div class="sheet"><div class="row"><span>Qeemat</span><b>${rs(p.price)}</b></div><div class="row"><span>Delivery</span><b>Included</b></div><div class="row"><span>Advance</span><b>Koi nahi</b></div><div class="row"><span>Total delivery par</span><b>${rs(p.price)}</b></div><button class="buy" onclick="location.hash='#/checkout/${p.id}'">Buy Now — Order karein</button><p class="cod" style="text-align:center;margin-top:10px">Cash on Delivery · Pakistan only</p></div></div></div>`;scrollTo(0,0)}
 function setPhoto(id,i,el){const p=P.find(x=>x.id==id);document.getElementById('mainPh').innerHTML=ph(p.photos[i],'main');document.querySelectorAll('.thumbs .ph').forEach(x=>x.classList.remove('on'));el.firstChild.classList.add('on')}
 function checkout(id){catsHTML('');const p=P.find(x=>x.id==id);
- app.innerHTML=`<a href="#/">← Back</a><h2>Checkout — Cash on Delivery</h2>
- ${p?`<div class="card" style="max-width:420px">${ph(p.photos[0])}<h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div><div class="cod">Delivery included · Total ${rs(p.price)}</div></div>`:''}
- <form id="orderForm" style="max-width:620px">
+ app.innerHTML=`<a href="#/">← Back</a><h2>Checkout — Cash on Delivery</h2><div class="checkout">
+ ${p?`<div class="card">${ph(p.photos[0])}<h3>${esc(p.name)}</h3><div class="price">${rs(p.price)}</div><div class="cod">Delivery included · Advance koi nahi · Total ${rs(p.price)}</div></div>`:'<div class="notice">Cheez ka naam likh kar order karein, qeemat confirm karke batayenge.</div>'}
+ <form id="orderForm" class="sheet" style="margin-top:0">
  ${p?'':'<label>Cheez ka naam</label><input name="item" required>'}
  <label>Poora naam</label><input name="name" required>
  <label>Mobile number</label><input name="mobile" required inputmode="tel">
@@ -166,7 +172,7 @@ function checkout(id){catsHTML('');const p=P.find(x=>x.id==id);
  <label>Quantity</label><input name="qty" type="number" value="1" min="1">
  <label>Note (agar ho)</label><input name="note">
  <p><button class="buy" type="submit">Order karein — paisay delivery par</button></p>
- <div id="orderResult"></div></form>`;
+ <div id="orderResult"></div></form></div>`;
  document.getElementById('orderForm').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);
   const order={item:p?p.name:f.get('item'),product_id:p?p.id:null,price:p?p.price:null,name:f.get('name'),mobile:f.get('mobile'),city:f.get('city'),address:f.get('address'),qty:Number(f.get('qty')||1),note:f.get('note')||'',created_at:new Date().toISOString()};
   const text=`Dehleez Order\nCheez: ${order.item}\nQeemat: ${order.price?rs(order.price):'confirm karein'}\nQuantity: ${order.qty}\nNaam: ${order.name}\nMobile: ${order.mobile}\nSheher: ${order.city}\nPata: ${order.address}\nNote: ${order.note}\nCash on Delivery`;
