@@ -455,6 +455,19 @@ section{margin-top:34px}
 .ownrow span{font-size:13px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .newbadge{background:#c0392b;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
 @media(max-width:900px){.wa-msgs{max-height:55vh}}
+/* Full-screen chat (WhatsApp-like): sirf back + chat, website ka baaki sab chhupa */
+body.chat-full{overflow:hidden}
+body.chat-full .top,body.chat-full header.site,body.chat-full .bottomnav,body.chat-full .chatfab,body.chat-full .snow,body.chat-full #welcome,body.chat-full footer.site,body.chat-full .trust{display:none!important}
+body.chat-full main{padding:0!important;margin:0;max-width:none}
+body.chat-full #app{height:100dvh}
+body.chat-full #app>h2.sec,body.chat-full #app>.tabs{display:none!important}
+body.chat-full .wa{margin:0;min-height:100dvh;height:100dvh}
+body.chat-full .wa-main{border:0;border-radius:0;min-height:100dvh;height:100dvh}
+body.chat-full .wa-msgs{max-height:none;flex:1}
+body.chat-full #ownerLive{height:100dvh}
+body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
+.wa-back{width:42px;height:42px;flex:0 0 42px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:22px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+@media(max-width:900px){body.chat-full .wa-msgs{max-height:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
 <body><div id="welcome"><h1 id="welcomeTitle" style="visibility:hidden"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
@@ -623,7 +636,7 @@ function checkout(id,qty){catsHTML('');const p=P.find(x=>x.id==id);const q0=Math
     try{const local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]');local.push(Object.assign({},o,{created_at:new Date().toISOString()}));localStorage.setItem('dehleez_orders',JSON.stringify(local))}catch(_){}
     document.getElementById('checkBody').innerHTML='<div class="placed"><p class="tick">✓</p><h2>'+(saved?'Order mil gaya!':'Order tayyar hai!')+'</h2><p>'+esc(o.item)+' x '+o.qty+(p?' — Total '+rs(p.price*o.qty)+' including delivery':'')+'. '+(saved?'Hum aap ka order confirm karenge. Status yahan dekhein: <a href="#/myorders" style="color:var(--green);font-weight:800">Mere Orders</a>.':'Order mukammal karne ke liye ye message Facebook par bhej dein.')+' Paisay samaan milne par dene hain, advance koi nahi.</p><textarea class="fi" rows="7" readonly style="margin-top:16px;text-align:left">'+esc(text)+'</textarea><div class="orbtns" style="margin-top:12px"><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.querySelector(\'.placed textarea\').value);this.textContent=\'Copied ✓\'">Copy order details</button><a href="'+FB+'" target="_blank" rel="noreferrer">Order on Facebook</a></div><button class="buy" style="width:auto;padding:12px 32px;margin-top:20px" onclick="location.hash=\'#/\'">Continue shopping</button></div>';scrollTo(0,0)};
   scrollTo(0,0)}
-function owner(tab){tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;let local=[];try{local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]')}catch(_){}
+function owner(tab){setChatFull(false);tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;let local=[];try{local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]')}catch(_){}
   let body='';
   if(tab==='products')body='<div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>Naya product add karo</b><input id="npName" class="fi" placeholder="Product naam" style="margin:6px 0"><input id="npPrice" class="fi" placeholder="Qeemat Rs" style="margin:6px 0"><select id="npCat" class="fi" style="margin:6px 0"><option>Kitchen</option><option>Home</option><option>Electronics</option><option>Personal Care</option></select><input id="npPhoto" class="fi" placeholder="Photo link (URL)" style="margin:6px 0"><button class="buy" onclick="addProduct()">Product add karo</button><p id="npMsg"></p></div><p>'+P.length+' products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>'+P.slice(0,100).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.cat)+'</td><td>'+rs(p.price)+'</td><td>'+p.photos.length+'</td></tr>').join('')+'</table><p class="hint">Pehle 100 dikhaye hain.</p>';
   else if(tab==='chats')body='<div id="ownerLive"><p>Chats load ho rahi hain…</p></div>';
@@ -706,7 +719,10 @@ async function uploadChatMedia(file,kind,sessionId,ownerSide){const ext=(file.na
  const r=await fetch(CFG.supabaseUrl+'/storage/v1/object/chat-media/'+path,{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+(tok||CFG.supabaseAnonKey),'Content-Type':file.type||'application/octet-stream','x-upsert':'true'},body:file});
  if(!r.ok)throw new Error('upload fail');
  return CFG.supabaseUrl+'/storage/v1/object/public/chat-media/'+path}
-function chatPage(seed){catsHTML('');seenMsgKeys=new Set();
+let prevRoute='#/';
+function setChatFull(on){document.body.classList.toggle('chat-full',!!on)}
+function goBackFromChat(){setChatFull(false);location.hash=prevRoute&&prevRoute!=='#/chat'?prevRoute:'#/'}
+function chatPage(seed){setChatFull(true);catsHTML('');seenMsgKeys=new Set();
  if(!currentSession){currentSession=uid();localStorage.setItem('dehleez_current_session',currentSession);touchSession(currentSession,'Nayi chat',chatMode)}
  const email=custEmail();
  app.innerHTML='<div class="wa"><div class="wa-overlay" id="waOverlay" onclick="toggleHistory(false)"></div><aside class="wa-side" id="waSide"><button class="wa-sess" style="width:auto;float:right" onclick="toggleHistory(false)">× Band karo</button>'
@@ -714,7 +730,7 @@ function chatPage(seed){catsHTML('');seenMsgKeys=new Set();
  +'<h3 id="waHistTitle">History — '+(chatMode==='human'?'Website Owner':'AI')+' chats</h3><div id="waSessions"><p style="color:var(--dim);font-size:13px">Load ho rahi hai…</p></div>'
  +'<h3>Order</h3><a class="wa-sess" href="#/"><b>Order karo — products dekho</b><span>Buy Now se order place karein</span></a>'
  +'<a class="wa-sess" href="#/myorders"><b>Mere Orders</b><span>Order status aur history</span></a></aside>'
- +'<section class="wa-main"><div class="wa-head"><img src="logo.png" alt="" style="width:40px;height:40px;border-radius:999px;object-fit:cover"><div class="t"><b>Dehleez Chat</b><span>'+(email?esc(email):'Guest chat — history is phone par mehfooz hai')+'</span></div>'
+ +'<section class="wa-main"><div class="wa-head"><button class="wa-back" title="Wapas" aria-label="Wapas jao" onclick="goBackFromChat()">←</button><img src="logo.png" alt="" style="width:40px;height:40px;border-radius:999px;object-fit:cover"><div class="t"><b>Dehleez Chat</b><span>'+(email?esc(email):'Guest chat — history is phone par mehfooz hai')+'</span></div>'
  +'<button class="wa-dots" title="History" aria-label="History kholo" onclick="toggleHistory(true)">⋮</button><div class="wa-toggle"><button id="modeAi" class="'+(chatMode==='ai'?'on':'')+'" onclick="setChatMode(\'ai\')">AI</button><button id="modeHuman" class="'+(chatMode==='human'?'on':'')+'" onclick="setChatMode(\'human\')">Website Owner</button></div></div>'
  +'<div class="wa-auth" id="waAuth"></div>'
  +'<div class="wa-msgs" id="waMsgs"></div>'
@@ -799,9 +815,9 @@ async function ownerChatsLive(el,tok){try{const r=await fetch(CFG.supabaseUrl+'/
  ownerSessions=Object.values(map).sort((a,b)=>new Date(b.last.created_at)-new Date(a.last.created_at));
  el.innerHTML='<div class="ownlist">'+ownerSessions.map((s,i)=>'<button class="ownrow" onclick="openOwnerChat('+i+')"><span class="ownava">'+esc((s.name||'G').slice(0,1).toUpperCase())+'</span><span class="mid"><b>'+esc(s.name)+(s.phone?' · '+esc(s.phone):'')+'</b><span>'+esc(s.last.kind==='voice'?'🎤 Voice message':s.last.kind==='photo'?'📷 Photo':(s.last.message||''))+'</span><span>'+esc(new Date(s.last.created_at).toLocaleString())+'</span></span>'+(s.unread?'<span class="newbadge">New '+s.unread+'</span>':'')+'</button>').join('')+'</div>';
  }catch(e){el.innerHTML='<p>Chats load nahi huin, dobara kholo.</p>'}}
-async function openOwnerChat(i){const s=ownerSessions[i];if(!s)return;currentOwnerSession=s;seenMsgKeys=new Set();
+async function openOwnerChat(i){const s=ownerSessions[i];if(!s)return;setChatFull(true);currentOwnerSession=s;seenMsgKeys=new Set();
  const el=document.getElementById('ownerLive');const tok=localStorage.getItem('dehleez_owner_token');
- el.innerHTML='<button class="wa-sess" style="width:auto" onclick="owner(\'chats\')">← Saari chats</button><section class="wa-main" style="margin-top:10px"><div class="wa-head"><span class="ownava">'+esc((s.name||'G').slice(0,1).toUpperCase())+'</span><div class="t"><b>'+esc(s.name)+'</b><span>'+esc(s.phone||'Website chat')+'</span></div></div>'
+ el.innerHTML='<section class="wa-main"><div class="wa-head"><button class="wa-back" title="Saari chats" aria-label="Saari chats par wapas" onclick="owner(\'chats\')">←</button><span class="ownava">'+esc((s.name||'G').slice(0,1).toUpperCase())+'</span><div class="t"><b>'+esc(s.name)+'</b><span>'+esc(s.phone||'Website chat')+'</span></div></div>'
  +'<div class="wa-msgs" id="ownMsgs"></div><form class="wa-form" id="ownForm"><label class="wa-icon" title="Photo bhejo">+<input id="ownPhoto" type="file" accept="image/*" hidden></label>'
  +'<button type="button" class="wa-icon" id="ownMic" onclick="toggleVoice(\'owner\')">🎤</button><input type="text" id="ownInput" placeholder="Jawab likhein…"><button class="wa-send">Bhejo</button></form>'
  +'<p id="ownNote" style="padding:0 14px 10px;font-size:12px;color:var(--dim);margin:0"></p></section>';
@@ -852,7 +868,7 @@ function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><
 async function setOrderStatus2(id,status){const tok=localStorage.getItem('dehleez_owner_token');
  await fetch(CFG.supabaseUrl+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:Object.assign(sbH(tok),{Prefer:'return=minimal'}),body:JSON.stringify({status})});orderDetailPage(id)}
 
-function route(){if(location.hash.includes('access_token=')){handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);
+function route(){if(location.hash.includes('access_token=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='myorders')myOrdersPage();else if(parts[0]==='order')orderDetailPage(parts[1]);else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
 addEventListener('hashchange',route);route();loadCustom();(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
