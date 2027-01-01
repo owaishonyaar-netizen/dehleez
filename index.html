@@ -64,7 +64,8 @@ h2.sec span{font-size:14px;font-weight:400;color:var(--dim)}
 .card{display:flex;flex-direction:column}
 .card .ph{width:100%;aspect-ratio:1;border:1px solid var(--border)}
 .card .nm{margin-top:8px;padding:0 2px;font-size:15px;line-height:1.35;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .pr{padding:0 2px;font-size:18px;font-weight:700}
+.card .pr,.wcard .pr{padding:0 2px;font-size:18px;font-weight:700}
+.wcard .cd{padding:0 2px;font-size:12px;color:var(--dim)}
 .card .cd{padding:0 2px;font-size:12px;color:var(--dim)}
 .buy{margin-top:10px;width:100%;background:var(--green);color:#fff;border-radius:999px;padding:10px;font-weight:700}
 .more{display:block;margin:24px auto 0;border:2px solid #07332a;color:#07332a;border-radius:999px;padding:12px 32px;font-weight:700}
@@ -222,23 +223,39 @@ nav.cats{padding:0 12px 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:non
 nav.cats::-webkit-scrollbar{display:none}
 nav.cats a{white-space:nowrap}
 nav.cats .note{display:none}
-main{padding:0 12px 112px}
-.hero{height:284px}
+main{padding:0 10px 112px}
+.hero{height:210px}
 .slide .in{gap:12px;padding:0 20px 32px}
-.slide h1{font-size:26px}
+.slide h1{font-size:21px}
 .slide .k{font-size:11px}
 .slide .pn{font-size:14px}
 .slide .pp{font-size:16px}
 .slide .pd{font-size:12px}
-.slide .ph{width:96px;height:96px;flex-basis:96px}
+.slide .ph{width:104px;height:104px;flex-basis:104px}
 .dots{left:20px}
-.grid{grid-template-columns:repeat(2,1fr);gap:12px}
-.wgrid{grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 16px 0}
-.winter .wh{padding:20px 16px 0}
-.winter h2{font-size:24px}
-.under{margin:20px 16px;padding:16px}
-.ugrid{grid-template-columns:1fr}
-.trust{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(3,1fr);gap:8px}
+.card .nm,.wcard .nm{font-size:12px;min-height:32px;margin-top:5px}
+.card .pr,.wcard .pr{font-size:14px;margin-top:2px}
+.card .cd,.wcard .cd{font-size:9.5px;line-height:1.25}
+.buy{padding:6px 2px;font-size:12px;margin-top:6px}
+.wgrid{grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 12px 0}
+.wcard{padding:6px}
+.winter .wh{padding:16px 14px 0}
+.winter h2{font-size:21px}
+.winter .sub{font-size:12.5px}
+.under{margin:14px 12px;padding:12px}
+.ugrid{grid-template-columns:repeat(3,1fr);gap:8px}
+.ucard{flex-direction:column;align-items:stretch;gap:5px;padding:7px}
+.ucard .ph{width:100%;height:auto;aspect-ratio:1;flex:none}
+.ucard .nm{font-size:11.5px}
+.ucard .pr{font-size:13px}
+.ucard .buy{width:100%;padding:5px 2px;font-size:11.5px}
+.trust{grid-template-columns:repeat(3,1fr);gap:8px}
+.trust>div{padding:10px 6px}
+.trust b{font-size:12.5px}
+.trust span{font-size:10.5px}
+h2.sec{font-size:16px}
+section.block{padding-top:14px}
 footer .cols{grid-template-columns:repeat(2,1fr);gap:32px 16px}
 .pwrap{grid-template-columns:1fr}
 .pinfo h1{font-size:24px}
@@ -351,7 +368,7 @@ function winterHTML(){
   const under=pickProducts(['5-in-1 Vegetable Slicer','Mini Speedy Vegetable Chopper','360 Degree Rotatable Adjustable Cleaning Mop','Large Capacity Clothes & Toys Organizer Basket'],4,p=>p.price<=1500&&!wids.has(p.id));
   if(!winter.length&&!under.length)return '';
   let h='<section class="winter" aria-label="Winter must-haves"><div class="wh"><div><p class="k">❄ Sardiyon ke liye</p><h2>Winter Must-Haves</h2><p class="sub">Heaters, hot water bag, humidifier and more for cold days. Delivery included — pay cash when your parcel arrives.</p></div><p class="pill">Cash on Delivery · No advance</p></div>';
-  if(winter.length)h+='<div class="wgrid">'+winter.map(p=>'<article class="wcard"><a href="#/product/'+p.id+'">'+ph(p.photos[0])+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr" style="font-size:18px;font-weight:700">'+rs(p.price)+'</div><div class="cd" style="font-size:12px;color:var(--dim)">Delivery included · Cash on Delivery</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></article>').join('')+'</div>';
+  if(winter.length)h+='<div class="wgrid">'+winter.map(p=>'<article class="wcard"><a href="#/product/'+p.id+'">'+ph(p.photos[0])+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></article>').join('')+'</div>';
   if(under.length)h+='<div class="under"><div class="uh"><h3>Under Rs 1,500</h3><p>Delivery included in every price</p></div><div class="ugrid">'+under.map(p=>'<article class="ucard"><a href="#/product/'+p.id+'">'+ph(p.photos[0])+'</a><div style="flex:1;min-width:0"><a href="#/product/'+p.id+'"><span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></div></article>').join('')+'</div></div>';
   return h+'</section>';
 }
