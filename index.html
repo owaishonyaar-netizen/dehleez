@@ -67,6 +67,7 @@ h2.sec span{font-size:14px;font-weight:400;color:var(--dim)}
 .card .pr,.wcard .pr{padding:0 2px;font-size:18px;font-weight:700}
 .wcard .cd{padding:0 2px;font-size:12px;color:var(--dim)}
 .card .cd{padding:0 2px;font-size:12px;color:var(--dim)}
+.seemore{display:block;width:fit-content;margin:16px auto 0;background:#07332a;color:#fff;border-radius:999px;padding:10px 34px;font-weight:700;text-align:center}
 .buy{margin-top:10px;width:100%;background:var(--green);color:#fff;border-radius:999px;padding:10px;font-weight:700}
 .more{display:block;margin:24px auto 0;border:2px solid #07332a;color:#07332a;border-radius:999px;padding:12px 32px;font-weight:700}
 .cathead{display:flex;align-items:baseline;justify-content:space-between;padding:0 4px}
@@ -337,8 +338,8 @@ const rs=n=>'Rs '+Number(n).toLocaleString('en-PK');
 function ph(photo,cls){cls=cls||'';if(!photo)return '<div class="ph '+cls+'"></div>';const a=photo[0],c=photo[1],r=photo[2];return '<div class="ph '+cls+'" role="img" style="background-image:url(\''+ATLAS[a]+'\');background-position:'+(c*25)+'% '+(r*25)+'%"></div>'}
 function card(p){return '<article class="card"><a href="#/product/'+p.id+'" aria-label="View '+esc(p.name)+'">'+ph(p.photos[0])+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></article>'}
 let shown=40,currentList=[];
-function gridHTML(list){currentList=list;shown=40;return '<div class="grid" id="grid">'+list.slice(0,shown).map(card).join('')+'</div>'+(list.length>shown?'<button class="more" id="moreBtn" onclick="showMore()">Show more products ('+(list.length-shown)+' more)</button>':'')}
-function showMore(){shown+=40;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent='Show more products ('+(currentList.length-shown)+' more)'}}
+function gridHTML(list){currentList=list;shown=42;return '<div class="grid" id="grid">'+list.slice(0,shown).map(card).join('')+'</div>'+(list.length>shown?'<button class="more" id="moreBtn" onclick="showMore()">Show more products ('+(list.length-shown)+' more)</button>':'')}
+function showMore(){shown+=42;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent='Show more products ('+(currentList.length-shown)+' more)'}}
 function catsHTML(active){document.getElementById('cats').innerHTML=['Sab'].concat(CATS).map(c=>'<a class="'+(c===active?'on':'')+'" href="'+(c==='Sab'?'#/':'#/cat/'+encodeURIComponent(c))+'">'+(c==='Sab'?'All':c)+'</a>').join('')+'<span class="note">Delivery included in price</span>'}
 function footerHTML(){return '<footer class="site"><div class="cols">'
 +'<nav aria-label="Buy"><h2>Buy</h2><ul><li><a href="#/">All products</a></li>'+CATS.map(c=>'<li><a href="#/cat/'+encodeURIComponent(c)+'">'+c+'</a></li>').join('')+'<li><a href="#/checkout">Order by name</a></li></ul></nav>'
@@ -365,7 +366,7 @@ function winterHTML(){
   const words=['heater','hot water','humidifier','lint remover','kettle','thermal','blanket'];
   const winter=pickProducts(['Electric Heater AHB 600 Watt','Electric Hot Water Bag','Portable Electric Heater White 400W 220V','Mini USB Humidifier','Electric Lint Remover','Automatic Electric Kettle 2.0L - Stainless Steel, 1000W Fast'],6,p=>words.some(w=>p.name.toLowerCase().includes(w)));
   const wids=new Set(winter.map(p=>p.id));
-  const under=pickProducts(['5-in-1 Vegetable Slicer','Mini Speedy Vegetable Chopper','360 Degree Rotatable Adjustable Cleaning Mop','Large Capacity Clothes & Toys Organizer Basket'],4,p=>p.price<=1500&&!wids.has(p.id));
+  const under=pickProducts(['5-in-1 Vegetable Slicer','Mini Speedy Vegetable Chopper','360 Degree Rotatable Adjustable Cleaning Mop','Large Capacity Clothes & Toys Organizer Basket'],6,p=>p.price<=1500&&!wids.has(p.id));
   if(!winter.length&&!under.length)return '';
   let h='<section class="winter" aria-label="Winter must-haves"><div class="wh"><div><p class="k">❄ Sardiyon ke liye</p><h2>Winter Must-Haves</h2><p class="sub">Heaters, hot water bag, humidifier and more for cold days. Delivery included — pay cash when your parcel arrives.</p></div><p class="pill">Cash on Delivery · No advance</p></div>';
   if(winter.length)h+='<div class="wgrid">'+winter.map(p=>'<article class="wcard"><a href="#/product/'+p.id+'">'+ph(p.photos[0])+'<span class="nm">'+esc(p.name)+'</span></a><div class="pr">'+rs(p.price)+'</div><div class="cd">Delivery included · Cash on Delivery</div><button class="buy" onclick="location.hash=\'#/checkout/'+p.id+'\'">Buy Now</button></article>').join('')+'</div>';
@@ -374,8 +375,8 @@ function winterHTML(){
 }
 function home(){
   catsHTML('Sab');
-  let h=heroHTML()+'<section class="block"><h2 class="sec">Featured products <span>('+P.length+' products in store)</span></h2><div class="grid">'+P.slice(0,30).map(card).join('')+'</div>';
-  CATS.forEach(c=>{const items=P.filter(p=>p.cat===c);if(!items.length)return;h+='<div style="margin-top:32px"><div class="cathead"><h2 class="sec">'+c+'</h2><a href="#/cat/'+encodeURIComponent(c)+'">View all '+items.length+'</a></div><div class="grid">'+items.slice(0,10).map(card).join('')+'</div></div>'});
+  let h=heroHTML()+'<section class="block"><h2 class="sec">Featured products <span>('+P.length+' products in store)</span></h2><div class="grid">'+P.slice(0,36).map(card).join('')+'</div><a class="seemore" href="#/cat/All">See more</a>';
+  CATS.forEach(c=>{const items=P.filter(p=>p.cat===c);if(!items.length)return;h+='<div style="margin-top:32px"><div class="cathead"><h2 class="sec">'+c+'</h2><a href="#/cat/'+encodeURIComponent(c)+'">View all '+items.length+'</a></div><div class="grid">'+items.slice(0,12).map(card).join('')+'</div><a class="seemore" href="#/cat/'+encodeURIComponent(c)+'">See more</a></div>'});
   h+=winterHTML();
   h+='<div class="orderby"><p><b>Looking for something else?</b> <span class="dim">Write the item name and order it. We confirm the price first.</span></p><button onclick="location.hash=\'#/checkout\'">Order by name</button></div>';
   h+='<div class="trust"><div><b>Cash on Delivery</b><span>Pay only when your parcel arrives</span></div><div><b>No advance payment</b><span>Nothing to pay before delivery</span></div><div><b>Pakistan only</b><span>Delivery all over Pakistan</span></div></div>';
@@ -384,7 +385,7 @@ function home(){
   clearInterval(heroTimer);
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){heroTimer=setInterval(()=>{if(!heroPaused&&document.querySelector('.hero'))heroGo(heroIndex+1)},4000)}
 }
-function category(c){catsHTML(c);const list=P.filter(p=>p.cat===c);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">'+esc(c)+' <span>('+list.length+' products)</span></h2>'+gridHTML(list)+footerHTML();scrollTo(0,0)}
+function category(c){catsHTML(c==='All'?'Sab':c);const list=c==='All'?P:P.filter(p=>p.cat===c);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">'+esc(c==='All'?'All products':c)+' <span>('+list.length+' products)</span></h2>'+gridHTML(list)+footerHTML();scrollTo(0,0)}
 function searchWords(q){return q.toLowerCase().split(/\s+/).filter(Boolean)}
 function searchMatches(q){const words=searchWords(q);if(!words.length)return[];const scored=P.map(p=>{const hay=(p.name+' '+p.cat).toLowerCase();const matched=words.filter(t=>hay.includes(t)).length;const rank=words.reduce((s,t)=>s+(p.name.toLowerCase().startsWith(t)?0:hay.indexOf(t)),0);return{p,matched,rank}}).filter(x=>x.matched>0);const full=scored.filter(x=>x.matched===words.length);return(full.length?full:scored).sort((a,b)=>b.matched-a.matched||a.rank-b.rank).map(x=>x.p)}
 function searchPage(q){catsHTML('');const list=searchMatches(q);app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">Search: '+esc(q)+' <span>('+list.length+' products)</span></h2>'+(list.length?gridHTML(list):'<div class="notice" style="margin-top:16px"><p><b>Ye cheez list mein nahi mili.</b></p><p style="color:var(--dim)">Naam likh kar order karein, hum qeemat confirm karenge.</p><button class="buy" style="width:auto;padding:12px 28px" onclick="location.hash=\'#/checkout\'">Order by name</button></div>')+footerHTML();scrollTo(0,0)}
