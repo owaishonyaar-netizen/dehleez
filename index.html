@@ -100,9 +100,9 @@ h2.sec span{font-size:14px;font-weight:400;color:var(--dim)}
 .trust b{display:block}.trust span{font-size:14px;color:var(--dim)}
 footer.site{margin-top:40px;border-top:1px solid var(--border);padding:32px 0 8px}
 footer .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}.footmob{display:none}.pakwrap{display:none}
-footer h2{font-size:16px;font-weight:700;margin:0}
+footer h2{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px;color:var(--text)}
 footer ul{list-style:none;margin:12px 0 0;padding:0}
-footer li{margin:0 0 6px;font-size:14px;color:var(--dim)}
+footer li{margin:0 0 12px;font-size:14.5px;color:var(--dim);line-height:1.55}
 footer li a,footer li button{padding:4px 0;font-size:14px;color:var(--dim);text-align:left}
 footer li a:hover,footer li button:hover{color:var(--text);text-decoration:underline}
 .fblink{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;color:var(--dim)}
@@ -258,7 +258,7 @@ main{padding:0 10px 112px}
 .trust span{font-size:10.5px}
 h2.sec{font-size:16px}
 section.block{padding-top:14px}
-footer .cols{display:none}.pakwrap{display:block;margin-top:12px!important}.footmob{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 10px}footer h2{font-size:13.5px}footer li,footer li a{font-size:12px}footer.site{padding-top:20px}
+footer .cols{grid-template-columns:repeat(2,1fr);gap:26px 16px}.pakwrap{display:block;margin-top:12px!important}footer h2{font-size:12px}footer li,footer li a{font-size:13px}footer.site{padding-top:22px}
 .pwrap{grid-template-columns:1fr}
 .pinfo h1{font-size:24px}
 .thumbs .ph{width:64px;height:64px}
@@ -343,20 +343,25 @@ function gridHTML(list){currentList=list;shown=42;return '<div class="grid" id="
 function showMore(){shown+=42;document.getElementById('grid').innerHTML=currentList.slice(0,shown).map(card).join('');const b=document.getElementById('moreBtn');if(b){if(shown>=currentList.length)b.remove();else b.textContent='Show more products ('+(currentList.length-shown)+' more)'}}
 function catsHTML(active){const items=[['Home','#/','Sab'],['Kitchen','#/cat/Kitchen','Kitchen'],['All','#/cat/All','All'],['Electronics','#/cat/Electronics','Electronics'],['Personal Care','#/cat/Personal%20Care','Personal Care']];document.getElementById('cats').innerHTML=items.map(x=>'<a class="'+(x[2]===active?'on':'')+'" href="'+x[1]+'">'+x[0]+'</a>').join('')+'<a href="https://wa.me/923064875203" target="_blank" rel="noreferrer" style="color:#128c4a">Contact Number</a><span class="note">Delivery included in price</span>'}
 function footerHTML(){
-const buy='<nav aria-label="Buy"><h2>Buy</h2><ul><li><a href="#/">All products</a></li>'+CATS.map(c=>'<li><a href="#/cat/'+encodeURIComponent(c)+'">'+c+'</a></li>').join('')+'<li><a href="#/checkout">Order by name</a></li></ul></nav>';
-const about='<div><h2>About Dehleez</h2><ul><li>Dehleez Official Store</li><li>Delivered to your doorstep. Pay at your doorstep.</li><li>Cash on Delivery</li><li>No advance payment</li><li>Prices include delivery</li></ul></div>';
-const help='<nav aria-label="Help and contact"><h2>Help and Contact</h2><ul><li><a href="'+FB+'" target="_blank" rel="noreferrer">Message on Facebook</a></li><li><a href="#/checkout">Ask for an item</a></li><li><a href="'+FB+'" target="_blank" rel="noreferrer">Facebook Page</a></li></ul></nav>';
-const stay='<div><h2>Stay Connected</h2><a class="fblink" href="'+FB+'" target="_blank" rel="noreferrer"><span class="f">f</span>Facebook</a><p class="country">Country</p><span class="countrybox">Pakistan</span><p class="hint">Delivery in Pakistan only</p></div>';
-const helpStay='<nav aria-label="Help and contact"><h2>Help and Contact</h2><ul><li><a href="'+FB+'" target="_blank" rel="noreferrer">Message on Facebook</a></li><li><a href="#/checkout">Ask for an item</a></li><li><a href="'+FB+'" target="_blank" rel="noreferrer">Facebook Page</a></li></ul><h2 style="margin-top:16px">Stay Connected</h2><a class="fblink" href="'+FB+'" target="_blank" rel="noreferrer"><span class="f">f</span>Facebook</a></nav>';
-return '<footer class="site"><div class="cols">'+buy+about+help+stay+'</div>'
-+'<div class="footmob">'+buy+about+helpStay+'</div>'
+const news='<div><h2>Newsletter</h2><p style="font-size:14.5px;color:var(--dim);line-height:1.55;margin:0 0 14px">Sign up to receive exclusive offers on WhatsApp.</p><input id="newsEmail" type="email" placeholder="E-mail" style="width:100%;max-width:280px;border:1px solid var(--border);padding:12px 14px;font-size:15px;outline:none;background:#fff"><br><button onclick="var e=document.getElementById(\'newsEmail\').value;window.open(\'https://wa.me/923064875203?text=\'+encodeURIComponent(\'Assalamualaikum, mujhe Dehleez ki offers chahiyein. Meri email: \'+e),\'_blank\')" style="margin-top:12px;background:#111;color:#fff;letter-spacing:.18em;padding:13px 34px;font-size:13px;font-weight:600">SUBSCRIBE</button></div>';
+const care='<nav aria-label="Customer care"><h2>Customer Care</h2><ul><li><a href="https://wa.me/923064875203" target="_blank" rel="noreferrer">Contact Us</a></li><li><a href="'+FB+'" target="_blank" rel="noreferrer">Message on Facebook</a></li><li><a href="#/checkout">Ask for an item</a></li><li><a href="#/page/faqs">FAQ\'s</a></li><li><a href="#/page/privacy">Privacy Policy</a></li></ul></nav>';
+const info='<nav aria-label="Information"><h2>Information</h2><ul><li><a href="#/page/about">About Us</a></li><li><a href="#/page/delivery">Delivery and Payment</a></li><li><a href="#/cat/All">All Products</a></li><li><a href="#/checkout">Order by name</a></li></ul></nav>';
+const about='<div><h2>About</h2><p style="font-size:14.5px;color:var(--dim);line-height:1.65;margin:0">Dehleez is an online store for Pakistan. Kitchen, home, electronics and personal care products, delivered to your doorstep. Prices include delivery, and you pay cash only when your parcel arrives. No advance payment.</p></div>';
+const social='<div style="display:flex;gap:18px;align-items:center;margin-top:26px">'
++'<a href="https://www.facebook.com/dehleezpk1" target="_blank" rel="noreferrer" aria-label="Facebook" style="color:#555;font-weight:800;font-size:20px">f</a>'
++'<a href="https://www.instagram.com/dehleezpk1/" target="_blank" rel="noreferrer" aria-label="Instagram" style="color:#555"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#555" stroke="none"/></svg></a>'
++'<a href="https://www.pinterest.com/crazyProducts6/" target="_blank" rel="noreferrer" aria-label="Pinterest" style="color:#555;font-weight:800;font-size:19px;font-style:italic">P</a>'
++'<a href="https://wa.me/923064875203" target="_blank" rel="noreferrer" aria-label="WhatsApp" style="color:#555"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="1.8"><path d="M21 12a9 9 0 0 1-13.2 8L3 21l1.1-4.6A9 9 0 1 1 21 12z"/></svg></a></div>';
+return '<footer class="site"><div class="cols">'+news+care+info+about+'</div>'
 +'<div class="pakwrap" style="text-align:center;margin-top:18px"><span style="display:inline-block;background:#111;color:#fff;border-radius:10px;padding:7px 26px;font-weight:700;font-size:14px">Pakistan</span></div>'
-+'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:14px;padding-top:12px"><p class="copy" style="margin:0">Copyright © '+new Date().getFullYear()+' Dehleez. All rights reserved. Cash on Delivery · No advance payment · Pakistan only.</p><div style="display:flex;gap:8px">'
-+'<a href="https://www.facebook.com/dehleezpk1" target="_blank" rel="noreferrer" aria-label="Facebook" style="width:34px;height:34px;border-radius:9px;background:#1877f2;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px">f</a>'
-+'<a href="https://www.instagram.com/dehleezpk1/" target="_blank" rel="noreferrer" aria-label="Instagram" style="width:34px;height:34px;border-radius:9px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="#fff" stroke="none"/></svg></a>'
-+'<a href="https://wa.me/923064875203" target="_blank" rel="noreferrer" aria-label="WhatsApp" style="width:34px;height:34px;border-radius:9px;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center"><svg width="19" height="19" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg></a>'
-+'<a href="https://www.pinterest.com/crazyProducts6/" target="_blank" rel="noreferrer" aria-label="Pinterest" style="width:34px;height:34px;border-radius:9px;background:#e60023;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;font-style:italic">P</a>'
-+'</div></div></footer>'}
++social
++'<p class="copy" style="margin-top:18px">© '+new Date().getFullYear()+', Dehleez All Rights Reserved. Cash on Delivery · No advance payment · Pakistan only.</p></footer>'}
+function infoPage(k){catsHTML('');const pages={
+about:['About Us','Dehleez is an online store for Pakistan. We sell kitchen, home, electronics and personal care products with Cash on Delivery all over Pakistan. Prices include delivery. Pay cash only when your parcel arrives, no advance payment.'],
+delivery:['Delivery and Payment','Delivery is included in every price shown on this website. There are no extra delivery charges. Payment is Cash on Delivery: pay only when your parcel arrives. No advance payment. Delivery in Pakistan only.'],
+faqs:['FAQ\'s','How do I order? Tap Buy Now on any product and fill the order form, or message us on WhatsApp. Do I pay in advance? No, pay cash when your parcel arrives. Is delivery included? Yes, every price includes delivery.'],
+privacy:['Privacy Policy','Your name, mobile number and address are used only to deliver your order and confirm it with you. We do not sell your information to anyone.']};
+const pg=pages[k]||pages.about;app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">'+pg[0]+'</h2><p style="max-width:720px;line-height:1.7;color:var(--dim);font-size:16px">'+pg[1]+'</p>'+footerHTML();scrollTo(0,0)}
 const SLIDE_LINES={'Electric Lint Remover':'Clean sweaters in minutes','Electric Heater AHB 600 Watt':'Warm rooms, easy winter','5-in-1 Vegetable Slicer':'Cut vegetables fast','Rechargeable Coffee Beater':'Frothy coffee at home','Mini USB Humidifier':'Fresh air for your desk','Electric Hot Water Bag':'Warmth for cold nights','Best Seller Portable Blender, Rechargeable Fresh Juice Maker':'Blend anywhere, anytime','Summer Best Seller Neck Fan Portable Bladeless USB Cooler':'Cool air on the go','Foldable Steam Iron Lightweight Portable Steam Iron 700W':'Neat clothes, less effort','Automatic Electric Kettle 2.0L - Stainless Steel, 1000W Fast':'Hot tea, ready fast','Electric Juicer Blender 1 Pc Portable Rechargeable Kitchen':'Fresh juice in minutes','360 Degree Rotatable Adjustable Cleaning Mop':'Easy cleaning, every corner'};
 const SLIDE_BG=['#07332a','#0b4f3a','#14532d','#134e4a'];
 let heroTimer=null,heroIndex=0,heroPaused=false,heroSlides=[];
@@ -462,7 +467,7 @@ function owner(tab){tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl
   else body=(backend?'<p>Backend connect hai, orders wahan save hote hain.</p>':'<div class="notice" style="padding:24px"><p><b>Backend abhi connect nahi hai.</b></p><p style="color:var(--dim)">Asal customer orders abhi Facebook message se aayenge. Neeche sirf is browser ke test orders hain.</p></div>')+(local.length?'<table style="margin-top:16px"><tr><th>Cheez</th><th>Naam</th><th>Mobile</th><th>Sheher</th></tr>'+local.map(o=>'<tr><td>'+esc(o.item)+'</td><td>'+esc(o.name)+'</td><td>'+esc(o.mobile)+'</td><td>'+esc(o.city)+'</td></tr>').join('')+'</table>':'<p>Is browser mein koi test order nahi.</p>');
   app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2><div class="tabs">'+['orders','chats','products'].map(t=>'<button class="'+(t===tab?'on':'')+'" onclick="owner(\''+t+'\')">'+t[0].toUpperCase()+t.slice(1)+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
 function route(){clearInterval(heroTimer);const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);
-  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else home()}
+  if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='owner')owner();else if(parts[0]==='page')infoPage(parts[1]);else home()}
 addEventListener('hashchange',route);route();
 // Search suggestions
 const si=document.getElementById('searchInput'),sg=document.getElementById('suggest');
