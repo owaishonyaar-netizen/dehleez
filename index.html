@@ -459,7 +459,8 @@ section{margin-top:34px}
 .ownlist{display:flex;flex-direction:column;gap:8px}
 .ownrow{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:1px solid var(--border);border-radius:14px;padding:12px;background:#fff}
 .ownrow:hover{background:#eef6f1}
-.ownava{width:44px;height:44px;flex:0 0 44px;border-radius:999px;background:#07332a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800}
+.ownava{width:44px;height:44px;flex:0 0 44px;border-radius:999px;background:#07332a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;line-height:1;overflow:hidden}
+.ownrow .ownava,.wa-ident .ownava{color:#fff;font-size:20px}
 .ownrow .mid{flex:1;min-width:0}.ownrow b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ownrow span{font-size:13px;color:var(--dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .newbadge{background:#c0392b;color:#fff;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:800;white-space:nowrap}
@@ -467,7 +468,8 @@ section{margin-top:34px}
 .ordrow{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #eef1f0;padding:12px 14px;background:#fff;cursor:pointer;font:inherit}
 .ordrow:last-child{border-bottom:0}
 .ordrow:hover{background:#f2f7f4}
-.ordava{width:52px;height:52px;flex:0 0 52px;border-radius:999px;background:#07332a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.ordava{width:52px;height:52px;flex:0 0 52px;border-radius:999px;background:#07332a;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;line-height:1;overflow:hidden}
+.ordava img{width:100%;height:100%;border-radius:999px;object-fit:cover;display:block}
 .ordmid{flex:1;min-width:0}
 .ordmid b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#111}
 .ordside{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:0 0 auto}
@@ -810,7 +812,7 @@ function chatPayload(){const pf=getProfile()||{};return{email:custEmail(),profil
 function custUsername(){const pf=getProfile();return pf&&pf.username?'@'+pf.username:''}
 function custBio(){const pf=getProfile();return pf?(pf.bio||''):''}
 function profileSub(){return [custUsername(),custBio()].filter(Boolean).join(' · ')}
-function displayName(r){const pl=(r&&r.payload)||{};let n=pl.profile_name||(r&&r.customer_name)||'';if(!n||/@/.test(n))n='Customer';return n}
+function displayName(r){const pl=(r&&r.payload)||{};const cands=[pl.profile_name,pl.name,r&&r.customer_name];let n='';for(const c of cands){const v=String(c||'').trim();if(v&&!/@/.test(v)&&v!=='Customer'){n=v;break}}if(!n)n=cands.some(c=>String(c||'').trim()==='Guest')?'Guest':'Customer';return n}
 function displayDp(r){const pl=(r&&r.payload)||{};return pl.dp||pl.dp_url||''}
 function displayUsername(r){const pl=(r&&r.payload)||{};const u=String(pl.username||'').replace(/^@/,'');return u?'@'+u:''}
 function displayBio(r){const pl=(r&&r.payload)||{};return pl.bio||''}
@@ -955,7 +957,7 @@ async function ownerLive(tab){const el=document.getElementById('ownerLive');if(!
  if(r.status===401){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Login dobara karein.</b></p><button class="buy" style="width:auto;padding:10px 20px" onclick="requireLogin(\'Owner Panel ke liye email se login karein.\',\'#/owner\')">Email se login karein</button></div>';return}
  const rows=await r.json();
  if(!rows.length){el.innerHTML='<p>Abhi koi '+(tab==='chats'?'chat':'order')+' nahi aaya.</p>';return}
- el.innerHTML='<div class="ordlist">'+rows.map(o=>{const unseen=(!o.status||o.status==='new')&&!isOrderSeen(o.id);const nm=(o.customer_name||'Customer').trim()||'Customer';return swipeWrap('<button class="ordrow swipefront'+(unseen?' unseen':'')+'" onclick="location.hash=\'#/order/'+o.id+'\'"><span class="ordava">'+esc(nm.slice(0,1).toUpperCase())+'</span><span class="ordmid"><b>'+esc(nm)+'</b></span><span class="ordside"><span class="ordtime">'+esc(orderTime(o.created_at))+'</span>'+(unseen?'<span class="greendot">1</span>':'')+'</span></button>',"deleteOrder('"+o.id+"',false)")}).join('')+'</div>';attachSwipe(el);
+ el.innerHTML='<div class="ordlist">'+rows.map(o=>{const unseen=(!o.status||o.status==='new')&&!isOrderSeen(o.id);const nm=displayName(o);const odp=displayDp(o);return swipeWrap('<button class="ordrow swipefront'+(unseen?' unseen':'')+'" onclick="location.hash=\'#/order/'+o.id+'\'"><span class="ordava">'+(odp?'<img src="'+esc(odp)+'" alt="">':esc(nm.slice(0,1).toUpperCase()))+'</span><span class="ordmid"><b>'+esc(nm)+'</b></span><span class="ordside"><span class="ordtime">'+esc(orderTime(o.created_at))+'</span>'+(unseen?'<span class="greendot">1</span>':'')+'</span></button>',"deleteOrder('"+o.id+"',false)")}).join('')+'</div>';attachSwipe(el);
  }catch(e){el.innerHTML='<p>Load nahi hua, dobara kholo.</p>'}}
 async function ownerLogin(){const email=document.getElementById('ownEmail').value.trim().toLowerCase(),pass=document.getElementById('ownPass').value;
  if(email!==OWNER_EMAIL){document.getElementById('ownErr').textContent='Ye owner wali email nahi hai. Customer login ke liye Chat mein login karein.';return}
@@ -1238,7 +1240,7 @@ async function renderReviews(pid){const box=document.getElementById('reviewsBox'
   +'<div class="revstars" role="radiogroup" aria-label="Rating">'+[1,2,3,4,5].map(i=>'<button type="button" class="'+(i<=revDraftStars?'on':'')+'" aria-label="'+i+' star" onclick="setRevStars('+i+','+pid+')">★</button>').join('')+'</div>'
   +'<textarea id="revText" rows="3" maxlength="1000" placeholder="Apna tajurba likhein…">'+esc(mine?(mine.payload.text||mine.message||''):'')+'</textarea>'
   +'<div id="revErr"></div><button class="buy" style="width:auto;padding:11px 26px;margin-top:10px" onclick="submitReview('+pid+')">'+(mine?'Review update karo':'Review bhejo')+'</button></div>'}
- const items=sm.list.length?sm.list.map(r=>{const pl=r.payload||{};const name=pl.profile_name||r.customer_name||'Customer';const un=String(pl.username||'').replace(/^@/,'');const dp=pl.dp||'';
+ const items=sm.list.length?sm.list.map(r=>{const pl=r.payload||{};const name=displayName(r);const un=String(pl.username||'').replace(/^@/,'');const dp=pl.dp||pl.dp_url||'';
   const own=authEmail()&&pl.email===authEmail();
   return '<div class="revitem">'+(dp?'<img class="revava" src="'+esc(dp)+'" alt="DP">':'<span class="revava">'+esc(name.slice(0,1).toUpperCase())+'</span>')
   +'<div style="flex:1;min-width:0"><b>'+esc(name)+'</b>'+(un?' <span class="revmeta">@'+esc(un)+'</span>':'')+'<div class="revmeta">'+starsHTML(pl.rating)+' · '+esc(revDate(r.created_at))+'</div>'
