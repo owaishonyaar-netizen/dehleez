@@ -1175,7 +1175,7 @@ async function openOwnerChat(i){const s=ownerSessions[i];if(!s)return;tickInfo={
  +'<button type="button" class="wa-icon" id="ownMic" onclick="toggleVoice(\'owner\')">🎤</button><input type="text" id="ownInput" placeholder="Jawab likhein…"><button class="wa-send">Bhejo</button></form>'
  +'<p id="ownNote" style="padding:0 14px 10px;font-size:12px;color:var(--dim);margin:0"></p></section>'
  +'<div class="ownoverlay" id="ownOverlay" onclick="toggleOwnHistory(false)"></div><aside class="ownside" id="ownSide"><div class="sidebrand">Dehleez</div><div class="wa-recents">Recents</div>'
- +ownerSessions.map((x,j)=>'<button class="recentrow'+(x===s?' on':'')+'" onclick="toggleOwnHistory(false);openOwnerChat('+j+')">'+esc(x.name)+'<span style="display:block;font-size:13px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(x.last.kind==='voice'?'🎤 Voice message':x.last.kind==='photo'?'📷 Photo':(x.last.message||''))+'</span></button>').join('')
+ +ownerSessions.map((x,j)=>{const asc=x.rows.slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));const fm=asc.find(r=>r.sender==='customer'&&r.kind==='text'&&r.message);const title=fm?chatTitle(fm.message):(asc.some(r=>r.kind==='voice')?'🎤 Voice message':'Nayi chat');return '<button class="recentrow'+(x===s?' on':'')+'" onclick="toggleOwnHistory(false);openOwnerChat('+j+')">'+esc(title)+'</button>'}).join('')
  +'</aside>';
  const box=document.getElementById('ownMsgs');
  const load=async()=>{try{const idq=(s.ids&&s.ids.length>1)?'session_id=in.('+s.ids.map(x=>'"'+x+'"').join(',')+')':'session_id=eq.'+encodeURIComponent(s.id);const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?select=*&'+idq+'&order=created_at.asc&limit=500',{headers:sbH(tok)});const rows=await r.json();
