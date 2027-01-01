@@ -475,6 +475,19 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 .loginbox h3{margin:0 0 6px;font-size:22px}.loginbox p{color:var(--dim);margin:0 0 14px}
 .loginbox .fi{margin:6px 0}.loginbox .rowbtns{display:flex;gap:8px;margin-top:12px}.loginbox .rowbtns button{flex:1}
 #ownerBtn{background:var(--green);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800}
+#authBtn{background:#07332a;color:#fff;border-radius:999px;padding:9px 18px;font-weight:800;white-space:nowrap}
+#authBtn:hover{background:var(--green)}
+#authName{font-size:13px;font-weight:700;color:#07332a;max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oauthbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:12px 16px;margin:8px 0;border-radius:999px;font-weight:800;font-size:15px;border:1.5px solid #dadce0;background:#fff;color:#1f1f1f}
+.oauthbtn:hover{background:#f7f7f7}
+.oauthbtn.fb{background:#1877f2;border-color:#1877f2;color:#fff}
+.oauthbtn.fb:hover{background:#1663cc}
+.oauthbtn .gmark{font-weight:900;font-size:17px;color:#4285f4}
+.oauthbtn .fmark{font-weight:900;font-size:17px}
+.ordiv{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px;margin:14px 0 6px}
+.ordiv:before,.ordiv:after{content:'';flex:1;border-top:1px solid var(--border)}
+.wa-auth .oauthbtn{width:auto;padding:8px 14px;margin:4px 4px 4px 0;font-size:14px;display:inline-flex}
+@media(max-width:900px){.hbtns #authBtn,.hbtns #ownerBtn{display:inline-block!important;padding:8px 13px;font-size:13.5px}#authName{display:none}.logo{font-size:22px}.logo img{width:42px;height:42px}.chatbtn{padding:8px 13px}}
 </style>
 <link rel="preconnect" href="https://img3.pixhost.to" crossorigin><link rel="dns-prefetch" href="https://img3.pixhost.to"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="logo.png"><meta property="og:title" content="Dehleez — Cash on Delivery Pakistan"><meta property="og:description" content="Samaan dehleez tak, paisa dehleez par. Cash on Delivery all over Pakistan."><meta property="og:image" content="https://dehleez.cc.cd/logo.png"><meta property="og:url" content="https://dehleez.cc.cd/"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dehleez","url":"https://dehleez.cc.cd/","logo":"https://dehleez.cc.cd/logo.png","sameAs":["https://www.facebook.com/dehleezpk1","https://www.instagram.com/dehleezpk1/","https://www.pinterest.com/crazyProducts6/"]}</script></head>
 <body><div id="welcome"><h1 id="welcomeTitle" style="visibility:hidden"><span class="wthin">Welcome to</span><span class="wbold">DEHLEEZ</span></h1></div>
@@ -492,7 +505,7 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
     </div>
     <div class="hbtns">
       <a class="plain" href="#/checkout">Checkout</a>
-      <button class="plain" id="ownerBtn" style="display:none" onclick="location.hash='#/owner'">Owner Panel</button><button class="plain" id="authBtn" onclick="headerAuth()">Login</button>
+      <span id="authName" style="display:none"></span><button class="plain" id="ownerBtn" style="display:none" onclick="location.hash='#/owner'">Owner Panel</button><button class="plain" id="authBtn" onclick="headerAuth()">Login / Sign in</button>
       <button class="chatbtn" onclick="location.hash='#/chat'">Chat</button>
     </div>
   </div>
@@ -691,12 +704,16 @@ let pendingAfterLogin='';
 function requireLogin(msg,afterHash){pendingAfterLogin=afterHash||'';
  closeLoginPrompt();
  const m=document.createElement('div');m.className='loginmodal';m.id='loginModal';
- m.innerHTML='<div class="loginbox"><h3>Email se login karein</h3><p>'+esc(msg||'Aage badhne se pehle email se login karein.')+'</p>'
+ m.innerHTML='<div class="loginbox"><h3>Login / Sign in</h3><p>'+esc(msg||'Aage badhne se pehle login karein.')+'</p>'
+ +oauthBtnsHTML()+'<div class="ordiv">ya email se</div>'
  +'<input id="lmEmail" class="fi" type="email" placeholder="Email"><input id="lmPass" class="fi" type="password" placeholder="Password">'
  +'<p id="lmMsg" style="color:#c0392b;margin:6px 0 0"></p>'
  +'<div class="rowbtns"><button class="buy" onclick="modalLogin()">Login</button><button class="buy" style="background:#fff;color:var(--green);border:2px solid var(--green)" onclick="modalSignup()">Signup</button></div>'
  +'<button class="plain" style="margin-top:12px;width:100%" onclick="closeLoginPrompt()">Band karo</button></div>';
  document.body.appendChild(m);const e=document.getElementById('lmEmail');if(e)e.focus()}
+function oauthBtnsHTML(){return '<button class="oauthbtn" onclick="oauthLogin(\'google\')"><span class="gmark">G</span> Continue with Google</button><button class="oauthbtn fb" onclick="oauthLogin(\'facebook\')"><span class="fmark">f</span> Continue with Facebook</button>'}
+function oauthLogin(provider){try{if(pendingAfterLogin)sessionStorage.setItem('dehleez_after_login',pendingAfterLogin)}catch(_){}
+ location.href=CFG.supabaseUrl+'/auth/v1/authorize?provider='+provider+'&redirect_to='+encodeURIComponent('https://dehleez.cc.cd/')}
 function closeLoginPrompt(){const m=document.getElementById('loginModal');if(m)m.remove()}
 async function modalAuth(signup){const email=document.getElementById('lmEmail').value.trim().toLowerCase(),pass=document.getElementById('lmPass').value,msg=document.getElementById('lmMsg');
  if(!email||!pass){msg.textContent='Email aur password likhein.';return}
@@ -725,7 +742,7 @@ function owner(tab){setChatFull(false);tab=tab||'orders';catsHTML('');const back
 
 async function ownerLive(tab){const el=document.getElementById('ownerLive');if(!el)return;await ensureAuth();let tok=isOwner()?authToken():'';
  if(isLoggedIn()&&!isOwner()){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Ye Owner Panel hai.</b></p><p style="color:var(--dim)">Aap customer account ('+esc(authEmail())+') se login hain. Owner wali email se login karein, ya customer ke tor par chat aur orders dekhein.</p><button class="buy" style="width:auto;padding:10px 20px;margin:6px" onclick="location.hash=\'#/chat\'">Chat</button><button class="buy" style="width:auto;padding:10px 20px;margin:6px" onclick="location.hash=\'#/myorders\'">Mere Orders</button><button class="buy" style="width:auto;padding:10px 20px;margin:6px;background:#c0392b" onclick="custSignOut();owner()">Sign out</button></div>';return}
- if(!tok){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Owner login</b></p><p style="color:var(--dim)">Sirf owner orders aur chats dekh sakta hai.</p><input id="ownEmail" class="fi" placeholder="Email" style="margin:8px 0"><input id="ownPass" type="password" class="fi" placeholder="Password" style="margin:8px 0"><button class="buy" onclick="ownerLogin()">Login</button><p id="ownErr" style="color:#c00"></p></div>';return}
+ if(!tok){el.innerHTML='<div class="notice" style="padding:24px"><p><b>Owner login</b></p><p style="color:var(--dim)">Sirf owner orders aur chats dekh sakta hai.</p>'+oauthBtnsHTML()+'<div class="ordiv">ya email se</div><input id="ownEmail" class="fi" placeholder="Email" style="margin:8px 0"><input id="ownPass" type="password" class="fi" placeholder="Password" style="margin:8px 0"><button class="buy" onclick="ownerLogin()">Login</button><p id="ownErr" style="color:#c00"></p></div>';return}
  if(tab==='chats'){ownerChatsLive(el,tok);return}
  const table='orders';
  try{const r=await authFetch(CFG.supabaseUrl+'/rest/v1/'+table+'?select=*&order=created_at.desc&limit=100');
@@ -739,8 +756,24 @@ async function ownerLogin(){const email=document.getElementById('ownEmail').valu
  const r=await fetch(CFG.supabaseUrl+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
  const d=await r.json().catch(()=>({}));if(d.access_token){saveSession(d,email);owner()}else document.getElementById('ownErr').textContent='Email ya password galat hai.'}
 
-async function handleAuthLink(){const h=location.hash;if(!h.includes('access_token='))return;const q=new URLSearchParams(h.slice(h.indexOf('#')+1));const tok=q.get('access_token');if(!tok)return;
- app.innerHTML='<h2 class="sec">Owner password banao</h2><div class="notice" style="padding:24px"><input id="newPass" type="password" class="fi" placeholder="Naya password"><button class="buy" style="margin-top:10px" onclick="setOwnerPass(\''+tok+'\')">Password set karo</button><p id="passErr" style="color:#c00"></p></div>'}
+async function handleAuthLink(){const h=location.hash;const q=new URLSearchParams(h.slice(h.indexOf('#')+1));
+ const err=q.get('error_description')||q.get('error');
+ if(err){history.replaceState(null,'',location.pathname);route();requireLogin('Google/Facebook login abhi mukammal nahi hua ('+err+'). Email se login karein, ya dobara try karein.','');return}
+ const tok=q.get('access_token');if(!tok)return;
+ const type=q.get('type')||'';
+ if(type==='recovery'||type==='invite'){app.innerHTML='<h2 class="sec">Owner password banao</h2><div class="notice" style="padding:24px"><input id="newPass" type="password" class="fi" placeholder="Naya password"><button class="buy" style="margin-top:10px" onclick="setOwnerPass(\''+tok+'\')">Password set karo</button><p id="passErr" style="color:#c00"></p></div>';return}
+ /* Google/Facebook OAuth ya email confirm se wapas: session save karo */
+ try{const r=await fetch(CFG.supabaseUrl+'/auth/v1/user',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+tok}});
+  const u=await r.json().catch(()=>({}));
+  if(u&&u.email){saveSession({access_token:tok,refresh_token:q.get('refresh_token')||'',expires_in:+q.get('expires_in')||3600,user:u},u.email);
+   try{pendingAfterLogin=sessionStorage.getItem('dehleez_after_login')||'';sessionStorage.removeItem('dehleez_after_login')}catch(_){}
+   history.replaceState(null,'',location.pathname);
+   if(isOwner()){location.hash='#/owner';owner()}
+   else if(pendingAfterLogin){const t=pendingAfterLogin;pendingAfterLogin='';location.hash=t;route()}
+   else{location.hash='#/';route()}
+   updateAuthBtn();return}
+ }catch(_){}
+ history.replaceState(null,'',location.pathname);route();requireLogin('Login mukammal nahi hua. Email se login karein, ya dobara try karein.','')}
 async function setOwnerPass(tok){const pass=document.getElementById('newPass').value;const r=await fetch(CFG.supabaseUrl+'/auth/v1/user',{method:'PUT',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+tok,'Content-Type':'application/json'},body:JSON.stringify({password:pass})});
  if(r.ok){const q=new URLSearchParams(location.hash.slice(location.hash.indexOf('#')+1));saveSession({access_token:tok,refresh_token:q.get('refresh_token')||'',expires_in:+q.get('expires_in')||3600},OWNER_EMAIL);location.hash='#/owner';owner()}else document.getElementById('passErr').textContent='Password set nahi hua, lamba password rakho.'}
 
@@ -829,8 +862,8 @@ function chatPage(seed){setChatFull(true);catsHTML('');seenMsgKeys=new Set();
 function renderAuth(){const el=document.getElementById('waAuth');const email=custEmail();updateAuthBtn();
  if(!el)return;
  if(email){el.innerHTML='<span>Login: <b>'+esc(email)+'</b></span>'+(isOwner()?'<button onclick="location.hash=\'#/owner\'">Owner Panel</button>':'<button onclick="location.hash=\'#/myorders\'">Mere Orders</button>')+'<button onclick="custSignOut()">Sign out</button><span style="color:var(--dim)">History aap ke account se judi hai.</span>';return}
- el.innerHTML='<b>Login / Signup</b><input id="cuEmail" type="email" placeholder="Email"><input id="cuPass" type="password" placeholder="Password"><button onclick="custLogin()">Login</button><button onclick="custSignup()">Signup</button><span id="cuMsg" style="color:var(--dim)"></span>'}
-function updateAuthBtn(){const b=document.getElementById('authBtn');if(b)b.textContent=isLoggedIn()?'Sign out':'Login';const o=document.getElementById('ownerBtn');if(o)o.style.display=isOwner()?'':'none'}
+ el.innerHTML='<b>Login / Signup</b> '+oauthBtnsHTML()+'<input id="cuEmail" type="email" placeholder="Email"><input id="cuPass" type="password" placeholder="Password"><button onclick="custLogin()">Login</button><button onclick="custSignup()">Signup</button><span id="cuMsg" style="color:var(--dim)"></span>'}
+function updateAuthBtn(){const b=document.getElementById('authBtn');const em=authEmail();if(b)b.textContent=isLoggedIn()?'Sign out':'Login / Sign in';const n=document.getElementById('authName');if(n){n.textContent=em?('Assalamualaikum, '+em.split('@')[0]):'';n.style.display=em?'':'none'}const o=document.getElementById('ownerBtn');if(o)o.style.display=isOwner()?'':'none'}
 async function custSignup(){const email=document.getElementById('cuEmail').value.trim(),pass=document.getElementById('cuPass').value;const m=document.getElementById('cuMsg');
  const r=await fetch(CFG.supabaseUrl+'/auth/v1/signup',{method:'POST',headers:sbH(),body:JSON.stringify({email,password:pass})});const d=await r.json().catch(()=>({}));
  if(d.access_token){saveSession(d,email);afterLogin()}
@@ -950,7 +983,7 @@ function orderDetailPage(id){catsHTML('');app.innerHTML='<div id="orderDetail"><
 async function setOrderStatus2(id,status){const tok=authToken();
  await fetch(CFG.supabaseUrl+'/rest/v1/orders?id=eq.'+id,{method:'PATCH',headers:Object.assign(sbH(tok),{Prefer:'return=minimal'}),body:JSON.stringify({status})});orderDetailPage(id)}
 
-function route(){document.body.classList.remove('clean-page');if(location.hash.includes('access_token=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
+function route(){document.body.classList.remove('clean-page');if(location.hash.includes('access_token=')||location.hash.includes('error=')){setChatFull(false);handleAuthLink();return}clearInterval(heroTimer);clearInterval(chatPoll);clearInterval(ownerChatPoll);clearInterval(orderPoll);updateAuthBtn();const parts=(location.hash||'#/').replace('#/','').split('/').map(decodeURIComponent);if(parts[0]==='chat')setChatFull(true);else{setChatFull(false);prevRoute=location.hash||'#/'}
   if(parts[0]==='cat')category(parts[1]);else if(parts[0]==='product')product(parts[1]);else if(parts[0]==='search')searchPage(parts[1]||'');else if(parts[0]==='checkout')checkout(parts[1],parts[2]);else if(parts[0]==='chat'){const seed=sessionStorage.getItem('dehleez_chat_seed');sessionStorage.removeItem('dehleez_chat_seed');chatPage(seed||'')}else if(parts[0]==='myorders'){document.body.classList.add('clean-page');myOrdersPage()}else if(parts[0]==='order'){document.body.classList.add('clean-page');orderDetailPage(parts[1])}else if(parts[0]==='owner')owner(parts[1]);else if(parts[0]==='page')infoPage(parts[1]);else home();app.classList.remove('pagein');void app.offsetWidth;app.classList.add('pagein')}
 addEventListener('hashchange',route);updateAuthBtn();ensureAuth().then(()=>{updateAuthBtn();if(location.hash.startsWith('#/owner'))route()});route();scanLazy();(window.requestIdleCallback?requestIdleCallback(()=>loadCustom(),{timeout:2500}):setTimeout(loadCustom,1500));(()=>{const t=document.getElementById('welcomeTitle');if(t){let d=0;t.querySelectorAll('.wthin').forEach(part=>{const txt=part.textContent;part.textContent='';[...txt].forEach(ch=>{const sp=document.createElement('span');sp.textContent=ch===' '?' ':ch;sp.style.animationDelay=(d+=0.12)+'s';part.appendChild(sp)})});const show=()=>{t.style.visibility='visible';const w=document.getElementById('welcome');if(w)w.classList.add('go');setTimeout(()=>{const w2=document.getElementById('welcome');if(w2)w2.classList.add('hide');setTimeout(()=>w2&&w2.remove(),800)},3300)};if(document.fonts&&document.fonts.load){Promise.race([document.fonts.load('64px "Great Vibes"'),new Promise(r=>setTimeout(r,700))]).then(show)}else show()}})();
 // Search suggestions
