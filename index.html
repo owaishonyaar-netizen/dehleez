@@ -1375,7 +1375,7 @@ function walletBalance(rows,email){let bal=0;
  (rows||[]).forEach(d=>{const p=d.payload||{};if(p.email!==email)return;
   if(d.kind==='design'&&p.status==='approved')bal+=50;
   if(d.kind==='wallet'&&p.type==='deposit'&&p.status==='approved')bal+=+p.amount||0;
-  if(d.kind==='wallet'&&p.type==='withdraw'&&p.status==='paid')bal-=+p.amount||0});
+  if(d.kind==='wallet'&&p.type==='withdraw'&&(p.status==='paid'||p.status==='pending'))bal-=+p.amount||0});
  return bal}
 function profTab(t){const o=document.getElementById('tikOrders'),w=document.getElementById('walletBox'),
  to=document.getElementById('tabOrders'),tm=document.getElementById('tabMoney');if(!o||!w)return;
