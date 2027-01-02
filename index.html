@@ -927,7 +927,7 @@ function toggleOwnHistory(open){const d=document.getElementById('ownSide'),o=doc
 function closeOwnerChat(){document.body.classList.remove('ownchat');const w=document.getElementById('ownFullWrap');if(w)w.remove();clearInterval(ownerChatPoll);owner(currentOwnerSession&&currentOwnerSession.mode==='ai'?'aichats':'chats')}
 function owner(tab){document.body.classList.remove('ownchat');const _w=document.getElementById('ownFullWrap');if(_w)_w.remove();setChatFull(false);tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;let local=[];try{local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]')}catch(_){}
   let body='';
-  if(tab==='products')body='<div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>Naya product add karo</b><input id="npName" class="fi" placeholder="Product naam" style="margin:6px 0"><input id="npPrice" class="fi" placeholder="Qeemat Rs" style="margin:6px 0"><select id="npCat" class="fi" style="margin:6px 0"><option>Kitchen</option><option>Home</option><option>Electronics</option><option>Personal Care</option></select><input id="npPhoto" class="fi" placeholder="Photo link (URL)" style="margin:6px 0"><button class="buy" onclick="addProduct()">Product add karo</button><p id="npMsg"></p></div><p>'+P.length+' products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>'+P.slice(0,100).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.cat)+'</td><td>'+rs(p.price)+'</td><td>'+p.photos.length+'</td></tr>').join('')+'</table><p class="hint">Pehle 100 dikhaye hain.</p>';
+  if(tab==='products')body='<div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>AI ki key (Google Gemini muft)</b><p class="hint">aistudio.google.com/apikey se key bana kar yahan paste karo, AI tez ho jayega.</p><input id="aiKeyIn" class="fi" placeholder="AIza... key yahan paste karo" style="margin:6px 0"><button class="buy" onclick="saveAiKey()">AI key save karo</button><p id="aiKeyMsg"></p></div><div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>Naya product add karo</b><input id="npName" class="fi" placeholder="Product naam" style="margin:6px 0"><input id="npPrice" class="fi" placeholder="Qeemat Rs" style="margin:6px 0"><select id="npCat" class="fi" style="margin:6px 0"><option>Kitchen</option><option>Home</option><option>Electronics</option><option>Personal Care</option></select><input id="npPhoto" class="fi" placeholder="Photo link (URL)" style="margin:6px 0"><button class="buy" onclick="addProduct()">Product add karo</button><p id="npMsg"></p></div><p>'+P.length+' products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>'+P.slice(0,100).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.cat)+'</td><td>'+rs(p.price)+'</td><td>'+p.photos.length+'</td></tr>').join('')+'</table><p class="hint">Pehle 100 dikhaye hain.</p>';
   else if(tab==='chats'||tab==='aichats')body='<div id="ownerLive"><p>Chats load ho rahi hain…</p></div>';
   else body='<div id="ownerLive"><p>Orders load ho rahe hain…</p></div>';
   setTimeout(()=>ownerLive(tab),50);
@@ -1065,8 +1065,22 @@ function botAnswer(v){const q=v.toLowerCase();
  return{text:'Ye cheez mujhe list mein nahi mili. Doosra naam likh kar dekhein, ya oopar Website Owner wala button daba kar owner se baat karein.'}}
 
 let aiHist=[];
+let _aiKey='';
+async function loadAiKey(){if(_aiKey)return _aiKey;try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=eq.__ai_key__&select=message&order=created_at.desc&limit=1',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});const rows=await r.json();if(rows&&rows[0])_aiKey=rows[0].message||''}catch(_){}return _aiKey}
+async function saveAiKey(){const k=document.getElementById('aiKeyIn').value.trim();const m=document.getElementById('aiKeyMsg');if(!k){m.textContent='Pehle key paste karo.';return}
+ const tok=sbToken();if(!tok){m.textContent='Pehle owner login karo.';return}
+ const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({session_id:'__ai_key__',mode:'ai',kind:'aikey',sender:'owner',customer_name:'Owner',message:k,payload:{}})});
+ if(r.ok){_aiKey=k;m.textContent='✅ AI key save ho gayi. Ab AI chat mein test karo.'}else m.textContent='Save nahi hui, dobara try karo.'}
 async function aiText(v,onWait){
  const sys='Tum Dehleez ke AI dost ho, bilkul asal AI ki tarah. User ki zaban mein jawab do, Roman Urdu ho to Roman Urdu mein, dostana andaaz mein. Har sawal ka jawab do: duniya ki maloomat, kahani, mashwara, parhai, sehat ki aam maloomat. Sehat mein shadeed alamat hon to doctor ke paas jane ko kaho. Dehleez Pakistan ki online dukaan hai: Cash on Delivery, koi advance nahi, delivery 3-5 din, qeemat mein delivery shamil. Product ki pakki qeemat na pata ho to website par dekhne ko kaho, jhooti qeemat ya guarantee kabhi na do.';
+ const key=await loadAiKey();
+ if(key){
+  const contents=aiHist.slice(-10).map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.content}]})).concat([{role:'user',parts:[{text:v}]}]);
+  for(const model of ['gemini-2.5-flash-lite','gemini-2.0-flash']){
+   try{const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents})});
+   if(r.ok){const j=await r.json();const t=j&&j.candidates&&j.candidates[0]&&j.candidates[0].content&&j.candidates[0].content.parts&&j.candidates[0].content.parts.map(p=>p.text||'').join('').trim();if(t)return t}}catch(_){}
+  }
+ }
  const hist=aiHist.slice(-6).map(m=>(m.role==='user'?'User: ':'AI: ')+m.content).join('\n');
  const prompt=sys+'\n'+hist+'\nUser: '+v+'\nAI:';
  for(let attempt=0;attempt<3;attempt++){
