@@ -1278,7 +1278,7 @@ async function profilePage(){catsHTML('');if(isOwner()){loadOwnerProfile();showO
  +(pf.bio?'<p class="bio">'+esc(pf.bio)+'</p>':'')
  +'<button class="editbtn" onclick="openProfile(true)">Edit Profile</button>'
  +'<div class="tikstats"><div><b id="tikOrdCount">–</b><span>Orders</span></div><div><b id="tikPendCount">–</b><span>Pending</span></div><div><b id="tikConfCount">–</b><span>Confirm</span></div></div>'
- +'<div id="walletBox"><p>Balance load ho raha hai…</p></div><div class="tiktabs"><span>🛍 Mere Orders</span></div><div id="tikOrders"><p>Load ho raha hai…</p></div>'
+ +'<div class="tiktabs" style="display:flex;gap:0"><button id="tabOrders" onclick="profTab(\'orders\')" style="flex:1;padding:12px;border:0;background:none;font-weight:900;font-size:16px;border-bottom:3px solid #111;cursor:pointer">🛍 Mere Orders</button><button id="tabMoney" onclick="profTab(\'money\')" style="flex:1;padding:12px;border:0;background:none;font-weight:700;font-size:16px;color:#888;border-bottom:3px solid transparent;cursor:pointer">💰 Money</button></div><div id="tikOrders"><p>Load ho raha hai…</p></div><div id="walletBox" style="display:none"><p>Balance load ho raha hai…</p></div>'
  +'<p style="color:var(--dim);font-size:13px;margin-top:16px">Pending = order raste mein / confirm hona baqi · Cancel = cancel ho gaya · Confirm = pohanch gaya</p></div>';
  const load=async()=>{const el=document.getElementById('tikOrders');if(!el)return;const rows=await fetchMyOrders();el.innerHTML=orderTiles(rows);
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
@@ -1377,6 +1377,12 @@ function walletBalance(rows,email){let bal=0;
   if(d.kind==='wallet'&&p.type==='deposit'&&p.status==='approved')bal+=+p.amount||0;
   if(d.kind==='wallet'&&p.type==='withdraw'&&p.status==='paid')bal-=+p.amount||0});
  return bal}
+function profTab(t){const o=document.getElementById('tikOrders'),w=document.getElementById('walletBox'),
+ to=document.getElementById('tabOrders'),tm=document.getElementById('tabMoney');if(!o||!w)return;
+ const money=t==='money';o.style.display=money?'none':'';w.style.display=money?'':'none';
+ to.style.borderBottom=money?'3px solid transparent':'3px solid #111';to.style.color=money?'#888':'#111';
+ tm.style.borderBottom=money?'3px solid #111':'3px solid transparent';tm.style.color=money?'#111':'#888';
+ if(money)walletSection()}
 async function walletSection(){const el=document.getElementById('walletBox');if(!el)return;
  const rows=await walletRows();const bal=walletBalance(rows,authEmail());
  const mine=rows.filter(d=>d.kind==='wallet'&&d.payload&&d.payload.email===authEmail());
