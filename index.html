@@ -1392,7 +1392,7 @@ function walletForm(type){const el=document.getElementById('walletFormBox');if(!
  +'<b>'+(type==='deposit'?'Deposit karo':'Withdraw karo')+'</b>'
  +(type==='deposit'?'<p style="line-height:1.6">Paisa Dehleez ke JazzCash number <b>0306-4875203</b> par bhejo, phir yahan raqam likh kar darkhwast do. Owner check karke balance mein daal dega.</p>':'<p style="line-height:1.6">Apna account number do, owner paisa bhej kar yahan "bhej diya" kar dega.</p>')
  +'<select id="wMethod" class="fi" style="margin:6px 0"><option>JazzCash</option><option>EasyPaisa</option><option>SadaPay</option><option>NayaPay</option><option>Bank</option></select>'
- +'<input id="wAmount" class="fi" type="number" placeholder="Raqam Rs (maslan 500)" style="margin:6px 0">'
+ +'<input id="wAmount" class="fi" type="number" placeholder="Raqam Rs (withdraw kam az kam 100)" style="margin:6px 0">'
  +'<input id="wAccount" class="fi" placeholder="'+(type==='deposit'?'Jis number se bheja woh number':'Apna account / mobile number')+'" style="margin:6px 0">'
  +'<input id="wTitle" class="fi" placeholder="Account par naam" style="margin:6px 0">'
  +'<button class="buy" style="margin-top:8px" onclick="walletSubmit(\''+type+'\')">'+(type==='deposit'?'Deposit ki darkhwast do':'Withdraw ki darkhwast do')+'</button>'
@@ -1400,6 +1400,7 @@ function walletForm(type){const el=document.getElementById('walletFormBox');if(!
 async function walletSubmit(type){const m=document.getElementById('wMsg');
  const amount=+document.getElementById('wAmount').value,method=document.getElementById('wMethod').value,
  account=document.getElementById('wAccount').value.trim(),title=document.getElementById('wTitle').value.trim();
+ if(type==='withdraw'&&amount<100){m.textContent='Withdraw kam az kam Rs 100 ka hoga.';return}
  if(!amount||amount<50){m.textContent='Raqam kam az kam Rs 50 likho.';return}
  if(!account){m.textContent='Account number likho.';return}
  if(type==='withdraw'){const rows=await walletRows();const bal=walletBalance(rows,authEmail());
@@ -1409,9 +1410,26 @@ async function walletSubmit(type){const m=document.getElementById('wMsg');
   body:JSON.stringify({session_id:'__wallet__',mode:'ai',kind:'wallet',sender:'customer',customer_name:custName(),message:type+' Rs '+amount,media_url:'',payload:{email:authEmail(),name:custName(),type,amount,method,account,title,status:'pending'}})});
  if(r.ok){m.textContent='✅ Darkhwast mil gayi. Owner check karke kar dega.';setTimeout(walletSection,800)}
  else m.textContent='Darkhwast nahi gayi, dobara try karo.'}
+function fundAvailable(rows){let fund=0;(rows||[]).forEach(d=>{const p=d.payload||{};
+ if(d.kind==='wallet'&&p.type==='fund'&&p.status==='approved')fund+=+p.amount||0;
+ if(d.kind==='design'&&p.status==='approved')fund-=50});return fund}
+async function ownerAddFund(){const amount=+document.getElementById('fundAmount').value;const method=document.getElementById('fundMethod').value;
+ if(!amount||amount<50){alert('Fund mein kam az kam Rs 50 likho.');return}
+ const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken(),'Content-Type':'application/json',Prefer:'return=minimal'},
+  body:JSON.stringify({session_id:'__wallet__',mode:'ai',kind:'wallet',sender:'owner',customer_name:'Owner',message:'fund Rs '+amount,media_url:'',payload:{email:authEmail(),name:'Owner',type:'fund',amount,method,status:'approved'}})});
+ if(r.ok)ownerWallet();else alert('Fund save nahi hua.')}
 async function ownerWallet(){const el=document.getElementById('ownerLive');if(!el)return;
- const rows=await walletRows();const w=rows.filter(d=>d.kind==='wallet');
- el.innerHTML='<h3>Deposit / Withdraw darkhwastein ('+w.length+')</h3>'
+ const rows=await walletRows();const w=rows.filter(d=>d.kind==='wallet'&&d.payload&&d.payload.type!=='fund');
+ const fund=fundAvailable(rows);
+ const paidOut=w.filter(d=>d.payload.type==='withdraw'&&d.payload.status==='paid').reduce((a,d)=>a+(+d.payload.amount||0),0);
+ el.innerHTML='<div style="background:linear-gradient(135deg,#063d2a,#0b7a4b);color:#fff;border-radius:18px;padding:20px;margin-bottom:16px">'
+ +'<div style="opacity:.85">Mera Fund (design approve karne ke liye)</div><div style="font-size:36px;font-weight:900">Rs '+fund.toLocaleString()+'</div>'
+ +'<div style="opacity:.9">Ab tak withdraw mein diye: Rs '+paidOut.toLocaleString()+'</div>'
+ +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><input id="fundAmount" class="fi" type="number" placeholder="Fund mein raqam Rs" style="max-width:200px">'
+ +'<select id="fundMethod" class="fi" style="max-width:170px"><option>JazzCash</option><option>EasyPaisa</option><option>SadaPay</option><option>NayaPay</option><option>Bank</option></select>'
+ +'<button class="buy" style="width:auto;padding:11px 20px;background:#f5c542;color:#111" onclick="ownerAddFund()">⬇ Fund mein paisa daalo</button></div>'
+ +'<p style="opacity:.9;line-height:1.6">Pehle apne JazzCash/EasyPaisa mein paisa rakho, phir yahan fund mein daalo. Design approve karne par Rs 50 is fund se banday ke balance mein jayega. Fund khatam ho to design approve nahi hoga.</p></div>'
+ +'<h3>Deposit / Withdraw darkhwastein ('+w.length+')</h3>'
  +w.map(d=>{const p=d.payload||{};return '<div style="display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:10px"><span style="flex:1;min-width:200px"><b>'+(p.type==='deposit'?'⬇ Deposit':'⬆ Withdraw')+' Rs '+(+p.amount||0).toLocaleString()+'</b> · '+esc(p.method||'')+'<br>'+esc(p.name||'')+' · '+esc(p.account||'')+' · '+esc(p.title||'')+'<br><small>'+new Date(d.created_at).toLocaleString()+' · '+(p.status==='approved'?'✅ Balance mein daal diya':p.status==='paid'?'✅ Paisa bhej diya':p.status==='rejected'?'❌ Reject':'⏳ Pending')+'</small></span>'
  +(p.status==='pending'?'<button class="buy" style="width:auto;padding:10px 16px" onclick="walletApprove(\''+d.id+'\',\''+(p.type==='deposit'?'approved':'paid')+'\')">'+(p.type==='deposit'?'Paisa aa gaya — balance do':'Paisa bhej diya')+'</button><button class="chipbtn" onclick="walletApprove(\''+d.id+'\',\'rejected\')">Reject</button>':'')+'</div>'}).join('')||'<p>Abhi koi darkhwast nahi.</p>'}
 async function walletApprove(id,status){const r0=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id+'&select=payload',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken()}});
@@ -1515,7 +1533,7 @@ async function ownerDesigns(){const el=document.getElementById('ownerLive');if(!
  el.innerHTML='<h3>Logon ke designs ('+(rows||[]).length+')</h3><p class="hint">Approve karne par designer ko Rs 50 balance milega.</p>'+
   (rows||[]).map(d=>'<div style="display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap"><img src="'+esc(d.media_url)+'" style="width:90px;height:108px;object-fit:cover;border-radius:10px;border:1px solid #ddd"><span style="flex:1;min-width:160px"><b>'+esc(d.message)+'</b><br>'+esc((d.payload&&d.payload.name)||d.customer_name||'')+' · '+esc((d.payload&&d.payload.type)||'')+'<br><small>'+(d.payload.status==='approved'?'✅ Approved (Rs 50)':d.payload.status==='rejected'?'❌ Rejected':'⏳ Pending')+'</small></span>'+
   (d.payload.status==='pending'?'<button class="buy" style="width:auto;padding:10px 16px" onclick="dzApprove(\''+d.id+'\',\'approved\')">Approve — Rs 50 do</button><button class="chipbtn" onclick="dzApprove(\''+d.id+'\',\'rejected\')">Reject</button>':'')+'</div>').join('')||'<p>Abhi koi design nahi aaya.</p>'}
-async function dzApprove(id,status){const r0=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id+'&select=payload',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken()}});
+async function dzApprove(id,status){if(status==='approved'){const rows=await walletRows();if(fundAvailable(rows)<50){alert('Fund mein paisa kam hai. Pehle Owner Panel ke Wallet tab mein fund mein paisa daalo, phir design approve karo.');return}}const r0=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id+'&select=payload',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken()}});
  const rows=await r0.json();const p=(rows[0]&&rows[0].payload)||{};p.status=status;
  await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id,{method:'PATCH',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({payload:p})});
  ownerDesigns()}
