@@ -1068,9 +1068,9 @@ let aiHist=[];
 let _aiKey='';
 async function loadAiKey(){if(_aiKey)return _aiKey;try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=eq.__ai_key__&select=message&order=created_at.desc&limit=1',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});const rows=await r.json();if(rows&&rows[0])_aiKey=rows[0].message||''}catch(_){}return _aiKey}
 async function saveAiKey(){const k=document.getElementById('aiKeyIn').value.trim();const m=document.getElementById('aiKeyMsg');if(!k){m.textContent='Pehle key paste karo.';return}
- const tok=sbToken();if(!tok){m.textContent='Pehle owner login karo.';return}
+ const tok=authToken();if(!tok){m.textContent='Pehle owner login karo.';return}
  const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({session_id:'__ai_key__',mode:'ai',kind:'aikey',sender:'owner',customer_name:'Owner',message:k,payload:{}})});
- if(r.ok){_aiKey=k;m.textContent='✅ AI key save ho gayi. Ab AI chat mein test karo.'}else m.textContent='Save nahi hui, dobara try karo.'}
+ if(r.ok){_aiKey=k;m.textContent='✅ AI key save ho gayi. Ab AI chat mein test karo.'}else{const e=await r.text().catch(()=> '');m.textContent='Save nahi hui ('+r.status+'). Dobara try karo.'}}
 async function aiText(v,onWait){
  const sys='Tum Dehleez ke AI dost ho, bilkul asal AI ki tarah. User ki zaban mein jawab do, Roman Urdu ho to Roman Urdu mein, dostana andaaz mein. Har sawal ka jawab do: duniya ki maloomat, kahani, mashwara, parhai, sehat ki aam maloomat. Sehat mein shadeed alamat hon to doctor ke paas jane ko kaho. Dehleez Pakistan ki online dukaan hai: Cash on Delivery, koi advance nahi, delivery 3-5 din, qeemat mein delivery shamil. Product ki pakki qeemat na pata ho to website par dekhne ko kaho, jhooti qeemat ya guarantee kabhi na do.';
  const key=await loadAiKey();
