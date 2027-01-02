@@ -647,7 +647,7 @@ delivery:['Delivery and Payment','Delivery is included in every price shown on t
 faqs:['FAQ\'s','How do I order? Tap Buy Now on any product and fill the order form, or message us on WhatsApp. Do I pay in advance? No, pay cash when your parcel arrives. Is delivery included? Yes, every price includes delivery.'],
 privacy:['Privacy Policy','Your name, mobile number and address are used only to deliver your order and confirm it with you. We do not sell your information to anyone.'],
 refund:['Refund and Return Policy','If your parcel arrives damaged or different from what you ordered, message us on WhatsApp 0306-4875203 within 3 days of delivery with a photo. We will replace the item or refund your money through JazzCash or EasyPaisa. Cash on Delivery orders can be refused at the door if the parcel is damaged.'],
-terms:['Terms and Conditions','Dehleez sells products in Pakistan with Cash on Delivery. Prices include delivery. Delivery takes 3 to 5 working days. Design rewards: approved designs earn Rs 50 balance. Withdrawals start from Rs 100 and are sent to JazzCash, EasyPaisa, SadaPay, NayaPay or bank account after owner approval.'],
+terms:['Terms and Conditions','Dehleez sells products in Pakistan with Cash on Delivery. Prices include delivery. Delivery takes 3 to 5 working days. Design rewards: approved designs earn Rs 1,000 balance. Withdrawals start from Rs 100 and are sent to JazzCash, EasyPaisa, SadaPay, NayaPay or bank account after owner approval.'],
 contact:['Contact Us','Dehleez, Pakistan. WhatsApp: 0306-4875203. Website: https://dehleez.cc.cd. Message us any day for order help, delivery questions or design reward questions.']};
 const pg=pages[k]||pages.about;app.innerHTML='<button class="back" onclick="location.hash=\'#/\'">← Back to products</button><h2 class="sec" style="font-size:24px">'+pg[0]+'</h2><p style="max-width:720px;line-height:1.7;color:var(--dim);font-size:16px">'+pg[1]+'</p>'+footerHTML();scrollTo(0,0)}
 const SLIDE_LINES={'Electric Lint Remover':'Clean sweaters in minutes','Electric Heater AHB 600 Watt':'Warm rooms, easy winter','5-in-1 Vegetable Slicer':'Cut vegetables fast','Rechargeable Coffee Beater':'Frothy coffee at home','Mini USB Humidifier':'Fresh air for your desk','Electric Hot Water Bag':'Warmth for cold nights','Best Seller Portable Blender, Rechargeable Fresh Juice Maker':'Blend anywhere, anytime','Summer Best Seller Neck Fan Portable Bladeless USB Cooler':'Cool air on the go','Foldable Steam Iron Lightweight Portable Steam Iron 700W':'Neat clothes, less effort','Automatic Electric Kettle 2.0L - Stainless Steel, 1000W Fast':'Hot tea, ready fast','Electric Juicer Blender 1 Pc Portable Rechargeable Kitchen':'Fresh juice in minutes','360 Degree Rotatable Adjustable Cleaning Mop':'Easy cleaning, every corner'};
@@ -678,7 +678,7 @@ function winterHTML(){
 }
 function home(){
   catsHTML('Sab');
-  let h=heroHTML()+'<a href="#/design" style="display:block;margin:14px auto;max-width:1100px;background:linear-gradient(135deg,#063d2a,#0b7a4b);color:#fff;border-radius:18px;padding:22px;text-decoration:none;text-align:center"><span style="font-size:26px;font-weight:900">🎨 Apna Design Banao, Rs 50 Jeeto!</span><br><span style="opacity:.92">Kurta, shirt, bag ya topi design karo, apna naam likho, save karo. Jo design pasand aaya us par Rs 50 balance milega. Withdraw JazzCash / EasyPaisa par.</span><br><span style="display:inline-block;margin-top:12px;background:#f5c542;color:#111;font-weight:900;padding:11px 24px;border-radius:999px">Design banana shuru karo →</span></a><section class="block"><h2 class="sec">Featured products <span>('+P.length+' products in store)</span></h2><div class="grid">'+P.slice(0,36).map(card).join('')+'</div><a class="seemore" href="#/cat/All">See more</a>';
+  let h=heroHTML()+'<a href="#/design" style="display:block;margin:14px auto;max-width:1100px;background:linear-gradient(135deg,#063d2a,#0b7a4b);color:#fff;border-radius:18px;padding:22px;text-decoration:none;text-align:center"><span style="font-size:26px;font-weight:900">🎨 Apna Design Banao, Rs 1,000 Jeeto!</span><br><span style="opacity:.92">Kurta, shirt, bag ya topi design karo, apna naam likho, save karo. Jo design pasand aaya us par Rs 1,000 balance milega. Withdraw JazzCash / EasyPaisa par.</span><br><span style="display:inline-block;margin-top:12px;background:#f5c542;color:#111;font-weight:900;padding:11px 24px;border-radius:999px">Design banana shuru karo →</span></a><section class="block"><h2 class="sec">Featured products <span>('+P.length+' products in store)</span></h2><div class="grid">'+P.slice(0,36).map(card).join('')+'</div><a class="seemore" href="#/cat/All">See more</a>';
   CATS.forEach(c=>{const items=P.filter(p=>p.cat===c);if(!items.length)return;h+='<div style="margin-top:32px"><div class="cathead"><h2 class="sec">'+c+'</h2><a href="#/cat/'+encodeURIComponent(c)+'">View all '+items.length+'</a></div><div class="grid">'+items.slice(0,12).map(card).join('')+'</div><a class="seemore" href="#/cat/'+encodeURIComponent(c)+'">See more</a></div>'});
   h+=winterHTML();
   h+='<div class="orderby"><p><b>Looking for something else?</b> <span class="dim">Write the item name and order it. We confirm the price first.</span></p><button onclick="location.hash=\'#/checkout\'">Order by name</button></div>';
@@ -1376,7 +1376,7 @@ async function deleteReview(id,pid){if(!confirm('Apna review delete kar dein?'))
 async function walletRows(){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=in.(__wallet__,__designs__)&select=*&order=created_at.desc&limit=500',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});return await r.json()||[]}catch(_){return[]}}
 function walletBalance(rows,email){let bal=0;
  (rows||[]).forEach(d=>{const p=d.payload||{};if(p.email!==email)return;
-  if(d.kind==='design'&&p.status==='approved')bal+=50;
+  if(d.kind==='design'&&p.status==='approved')bal+=+p.reward||50;
   if(d.kind==='wallet'&&p.type==='deposit'&&p.status==='approved')bal+=+p.amount||0;
   if(d.kind==='wallet'&&p.type==='withdraw'&&(p.status==='paid'||p.status==='pending'))bal-=+p.amount||0});
  return bal}
@@ -1421,7 +1421,7 @@ async function walletSubmit(type){const m=document.getElementById('wMsg');
  else m.textContent='Darkhwast nahi gayi, dobara try karo.'}
 function fundAvailable(rows){let fund=0;(rows||[]).forEach(d=>{const p=d.payload||{};
  if(d.kind==='wallet'&&p.type==='fund'&&p.status==='approved')fund+=+p.amount||0;
- if(d.kind==='design'&&p.status==='approved')fund-=50});return fund}
+ if(d.kind==='design'&&p.status==='approved')fund-=+p.reward||50});return fund}
 async function ownerAddFund(){const amount=+document.getElementById('fundAmount').value;const method=document.getElementById('fundMethod').value;
  if(!amount||amount<50){alert('Fund mein kam az kam Rs 50 likho.');return}
  const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken(),'Content-Type':'application/json',Prefer:'return=minimal'},
@@ -1437,7 +1437,7 @@ async function ownerWallet(){const el=document.getElementById('ownerLive');if(!e
  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><input id="fundAmount" class="fi" type="number" placeholder="Fund mein raqam Rs" style="max-width:200px">'
  +'<select id="fundMethod" class="fi" style="max-width:170px"><option>JazzCash</option><option>EasyPaisa</option><option>SadaPay</option><option>NayaPay</option><option>Bank</option></select>'
  +'<button class="buy" style="width:auto;padding:11px 20px;background:#f5c542;color:#111" onclick="ownerAddFund()">⬇ Fund mein paisa daalo</button></div>'
- +'<p style="opacity:.9;line-height:1.6">Pehle apne JazzCash/EasyPaisa mein paisa rakho, phir yahan fund mein daalo. Design approve karne par Rs 50 is fund se banday ke balance mein jayega. Fund khatam ho to design approve nahi hoga.</p></div>'
+ +'<p style="opacity:.9;line-height:1.6">Pehle apne JazzCash/EasyPaisa mein paisa rakho, phir yahan fund mein daalo. Design approve karne par Rs 1,000 is fund se banday ke balance mein jayega. Fund khatam ho to design approve nahi hoga.</p></div>'
  +'<h3>Deposit / Withdraw darkhwastein ('+w.length+')</h3>'
  +w.map(d=>{const p=d.payload||{};return '<div style="display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:10px"><span style="flex:1;min-width:200px"><b>'+(p.type==='deposit'?'⬇ Deposit':'⬆ Withdraw')+' Rs '+(+p.amount||0).toLocaleString()+'</b> · '+esc(p.method||'')+'<br>'+esc(p.name||'')+' · '+esc(p.account||'')+' · '+esc(p.title||'')+'<br><small>'+new Date(d.created_at).toLocaleString()+' · '+(p.status==='approved'?'✅ Balance mein daal diya':p.status==='paid'?'✅ Paisa bhej diya':p.status==='rejected'?'❌ Reject':'⏳ Pending')+'</small></span>'
  +(p.status==='pending'?'<button class="buy" style="width:auto;padding:10px 16px" onclick="walletApprove(\''+d.id+'\',\''+(p.type==='deposit'?'approved':'paid')+'\')">'+(p.type==='deposit'?'Paisa aa gaya — balance do':'Paisa bhej diya')+'</button><button class="chipbtn" onclick="walletApprove(\''+d.id+'\',\'rejected\')">Reject</button>':'')+'</div>'}).join('')||'<p>Abhi koi darkhwast nahi.</p>'}
@@ -1451,7 +1451,7 @@ let dz={color:'#0b5d3b',thread:'#f5c542',tool:'dhaga',name:'',type:'kurta'};
 function designPage(){catsHTML('Design');
  app.innerHTML=`<div style="max-width:900px;margin:0 auto;padding:16px">
  <h2 style="font-size:26px;margin:8px 0">🎨 Apna Design Banao</h2>
- <p style="color:var(--dim);line-height:1.6">Apne sapne ka kurta ya product design karo: rang chuno, dhaagay se design banao, phool booti lagao, apna naam likho aur save kar do. <b>Jo design owner approve karega, us par Rs 50 balance milega.</b></p>
+ <p style="color:var(--dim);line-height:1.6">Apne sapne ka kurta ya product design karo: rang chuno, dhaagay se design banao, phool booti lagao, apna naam likho aur save kar do. <b>Jo design owner approve karega, us par Rs 1,000 balance milega.</b></p>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
   <button class="chipbtn" onclick="dzType('kurta')">👕 Kurta</button>
   <button class="chipbtn" onclick="dzType('shirt')">👔 Shirt</button>
@@ -1517,7 +1517,7 @@ function dzBind(){const c=document.getElementById('dzCanvas');const x=c.getConte
  ['pointerup','pointerleave','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>{down=false;dzDrawName()}))}
 function dzReset(){dz.name='';const n=document.getElementById('dzName');if(n)n.value='';dzBase()}
 async function dzSave(){const m=document.getElementById('dzMsg');
- if(!isLoggedIn()){requireLogin('Design save karne se pehle login karein, taake Rs 50 balance aap ke naam ho.','#/design');return}
+ if(!isLoggedIn()){requireLogin('Design save karne se pehle login karein, taake Rs 1,000 balance aap ke naam ho.','#/design');return}
  if(needsProfile()){openProfile(false,null);m.textContent='Pehle apni profile mein naam likho, phir design save hoga.';return}
  m.textContent='Design save ho raha hai…';
  try{const c=document.getElementById('dzCanvas');const blob=await new Promise(r=>c.toBlob(r,'image/png'));
@@ -1526,29 +1526,29 @@ async function dzSave(){const m=document.getElementById('dzMsg');
   const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken(),'Content-Type':'application/json',Prefer:'return=minimal'},
    body:JSON.stringify({session_id:'__designs__',mode:'ai',kind:'design',sender:'customer',customer_name:custName(),message:dz.name||'Mera design',media_url:url,payload:{email:authEmail(),name:custName(),username:pf.username||'',type:dz.type,status:'pending'}})});
   if(!r.ok)throw 0;
-  m.innerHTML='✅ Design save ho gaya! Owner approve karega to <b>Rs 50 balance</b> aap ke naam ho jayega.';
+  m.innerHTML='✅ Design save ho gaya! Owner approve karega to <b>Rs 1,000 balance</b> aap ke naam ho jayega.';
   dzMine();
  }catch(_){m.textContent='Design save nahi hua, net check karke dobara try karo.'}}
 async function dzGallery(){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=eq.__designs__&kind=eq.design&select=*&order=created_at.desc&limit=60',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});
  const rows=(await r.json()||[]).filter(d=>d.payload&&d.payload.status==='approved');
  const host=document.querySelector('#app > div');if(!host||!rows.length)return;
- const g=document.createElement('div');g.innerHTML='<h3 style="margin-top:26px">🏆 Jeetne walay designs</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">'+rows.slice(0,12).map(d=>'<div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden"><img src="'+esc(d.media_url)+'" style="width:100%;height:150px;object-fit:cover"><div style="padding:8px"><b>'+esc(d.message)+'</b><br><small>'+esc((d.payload&&d.payload.name)||'')+' · Rs 50 jeeta</small></div></div>').join('')+'</div>';
+ const g=document.createElement('div');g.innerHTML='<h3 style="margin-top:26px">🏆 Jeetne walay designs</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">'+rows.slice(0,12).map(d=>'<div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden"><img src="'+esc(d.media_url)+'" style="width:100%;height:150px;object-fit:cover"><div style="padding:8px"><b>'+esc(d.message)+'</b><br><small>'+esc((d.payload&&d.payload.name)||'')+' · Rs 1,000 jeeta</small></div></div>').join('')+'</div>';
  host.appendChild(g)}catch(_){}}
 async function dzMine(){const el=document.getElementById('dzMine');if(!el||!isLoggedIn())return;
  try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=eq.__designs__&kind=eq.design&select=*&order=created_at.desc&limit=200',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});
   const rows=await r.json();const mine=(rows||[]).filter(d=>d.payload&&d.payload.email===authEmail());
   const appr=mine.filter(d=>d.payload.status==='approved').length;
   el.innerHTML='<p><b>Mere designs:</b> '+mine.length+' · <b>Balance: Rs '+(appr*50)+'</b> ('+appr+' approved)</p>'+
-   mine.slice(0,6).map(d=>'<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><img src="'+esc(d.media_url)+'" style="width:54px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #ddd"><span>'+esc(d.message)+'<br><small>'+(d.payload.status==='approved'?'✅ Approved — Rs 50 mil gaya':d.payload.status==='rejected'?'❌ Approve nahi hua':'⏳ Approval ka intezar')+'</small></span></div>').join('');
+   mine.slice(0,6).map(d=>'<div style="display:flex;gap:10px;align-items:center;margin:8px 0"><img src="'+esc(d.media_url)+'" style="width:54px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #ddd"><span>'+esc(d.message)+'<br><small>'+(d.payload.status==='approved'?'✅ Approved — Rs 1,000 mil gaya':d.payload.status==='rejected'?'❌ Approve nahi hua':'⏳ Approval ka intezar')+'</small></span></div>').join('');
  }catch(_){}}
 async function ownerDesigns(){const el=document.getElementById('ownerLive');if(!el)return;
  const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=eq.__designs__&kind=eq.design&select=*&order=created_at.desc&limit=200',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken()}});
  const rows=await r.json().catch(()=>[]);
- el.innerHTML='<h3>Logon ke designs ('+(rows||[]).length+')</h3><p class="hint">Approve karne par designer ko Rs 50 balance milega.</p>'+
-  (rows||[]).map(d=>'<div style="display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap"><img src="'+esc(d.media_url)+'" style="width:90px;height:108px;object-fit:cover;border-radius:10px;border:1px solid #ddd"><span style="flex:1;min-width:160px"><b>'+esc(d.message)+'</b><br>'+esc((d.payload&&d.payload.name)||d.customer_name||'')+' · '+esc((d.payload&&d.payload.type)||'')+'<br><small>'+(d.payload.status==='approved'?'✅ Approved (Rs 50)':d.payload.status==='rejected'?'❌ Rejected':'⏳ Pending')+'</small></span>'+
-  (d.payload.status==='pending'?'<button class="buy" style="width:auto;padding:10px 16px" onclick="dzApprove(\''+d.id+'\',\'approved\')">Approve — Rs 50 do</button><button class="chipbtn" onclick="dzApprove(\''+d.id+'\',\'rejected\')">Reject</button>':'')+'</div>').join('')||'<p>Abhi koi design nahi aaya.</p>'}
-async function dzApprove(id,status){if(status==='approved'){const rows=await walletRows();if(fundAvailable(rows)<50){alert('Fund mein paisa kam hai. Pehle Owner Panel ke Wallet tab mein fund mein paisa daalo, phir design approve karo.');return}}const r0=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id+'&select=payload',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken()}});
- const rows=await r0.json();const p=(rows[0]&&rows[0].payload)||{};p.status=status;
+ el.innerHTML='<h3>Logon ke designs ('+(rows||[]).length+')</h3><p class="hint">Approve karne par designer ko Rs 1,000 balance milega.</p>'+
+  (rows||[]).map(d=>'<div style="display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap"><img src="'+esc(d.media_url)+'" style="width:90px;height:108px;object-fit:cover;border-radius:10px;border:1px solid #ddd"><span style="flex:1;min-width:160px"><b>'+esc(d.message)+'</b><br>'+esc((d.payload&&d.payload.name)||d.customer_name||'')+' · '+esc((d.payload&&d.payload.type)||'')+'<br><small>'+(d.payload.status==='approved'?'✅ Approved (Rs 1,000)':d.payload.status==='rejected'?'❌ Rejected':'⏳ Pending')+'</small></span>'+
+  (d.payload.status==='pending'?'<button class="buy" style="width:auto;padding:10px 16px" onclick="dzApprove(\''+d.id+'\',\'approved\')">Approve — Rs 1,000 do</button><button class="chipbtn" onclick="dzApprove(\''+d.id+'\',\'rejected\')">Reject</button>':'')+'</div>').join('')||'<p>Abhi koi design nahi aaya.</p>'}
+async function dzApprove(id,status){if(status==='approved'){const rows=await walletRows();if(fundAvailable(rows)<1000){alert('Fund mein paisa kam hai. Pehle Owner Panel ke Wallet tab mein fund mein paisa daalo, phir design approve karo.');return}}const r0=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id+'&select=payload',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken()}});
+ const rows=await r0.json();const p=(rows[0]&&rows[0].payload)||{};p.status=status;if(status==='approved')p.reward=1000;
  await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id,{method:'PATCH',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({payload:p})});
  ownerDesigns()}
 
