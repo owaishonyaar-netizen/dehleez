@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI Test</title><script src="https://js.puter.com/v2/"></script></head>
+<body style="font-family:Arial;padding:20px"><h2>AI Test</h2><p id="out">Chal raha hai…</p>
+<script>
+(async()=>{const o=document.getElementById('out');const t0=Date.now();
+try{const r=await puter.ai.chat([{role:'system',content:'Roman Urdu mein dostana jawab do.'},{role:'user',content:'hello kise hu meri tabiyat kharab hai'}],{model:'gpt-4o-mini'});
+const t=(r&&r.message&&r.message.content)||String(r);o.textContent='JAWAB ('+Math.round((Date.now()-t0)/1000)+'s): '+t;}
+catch(e){o.textContent='ERROR ('+Math.round((Date.now()-t0)/1000)+'s): '+JSON.stringify(e&&e.message||e)}})();
+</script></body></html>
