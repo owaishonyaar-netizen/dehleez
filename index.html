@@ -678,7 +678,7 @@ function winterHTML(){
 }
 function home(){
   catsHTML('Sab');
-  let h=heroHTML()+'<section class="block"><h2 class="sec">Featured products <span>('+P.length+' products in store)</span></h2><div class="grid">'+P.slice(0,36).map(card).join('')+'</div><a class="seemore" href="#/cat/All">See more</a>';
+  let h=heroHTML()+'<a href="#/design" style="display:block;margin:14px auto;max-width:1100px;background:linear-gradient(135deg,#063d2a,#0b7a4b);color:#fff;border-radius:18px;padding:22px;text-decoration:none;text-align:center"><span style="font-size:26px;font-weight:900">🎨 Apna Design Banao, Rs 50 Jeeto!</span><br><span style="opacity:.92">Kurta, shirt, bag ya topi design karo, apna naam likho, save karo. Jo design pasand aaya us par Rs 50 balance milega. Withdraw JazzCash / EasyPaisa par.</span><br><span style="display:inline-block;margin-top:12px;background:#f5c542;color:#111;font-weight:900;padding:11px 24px;border-radius:999px">Design banana shuru karo →</span></a><section class="block"><h2 class="sec">Featured products <span>('+P.length+' products in store)</span></h2><div class="grid">'+P.slice(0,36).map(card).join('')+'</div><a class="seemore" href="#/cat/All">See more</a>';
   CATS.forEach(c=>{const items=P.filter(p=>p.cat===c);if(!items.length)return;h+='<div style="margin-top:32px"><div class="cathead"><h2 class="sec">'+c+'</h2><a href="#/cat/'+encodeURIComponent(c)+'">View all '+items.length+'</a></div><div class="grid">'+items.slice(0,12).map(card).join('')+'</div><a class="seemore" href="#/cat/'+encodeURIComponent(c)+'">See more</a></div>'});
   h+=winterHTML();
   h+='<div class="orderby"><p><b>Looking for something else?</b> <span class="dim">Write the item name and order it. We confirm the price first.</span></p><button onclick="location.hash=\'#/checkout\'">Order by name</button></div>';
@@ -1486,7 +1486,7 @@ function designPage(){catsHTML('Design');
  const cols=['#0b5d3b','#ffffff','#111111','#c0392b','#1d4ed8','#f5c542','#ec4899','#7c3aed','#f97316','#0ea5e9'];
  document.getElementById('dzColors').innerHTML=cols.map(c=>'<button onclick="dz.color=\''+c+'\';dzBase()" style="width:38px;height:38px;border-radius:50%;background:'+c+';border:2px solid #ccc"></button>').join('');
  document.getElementById('dzThreads').innerHTML=cols.map(c=>'<button onclick="dz.thread=\''+c+'\'" style="width:38px;height:38px;border-radius:50%;background:'+c+';border:2px solid #ccc"></button>').join('');
- dzBase();dzBind();dzMine();
+ dzBase();dzBind();dzMine();dzGallery();
 }
 function dzType(t){dz.type=t;dzBase()}
 function dzTool(t){dz.tool=t;const m=document.getElementById('dzMsg');if(m)m.textContent='Tool: '+t+' — ab design par ungli/mouse chalao.'}
@@ -1529,6 +1529,11 @@ async function dzSave(){const m=document.getElementById('dzMsg');
   m.innerHTML='✅ Design save ho gaya! Owner approve karega to <b>Rs 50 balance</b> aap ke naam ho jayega.';
   dzMine();
  }catch(_){m.textContent='Design save nahi hua, net check karke dobara try karo.'}}
+async function dzGallery(){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=eq.__designs__&kind=eq.design&select=*&order=created_at.desc&limit=60',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});
+ const rows=(await r.json()||[]).filter(d=>d.payload&&d.payload.status==='approved');
+ const host=document.querySelector('#app > div');if(!host||!rows.length)return;
+ const g=document.createElement('div');g.innerHTML='<h3 style="margin-top:26px">🏆 Jeetne walay designs</h3><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px">'+rows.slice(0,12).map(d=>'<div style="border:1px solid #e5e5e5;border-radius:12px;overflow:hidden"><img src="'+esc(d.media_url)+'" style="width:100%;height:150px;object-fit:cover"><div style="padding:8px"><b>'+esc(d.message)+'</b><br><small>'+esc((d.payload&&d.payload.name)||'')+' · Rs 50 jeeta</small></div></div>').join('')+'</div>';
+ host.appendChild(g)}catch(_){}}
 async function dzMine(){const el=document.getElementById('dzMine');if(!el||!isLoggedIn())return;
  try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=eq.__designs__&kind=eq.design&select=*&order=created_at.desc&limit=200',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});
   const rows=await r.json();const mine=(rows||[]).filter(d=>d.payload&&d.payload.email===authEmail());
