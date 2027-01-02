@@ -420,7 +420,7 @@ section{margin-top:34px}
 }
 /* WhatsApp-like chat page */
 .wa{display:block;margin-top:14px;min-height:70vh}.wa-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:59;display:none}.wa-overlay.open{display:block}.wa-dots{width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;font-size:24px;font-weight:800;line-height:1}
-.wa-switchbtn{background:#fff;color:#07332a;border:0;border-radius:999px;padding:11px 16px;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap}
+.wa-switchbtn{background:#fff;color:#07332a;border:0;border-radius:999px;padding:10px 12px;font-weight:800;font-size:13px;flex:0 0 auto;cursor:pointer;white-space:nowrap}
 .wa-lines{width:42px;height:42px;flex:0 0 42px;border-radius:999px;background:rgba(255,255,255,.15);border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
 .wa-lines i{display:block;width:20px;height:2.5px;border-radius:2px;background:#fff}
 .wa-cross{width:42px;height:42px;flex:0 0 42px;border-radius:999px;background:rgba(255,255,255,.15);border:0;color:#fff;font-size:20px;font-weight:800;line-height:1;cursor:pointer}
@@ -435,8 +435,8 @@ section{margin-top:34px}
 .wa-sess b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 .wa-sess span{font-size:12px;color:var(--dim)}
 .wa-main{border:1px solid var(--border);border-radius:18px;background:#f4fafc;display:flex;flex-direction:column;overflow:hidden;min-height:70vh}
-.wa-head{background:#07332a;color:#fff;padding:12px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.wa-head .t{flex:1;min-width:140px}.wa-ident{display:flex;align-items:center;gap:10px;flex:1;min-width:140px;background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0;font:inherit}.wa-ident img,.wa-ident .ownava{width:40px;height:40px;flex:0 0 40px;border-radius:999px;object-fit:cover}.wa-ident .t{min-width:0}.wa-ident b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wa-ident span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.profinfo{position:fixed;inset:0;z-index:210;background:#f0f2f5;overflow-y:auto}.profinfo .pihead{background:#07332a;color:#fff;padding:14px;display:flex;align-items:center;gap:12px}.profinfo .pihead button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}.profinfo .picard{max-width:560px;margin:0 auto;background:#fff;padding:28px 20px 34px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}.profinfo .pidp{width:150px;height:150px;border-radius:999px;object-fit:cover;margin:0 auto;display:block;background:var(--green);color:#fff;font-size:60px;font-weight:900;line-height:150px}.profinfo h2{margin:16px 0 2px;font-size:26px}.profinfo .piun{color:var(--dim);font-weight:700}.profinfo .pibio{margin:14px auto;color:#333;line-height:1.6;max-width:440px}.profinfo .pirows{max-width:560px;margin:14px auto;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:8px 20px;text-align:left}.profinfo .pirow{padding:13px 0;border-bottom:1px solid #eef1f0}.profinfo .pirow:last-child{border-bottom:0}.profinfo .pirow small{display:block;color:var(--dim);font-size:12px}.profinfo .pirow a{color:var(--green);font-weight:800;text-decoration:none;word-break:break-word}.wa-head b{display:block}.wa-head span{font-size:12px;color:#d1fae5}
+.wa-head{background:#07332a;color:#fff;padding:12px 14px;display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+.wa-head .t{flex:1;min-width:140px}.wa-ident{display:flex;align-items:center;gap:8px;flex:1;min-width:0;background:none;border:0;color:#fff;text-align:left;cursor:pointer;padding:0;font:inherit}.wa-ident img,.wa-ident .ownava{width:40px;height:40px;flex:0 0 40px;border-radius:999px;object-fit:cover}.wa-ident .t{min-width:0}.wa-ident b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wa-ident span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.profinfo{position:fixed;inset:0;z-index:210;background:#f0f2f5;overflow-y:auto}.profinfo .pihead{background:#07332a;color:#fff;padding:14px;display:flex;align-items:center;gap:12px}.profinfo .pihead button{background:none;border:0;color:#fff;font-size:22px;cursor:pointer}.profinfo .picard{max-width:560px;margin:0 auto;background:#fff;padding:28px 20px 34px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.08)}.profinfo .pidp{width:150px;height:150px;border-radius:999px;object-fit:cover;margin:0 auto;display:block;background:var(--green);color:#fff;font-size:60px;font-weight:900;line-height:150px}.profinfo h2{margin:16px 0 2px;font-size:26px}.profinfo .piun{color:var(--dim);font-weight:700}.profinfo .pibio{margin:14px auto;color:#333;line-height:1.6;max-width:440px}.profinfo .pirows{max-width:560px;margin:14px auto;background:#fff;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,.08);padding:8px 20px;text-align:left}.profinfo .pirow{padding:13px 0;border-bottom:1px solid #eef1f0}.profinfo .pirow:last-child{border-bottom:0}.profinfo .pirow small{display:block;color:var(--dim);font-size:12px}.profinfo .pirow a{color:var(--green);font-weight:800;text-decoration:none;word-break:break-word}.wa-head b{display:block}.wa-head span{font-size:12px;color:#d1fae5}
 .wa-toggle{display:flex;background:rgba(255,255,255,.15);border-radius:999px;padding:3px}
 .wa-toggle button{color:#fff;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px}
 .wa-toggle button.on{background:#fff;color:#07332a}
@@ -1066,16 +1066,19 @@ function botAnswer(v){const q=v.toLowerCase();
 
 let aiHist=[];
 async function aiText(v){
- const sys='Tum Dehleez website ke AI dost ho. User jis zaban mein baat kare usi mein jawab do, Roman Urdu ho to Roman Urdu mein. Har sawal ka jawab do: duniya ki maloomat, kahani, mashwara, parhai, sehat ki aam maloomat. Sehat mein doctor nahi ho, shadeed alamat hon to doctor ke paas jane ko kaho. Dehleez Pakistan ki online dukaan hai: Cash on Delivery, koi advance nahi, delivery 3-5 din, qeemat mein delivery shamil. Categories: Kitchen, Home, Electronics, Personal Care. Product ki qeemat ka pakka na pata ho to website par dekhne ko kaho, jhooti qeemat ya guarantee kabhi na do. Jawab dostana aur saaf rakho.';
- const msgs=[{role:'system',content:sys}].concat(aiHist.slice(-10)).concat([{role:'user',content:v}]);
- try{
-  const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'openai',messages:msgs})});
-  if(r.ok){const d=await r.json();const t=d&&d.choices&&d.choices[0]&&d.choices[0].message&&d.choices[0].message.content;if(t)return t.trim()}
- }catch(_){}
- const prompt=sys+'\n\nUser: '+v+'\nAI:';
- const r2=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt));
- if(!r2.ok)throw new Error('ai fail');
- return (await r2.text()).trim();
+ const sys='Tum Dehleez ke AI dost ho. User ki zaban mein jawab do, Roman Urdu ho to Roman Urdu. Har sawal, kahani, mashwara sab do. Sehat mein shadeed alamat hon to doctor ko kaho. Dehleez: Cash on Delivery, advance nahi, delivery 3-5 din Pakistan. Jhooti qeemat/guarantee na do.';
+ const hist=aiHist.slice(-6).map(m=>(m.role==='user'?'User: ':'AI: ')+m.content).join('\n');
+ const prompt=sys+'\n'+hist+'\nUser: '+v+'\nAI:';
+ const urls=['https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-fast',
+             'https://text.pollinations.ai/'+encodeURIComponent(v)+'?model=openai-fast',
+             'https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai'];
+ for(const u of urls){
+  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),30000);
+   const r=await fetch(u,{signal:ctl.signal});clearTimeout(tm);
+   if(r.ok){const t=(await r.text()).trim();if(t&&t.length>1)return t}
+  }catch(_){}
+ }
+ throw new Error('ai fail');
 }
 function aiImageUrl(desc,seed){return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(desc)+'?width=1024&height=1024&nologo=true&seed='+(seed||Math.floor(Math.random()*99999))}
 async function aiMakeVideo(desc){
@@ -1096,6 +1099,7 @@ async function aiSmart(v){
  const isImage=/(tasveer|picture|photo|image|drawing|pic)\b/.test(q)&&/bna|bana|banado|make|create|dikhao|chahiye/.test(q);
  if(isVideo){const desc=v.replace(/video|clip|bnao|bna|bana|banado|choti si|choti|make|create|please/gi,'').trim()||'beautiful nature scene';const file=await aiMakeVideo(desc);const url=await uploadChatMedia(file,'video',currentSession,false);return{kind:'video',media_url:url,text:'Ye rahi aap ki chhoti si video 🎬'}}
  if(isImage){const desc=v.replace(/tasveer|picture|photo|image|drawing|pic|bnao|bna|bana|banado|dikhao|make|create|please/gi,'').trim()||'beautiful scenery';return{kind:'photo',media_url:aiImageUrl(desc),text:'Ye rahi aap ki tasveer 🎨'}}
+ if(/^(assalam|salam|hello|hi|hey)\b/.test(q)&&q.length<30)return{kind:'text',text:'Wa-Alaikum-Assalam! Main Dehleez AI hoon. Kuch bhi poochho — sawal, kahani, tasveer ya chhoti video, sab bana dunga. Product ki qeemat chahiye to naam likh do.'};
  const shop=botAnswer(v);
  if(shop.products&&shop.products.length)return{kind:'text',text:shop.text,products:shop.products};
  if(/delivery|cod|cash on|advance/.test(q)&&q.length<60)return{kind:'text',text:shop.text};
