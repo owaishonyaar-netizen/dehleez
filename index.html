@@ -606,7 +606,7 @@ body.chat-full #ownerLive .wa-main{height:100dvh;min-height:100dvh}
 </button>
 
 <script src="config.js"></script>
-<script src="data.js"></script>
+<script src="https://js.puter.com/v2/"></script><script src="data.js"></script>
 <script>
 const P=window.PRODUCTS||[], ATLAS=window.ATLAS||[], CFG=window.DEHLEEZ_CONFIG||{};
 const FB=CFG.facebookPage||'https://www.facebook.com/dehleezpk1';
@@ -1066,18 +1066,18 @@ function botAnswer(v){const q=v.toLowerCase();
 
 let aiHist=[];
 async function aiText(v){
- const sys='Tum Dehleez ke AI dost ho. User ki zaban mein jawab do, Roman Urdu ho to Roman Urdu. Har sawal, kahani, mashwara sab do. Sehat mein shadeed alamat hon to doctor ko kaho. Dehleez: Cash on Delivery, advance nahi, delivery 3-5 din Pakistan. Jhooti qeemat/guarantee na do.';
- const hist=aiHist.slice(-6).map(m=>(m.role==='user'?'User: ':'AI: ')+m.content).join('\n');
- const prompt=sys+'\n'+hist+'\nUser: '+v+'\nAI:';
- const urls=['https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-fast',
-             'https://text.pollinations.ai/'+encodeURIComponent(v)+'?model=openai-fast',
-             'https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai'];
- for(const u of urls){
-  try{const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),30000);
-   const r=await fetch(u,{signal:ctl.signal});clearTimeout(tm);
-   if(r.ok){const t=(await r.text()).trim();if(t&&t.length>1)return t}
+ const sys='Tum Dehleez ke AI dost ho, bilkul asal AI ki tarah. User ki zaban mein jawab do, Roman Urdu ho to Roman Urdu mein, dostana andaaz mein. Har sawal ka jawab do: duniya ki maloomat, kahani, mashwara, parhai, sehat ki aam maloomat. Sehat mein shadeed alamat hon to doctor ke paas jane ko kaho. Dehleez Pakistan ki online dukaan hai: Cash on Delivery, koi advance nahi, delivery 3-5 din, qeemat mein delivery shamil. Product ki pakki qeemat na pata ho to website par dekhne ko kaho, jhooti qeemat ya guarantee kabhi na do.';
+ const msgs=[{role:'system',content:sys}].concat(aiHist.slice(-10)).concat([{role:'user',content:v}]);
+ if(window.puter&&puter.ai&&puter.ai.chat){
+  try{
+   const resp=await Promise.race([puter.ai.chat(msgs,{model:'gpt-4o-mini'}),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),45000))]);
+   const t=(resp&&resp.message&&resp.message.content)||(resp&&resp.text)||(typeof resp==='string'?resp:'');
+   if(t&&String(t).trim().length>1)return String(t).trim();
   }catch(_){}
  }
+ const prompt=sys+'\nUser: '+v+'\nAI:';
+ const r=await fetch('https://text.pollinations.ai/'+encodeURIComponent(prompt)+'?model=openai-fast');
+ if(r.ok){const t=(await r.text()).trim();if(t&&t.length>1&&!/payment|rate|limit/i.test(t.slice(0,80)))return t}
  throw new Error('ai fail');
 }
 function aiImageUrl(desc,seed){return 'https://image.pollinations.ai/prompt/'+encodeURIComponent(desc)+'?width=1024&height=1024&nologo=true&seed='+(seed||Math.floor(Math.random()*99999))}
@@ -1098,9 +1098,10 @@ async function aiSmart(v){
  const isVideo=/video|clip/.test(q)&&/bna|bana|banado|make|create|chahiye/.test(q);
  const isImage=/(tasveer|picture|photo|image|drawing|pic)\b/.test(q)&&/bna|bana|banado|make|create|dikhao|chahiye/.test(q);
  if(isVideo){const desc=v.replace(/video|clip|bnao|bna|bana|banado|choti si|choti|make|create|please/gi,'').trim()||'beautiful nature scene';const file=await aiMakeVideo(desc);const url=await uploadChatMedia(file,'video',currentSession,false);return{kind:'video',media_url:url,text:'Ye rahi aap ki chhoti si video 🎬'}}
- if(isImage){const desc=v.replace(/tasveer|picture|photo|image|drawing|pic|bnao|bna|bana|banado|dikhao|make|create|please/gi,'').trim()||'beautiful scenery';return{kind:'photo',media_url:aiImageUrl(desc),text:'Ye rahi aap ki tasveer 🎨'}}
- if(/^(assalam|salam|hello|hi|hey)\b/.test(q)&&q.length<30)return{kind:'text',text:'Wa-Alaikum-Assalam! Main Dehleez AI hoon. Kuch bhi poochho — sawal, kahani, tasveer ya chhoti video, sab bana dunga. Product ki qeemat chahiye to naam likh do.'};
- const shop=botAnswer(v);
+ if(isImage){const desc=v.replace(/tasveer|picture|photo|image|drawing|pic|bnao|bna|bana|banado|dikhao|make|create|please/gi,'').trim()||'beautiful scenery';
+  if(window.puter&&puter.ai&&puter.ai.txt2img){try{const im=await Promise.race([puter.ai.txt2img(desc),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),60000))]);const src=im&&(im.src||im);if(src){const blob=await (await fetch(src)).blob();const url=await uploadChatMedia(new File([blob],'tasveer.png',{type:blob.type||'image/png'}),'photo',currentSession,false);return{kind:'photo',media_url:url,text:'Ye rahi aap ki tasveer 🎨'}}}catch(_){}}
+  return{kind:'photo',media_url:aiImageUrl(desc),text:'Ye rahi aap ki tasveer 🎨'}}
+  const shop=botAnswer(v);
  if(shop.products&&shop.products.length)return{kind:'text',text:shop.text,products:shop.products};
  if(/delivery|cod|cash on|advance/.test(q)&&q.length<60)return{kind:'text',text:shop.text};
  const t=await aiText(v);return{kind:'text',text:t};
