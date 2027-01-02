@@ -929,11 +929,11 @@ function toggleOwnHistory(open){const d=document.getElementById('ownSide'),o=doc
 function closeOwnerChat(){document.body.classList.remove('ownchat');const w=document.getElementById('ownFullWrap');if(w)w.remove();clearInterval(ownerChatPoll);owner(currentOwnerSession&&currentOwnerSession.mode==='ai'?'aichats':'chats')}
 function owner(tab){document.body.classList.remove('ownchat');const _w=document.getElementById('ownFullWrap');if(_w)_w.remove();setChatFull(false);tab=tab||'orders';catsHTML('');const backend=CFG.supabaseUrl&&CFG.supabaseAnonKey;let local=[];try{local=JSON.parse(localStorage.getItem('dehleez_orders')||'[]')}catch(_){}
   let body='';
-  if(tab==='designs'){body='<div id="ownerLive">Designs load ho rahe hain…</div>';setTimeout(ownerDesigns,50)}else if(tab==='products')body='<div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>AI ki key (Google Gemini muft)</b><p class="hint">aistudio.google.com/apikey se key bana kar yahan paste karo, AI tez ho jayega.</p><input id="aiKeyIn" class="fi" placeholder="AIza... key yahan paste karo" style="margin:6px 0"><button class="buy" onclick="saveAiKey()">AI key save karo</button><p id="aiKeyMsg"></p></div><div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>Naya product add karo</b><input id="npName" class="fi" placeholder="Product naam" style="margin:6px 0"><input id="npPrice" class="fi" placeholder="Qeemat Rs" style="margin:6px 0"><select id="npCat" class="fi" style="margin:6px 0"><option>Kitchen</option><option>Home</option><option>Electronics</option><option>Personal Care</option></select><input id="npPhoto" class="fi" placeholder="Photo link (URL)" style="margin:6px 0"><button class="buy" onclick="addProduct()">Product add karo</button><p id="npMsg"></p></div><p>'+P.length+' products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>'+P.slice(0,100).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.cat)+'</td><td>'+rs(p.price)+'</td><td>'+p.photos.length+'</td></tr>').join('')+'</table><p class="hint">Pehle 100 dikhaye hain.</p>';
+  if(tab==='wallet'){body='<div id="ownerLive">Darkhwastein load ho rahi hain…</div>';setTimeout(ownerWallet,50)}else if(tab==='designs'){body='<div id="ownerLive">Designs load ho rahe hain…</div>';setTimeout(ownerDesigns,50)}else if(tab==='products')body='<div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>AI ki key (Google Gemini muft)</b><p class="hint">aistudio.google.com/apikey se key bana kar yahan paste karo, AI tez ho jayega.</p><input id="aiKeyIn" class="fi" placeholder="AIza... key yahan paste karo" style="margin:6px 0"><button class="buy" onclick="saveAiKey()">AI key save karo</button><p id="aiKeyMsg"></p></div><div class="notice" style="padding:16px;margin-bottom:12px;text-align:left"><b>Naya product add karo</b><input id="npName" class="fi" placeholder="Product naam" style="margin:6px 0"><input id="npPrice" class="fi" placeholder="Qeemat Rs" style="margin:6px 0"><select id="npCat" class="fi" style="margin:6px 0"><option>Kitchen</option><option>Home</option><option>Electronics</option><option>Personal Care</option></select><input id="npPhoto" class="fi" placeholder="Photo link (URL)" style="margin:6px 0"><button class="buy" onclick="addProduct()">Product add karo</button><p id="npMsg"></p></div><p>'+P.length+' products website par hain.</p><table><tr><th>Naam</th><th>Category</th><th>Qeemat</th><th>Photos</th></tr>'+P.slice(0,100).map(p=>'<tr><td>'+esc(p.name)+'</td><td>'+esc(p.cat)+'</td><td>'+rs(p.price)+'</td><td>'+p.photos.length+'</td></tr>').join('')+'</table><p class="hint">Pehle 100 dikhaye hain.</p>';
   else if(tab==='chats'||tab==='aichats')body='<div id="ownerLive"><p>Chats load ho rahi hain…</p></div>';
   else body='<div id="ownerLive"><p>Orders load ho rahe hain…</p></div>';
   setTimeout(()=>ownerLive(tab),50);
-  app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2>'+'<div class="tabs">'+[['orders','Orders'],['chats','Chats'],['aichats','AI Chats'],['designs','Designs'],['products','Products']].map(x=>'<button class="'+(x[0]===tab?'on':'')+'" onclick="owner(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
+  app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Owner Panel</h2>'+'<div class="tabs">'+[['orders','Orders'],['chats','Chats'],['aichats','AI Chats'],['designs','Designs'],['wallet','Wallet'],['products','Products']].map(x=>'<button class="'+(x[0]===tab?'on':'')+'" onclick="owner(\''+x[0]+'\')">'+x[1]+'</button>').join('')+'</div>'+body;scrollTo(0,0)}
 
 function seenOrderIds(){try{return JSON.parse(localStorage.getItem('dehleez_seen_orders')||'[]')}catch(_){return[]}}
 function isOrderSeen(id){return seenOrderIds().map(String).includes(String(id))}
@@ -1278,12 +1278,12 @@ async function profilePage(){catsHTML('');if(isOwner()){loadOwnerProfile();showO
  +(pf.bio?'<p class="bio">'+esc(pf.bio)+'</p>':'')
  +'<button class="editbtn" onclick="openProfile(true)">Edit Profile</button>'
  +'<div class="tikstats"><div><b id="tikOrdCount">–</b><span>Orders</span></div><div><b id="tikPendCount">–</b><span>Pending</span></div><div><b id="tikConfCount">–</b><span>Confirm</span></div></div>'
- +'<div class="tiktabs"><span>🛍 Mere Orders</span></div><div id="tikOrders"><p>Load ho raha hai…</p></div>'
+ +'<div id="walletBox"><p>Balance load ho raha hai…</p></div><div class="tiktabs"><span>🛍 Mere Orders</span></div><div id="tikOrders"><p>Load ho raha hai…</p></div>'
  +'<p style="color:var(--dim);font-size:13px;margin-top:16px">Pending = order raste mein / confirm hona baqi · Cancel = cancel ho gaya · Confirm = pohanch gaya</p></div>';
  const load=async()=>{const el=document.getElementById('tikOrders');if(!el)return;const rows=await fetchMyOrders();el.innerHTML=orderTiles(rows);
   const set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
   set('tikOrdCount',rows.length);set('tikPendCount',rows.filter(o=>o.status!=='cancelled'&&o.status!=='confirmed').length);set('tikConfCount',rows.filter(o=>o.status==='confirmed').length)};
- await load();clearInterval(orderPoll);orderPoll=setInterval(load,8000);scrollTo(0,0)}
+ await load();walletSection();clearInterval(orderPoll);orderPoll=setInterval(load,8000);scrollTo(0,0)}
 async function myOrdersPage(){catsHTML('');app.innerHTML='<h2 class="sec" style="font-size:24px;margin-top:16px">Mere Orders</h2><p style="color:var(--dim)">Order status yahan ayega. Cancel = order cancel, Pending = order raste mein, Confirm = order pohanch gaya.</p><div id="myOrders"><p>Load ho raha hai…</p></div>';
  const load=async()=>{const el=document.getElementById('myOrders');if(!el)return;let rows=[];
   try{let q='select=*&order=created_at.desc&limit=100';const email=custEmail();const ids=myOrderIds();
@@ -1368,6 +1368,56 @@ async function deleteReview(id,pid){if(!confirm('Apna review delete kar dein?'))
   revDraftStars=0;revEditingId=null;await loadReviews(true);renderReviews(pid);
  }catch(_){alert('Review delete nahi hua. Dobara try karein.')}}
 
+
+// Wallet: balance, deposit, withdraw
+async function walletRows(){try{const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats?session_id=in.(__wallet__,__designs__)&select=*&order=created_at.desc&limit=500',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+CFG.supabaseAnonKey}});return await r.json()||[]}catch(_){return[]}}
+function walletBalance(rows,email){let bal=0;
+ (rows||[]).forEach(d=>{const p=d.payload||{};if(p.email!==email)return;
+  if(d.kind==='design'&&p.status==='approved')bal+=50;
+  if(d.kind==='wallet'&&p.type==='deposit'&&p.status==='approved')bal+=+p.amount||0;
+  if(d.kind==='wallet'&&p.type==='withdraw'&&p.status==='paid')bal-=+p.amount||0});
+ return bal}
+async function walletSection(){const el=document.getElementById('walletBox');if(!el)return;
+ const rows=await walletRows();const bal=walletBalance(rows,authEmail());
+ const mine=rows.filter(d=>d.kind==='wallet'&&d.payload&&d.payload.email===authEmail());
+ el.innerHTML='<div style="background:linear-gradient(135deg,#063d2a,#0b7a4b);color:#fff;border-radius:18px;padding:20px;margin:16px 0;text-align:left">'
+ +'<div style="opacity:.85">Mera Balance</div><div style="font-size:36px;font-weight:900">Rs '+bal.toLocaleString()+'</div>'
+ +'<div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap"><button class="buy" style="width:auto;padding:11px 20px;background:#f5c542;color:#111" onclick="walletForm(\'deposit\')">⬇ Deposit karo</button>'
+ +'<button class="buy" style="width:auto;padding:11px 20px;background:#fff;color:#063d2a" onclick="walletForm(\'withdraw\')">⬆ Withdraw karo</button></div>'
+ +'<div id="walletFormBox"></div></div>'
+ +(mine.length?'<div style="text-align:left"><b>Deposit / Withdraw history</b>'+mine.slice(0,10).map(d=>{const p=d.payload;return '<div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee"><span>'+(p.type==='deposit'?'⬇ Deposit':'⬆ Withdraw')+' · '+esc(p.method||'')+'<br><small>'+new Date(d.created_at).toLocaleString()+'</small></span><span style="text-align:right"><b>Rs '+(+p.amount||0).toLocaleString()+'</b><br><small>'+(p.status==='approved'?'✅ Balance mein aa gaya':p.status==='paid'?'✅ Bhej diya gaya':p.status==='rejected'?'❌ Reject':'⏳ Intezar')+'</small></span></div>'}).join('')+'</div>':'');
+}
+function walletForm(type){const el=document.getElementById('walletFormBox');if(!el)return;
+ el.innerHTML='<div style="background:#fff;color:#111;border-radius:14px;padding:16px;margin-top:14px">'
+ +'<b>'+(type==='deposit'?'Deposit karo':'Withdraw karo')+'</b>'
+ +(type==='deposit'?'<p style="line-height:1.6">Paisa Dehleez ke JazzCash number <b>0306-4875203</b> par bhejo, phir yahan raqam likh kar darkhwast do. Owner check karke balance mein daal dega.</p>':'<p style="line-height:1.6">Apna account number do, owner paisa bhej kar yahan "bhej diya" kar dega.</p>')
+ +'<select id="wMethod" class="fi" style="margin:6px 0"><option>JazzCash</option><option>EasyPaisa</option><option>SadaPay</option><option>NayaPay</option><option>Bank</option></select>'
+ +'<input id="wAmount" class="fi" type="number" placeholder="Raqam Rs (maslan 500)" style="margin:6px 0">'
+ +'<input id="wAccount" class="fi" placeholder="'+(type==='deposit'?'Jis number se bheja woh number':'Apna account / mobile number')+'" style="margin:6px 0">'
+ +'<input id="wTitle" class="fi" placeholder="Account par naam" style="margin:6px 0">'
+ +'<button class="buy" style="margin-top:8px" onclick="walletSubmit(\''+type+'\')">'+(type==='deposit'?'Deposit ki darkhwast do':'Withdraw ki darkhwast do')+'</button>'
+ +'<p id="wMsg"></p></div>'}
+async function walletSubmit(type){const m=document.getElementById('wMsg');
+ const amount=+document.getElementById('wAmount').value,method=document.getElementById('wMethod').value,
+ account=document.getElementById('wAccount').value.trim(),title=document.getElementById('wTitle').value.trim();
+ if(!amount||amount<50){m.textContent='Raqam kam az kam Rs 50 likho.';return}
+ if(!account){m.textContent='Account number likho.';return}
+ if(type==='withdraw'){const rows=await walletRows();const bal=walletBalance(rows,authEmail());
+  if(amount>bal){m.textContent='Balance sirf Rs '+bal+' hai, itna withdraw nahi ho sakta.';return}}
+ m.textContent='Darkhwast ja rahi hai…';
+ const r=await fetch(CFG.supabaseUrl+'/rest/v1/chats',{method:'POST',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken(),'Content-Type':'application/json',Prefer:'return=minimal'},
+  body:JSON.stringify({session_id:'__wallet__',mode:'ai',kind:'wallet',sender:'customer',customer_name:custName(),message:type+' Rs '+amount,media_url:'',payload:{email:authEmail(),name:custName(),type,amount,method,account,title,status:'pending'}})});
+ if(r.ok){m.textContent='✅ Darkhwast mil gayi. Owner check karke kar dega.';setTimeout(walletSection,800)}
+ else m.textContent='Darkhwast nahi gayi, dobara try karo.'}
+async function ownerWallet(){const el=document.getElementById('ownerLive');if(!el)return;
+ const rows=await walletRows();const w=rows.filter(d=>d.kind==='wallet');
+ el.innerHTML='<h3>Deposit / Withdraw darkhwastein ('+w.length+')</h3>'
+ +w.map(d=>{const p=d.payload||{};return '<div style="display:flex;gap:12px;align-items:center;margin:12px 0;flex-wrap:wrap;border-bottom:1px solid #eee;padding-bottom:10px"><span style="flex:1;min-width:200px"><b>'+(p.type==='deposit'?'⬇ Deposit':'⬆ Withdraw')+' Rs '+(+p.amount||0).toLocaleString()+'</b> · '+esc(p.method||'')+'<br>'+esc(p.name||'')+' · '+esc(p.account||'')+' · '+esc(p.title||'')+'<br><small>'+new Date(d.created_at).toLocaleString()+' · '+(p.status==='approved'?'✅ Balance mein daal diya':p.status==='paid'?'✅ Paisa bhej diya':p.status==='rejected'?'❌ Reject':'⏳ Pending')+'</small></span>'
+ +(p.status==='pending'?'<button class="buy" style="width:auto;padding:10px 16px" onclick="walletApprove(\''+d.id+'\',\''+(p.type==='deposit'?'approved':'paid')+'\')">'+(p.type==='deposit'?'Paisa aa gaya — balance do':'Paisa bhej diya')+'</button><button class="chipbtn" onclick="walletApprove(\''+d.id+'\',\'rejected\')">Reject</button>':'')+'</div>'}).join('')||'<p>Abhi koi darkhwast nahi.</p>'}
+async function walletApprove(id,status){const r0=await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id+'&select=payload',{headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken()}});
+ const rows=await r0.json();const p=(rows[0]&&rows[0].payload)||{};p.status=status;
+ await fetch(CFG.supabaseUrl+'/rest/v1/chats?id=eq.'+id,{method:'PATCH',headers:{apikey:CFG.supabaseAnonKey,Authorization:'Bearer '+authToken(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({payload:p})});
+ ownerWallet()}
 
 // Apna Design Banao studio
 let dz={color:'#0b5d3b',thread:'#f5c542',tool:'dhaga',name:'',type:'kurta'};
