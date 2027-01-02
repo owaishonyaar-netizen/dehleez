@@ -1113,7 +1113,8 @@ async function aiSmart(v){
  if(isImage){const desc=v.replace(/tasveer|picture|photo|image|drawing|pic|bnao|bna|bana|banado|dikhao|make|create|please/gi,'').trim()||'beautiful scenery';
   return{kind:'photo',media_url:aiImageUrl(desc),text:'Ye rahi aap ki tasveer 🎨'}}
   const shop=botAnswer(v);
- if(shop.products&&shop.products.length)return{kind:'text',text:shop.text,products:shop.products};
+ const wantsProduct=q.trim().split(/\s+/).length>=3||/qeemat|price|order|chahiye|dikhao|products|kitne ka|kitnay ka|khareed|buy/.test(q);
+ if(wantsProduct&&shop.products&&shop.products.length)return{kind:'text',text:shop.text,products:shop.products};
  if(/delivery|cod|cash on|advance/.test(q)&&q.length<60)return{kind:'text',text:shop.text};
  const t=await aiText(v,()=>{const ty=document.querySelector('.msgrow.bot .msg.bot:last-child');if(window._aiTyp)window._aiTyp.innerHTML='Jawab aa raha hai, thoda intezar karo…'});return{kind:'text',text:t};
 }
